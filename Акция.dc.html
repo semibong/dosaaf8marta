@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="главная/css/reset.css">
+<link rel="stylesheet" href="главная/css/style.css">
+<style>
+  html, body { background: #f4f6f8; }
+  a { text-decoration: none; }
+  .pr-about a, .pr-cond__t a, .pr-faq__a a { text-decoration: underline; text-underline-offset: .2rem; }
+
+  .pr-crumbs { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; font-size: 1.25rem; color: rgba(255,255,255,.7); margin-bottom: 1.4rem; position: relative; z-index: 1; }
+  .pr-crumbs a { color: rgba(255,255,255,.7); } .pr-crumbs a:hover { color: #fff; }
+  .pr-crumbs__sep { opacity: .5; } .pr-crumbs__cur { color: #fff; font-weight: 500; }
+
+  /* hero */
+  .pr-hero { background: linear-gradient(120deg, rgba(127,16,16,.95) 0%, rgba(185,28,28,.88) 42%, rgba(220,38,38,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 3.4rem 0 0; position: relative; overflow: hidden; }
+  .pr-hero::after { content: ''; position: absolute; right: -8rem; top: -6rem; color: rgba(255,255,255,.07); pointer-events: none; }
+  .pr-hero__in { display: grid; grid-template-columns: 1fr 38rem; gap: 3.6rem; align-items: end; position: relative; z-index: 1; }
+  .pr-back { display: inline-flex; align-items: center; gap: .5rem; color: rgba(255,255,255,.7); font-size: 1.25rem; margin-bottom: 1.4rem; transition: color .15s; }
+  .pr-back:hover { color: #fff; }
+  .pr-hero__label { display: flex; align-items: center; gap: .8rem; font-size: 1.2rem; font-weight: 600; color: rgba(255,255,255,.72); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 1rem; }
+  .pr-hero__title { font-family: "Roboto",sans-serif; font-size: 3.8rem; font-weight: 800; color: #fff; letter-spacing: -.03em; line-height: 1.1; margin-bottom: .8rem; }
+  .pr-hero__disc { font-family: "Roboto",sans-serif; font-size: 5.4rem; font-weight: 900; color: #ffd0d0; letter-spacing: -.04em; line-height: 1; margin-bottom: .5rem; }
+  .pr-hero__note { font-size: 1.5rem; color: rgba(255,255,255,.8); margin-bottom: 1.8rem; }
+  .pr-hero__badges { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .pr-hbadge { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22); border-radius: 10rem; padding: .6rem 1.3rem; font-size: 1.25rem; color: #fff; font-weight: 500; }
+  .pr-hbadge svg { flex-shrink: 0; }
+  .pr-hbadge--hot { background: rgba(255,208,208,.2); border-color: rgba(255,208,208,.4); }
+  /* countdown */
+  .pr-count { display: flex; align-items: center; gap: .8rem; margin-bottom: 2.4rem; }
+  .pr-count__lbl { font-size: 1.25rem; color: rgba(255,255,255,.75); }
+  .pr-count__row { display: flex; gap: .6rem; }
+  .pr-seg { background: rgba(0,0,0,.25); border-radius: .8rem; padding: .7rem 1rem; text-align: center; min-width: 5rem; }
+  .pr-seg__n { font-family: "Roboto",sans-serif; font-size: 2rem; font-weight: 800; color: #fff; line-height: 1; }
+  .pr-seg__l { font-size: 1rem; color: rgba(255,255,255,.6); text-transform: uppercase; letter-spacing: .05em; margin-top: .3rem; }
+  .pr-hero__img { align-self: end; border-radius: 1.6rem 1.6rem 0 0; overflow: hidden; box-shadow: 0 -10px 40px rgba(0,0,0,.34); background: rgba(255,255,255,.1); }
+  .pr-hero__img img { width: 100%; display: block; aspect-ratio: 4/3; object-fit: cover; }
+
+  /* layout */
+  .pr-layout { display: grid; grid-template-columns: 1fr 33rem; gap: 2.8rem; padding: 3rem 0 5.6rem; align-items: start; }
+  .pr-main { min-width: 0; }
+  .pr-card { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; padding: 2.2rem 2.4rem; margin-bottom: 1.6rem; }
+  .pr-card:last-child { margin-bottom: 0; }
+  .pr-eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.1rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #e31e24; margin-bottom: .8rem; }
+  .pr-eyebrow::before { content: ''; width: 2.2rem; height: 2px; background: #e31e24; border-radius: 2px; }
+  .pr-title { font-family: "Roboto",sans-serif; font-size: 1.9rem; font-weight: 700; color: #0a1c20; letter-spacing: -.02em; margin-bottom: 1.4rem; }
+  .pr-about { font-size: 1.4rem; color: #4a5568; line-height: 1.75; }
+
+  /* price compare */
+  .pr-price { display: flex; align-items: flex-end; gap: 2rem; flex-wrap: wrap; }
+  .pr-price__old-l { font-size: 1.2rem; color: #718096; margin-bottom: .3rem; }
+  .pr-price__old { font-family: "Roboto",sans-serif; font-size: 2.2rem; font-weight: 700; color: #a0aab2; text-decoration: line-through; letter-spacing: -.02em; line-height: 1; }
+  .pr-price__save { display: inline-flex; align-items: center; gap: .4rem; background: #fee2e2; color: #e31e24; border-radius: 10rem; padding: .5rem 1.2rem; font-size: 1.25rem; font-weight: 700; margin-bottom: .5rem; }
+  .pr-price__new { font-family: "Roboto",sans-serif; font-size: 3.6rem; font-weight: 800; color: #0a1c20; letter-spacing: -.03em; line-height: 1; }
+  .pr-price__sub { font-size: 1.3rem; color: #718096; margin-top: .4rem; }
+
+  /* schedule formats */
+  .pr-fmt-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; }
+  .pr-fmt { border: 1.5px solid #e7e9ee; border-radius: 1.2rem; padding: 1.4rem 1.6rem; cursor: pointer; transition: all .15s; background: #fff; display: flex; gap: 1.1rem; align-items: flex-start; }
+  .pr-fmt:hover { border-color: #e31e24; background: #fff5f5; }
+  .pr-fmt.on { border-color: #e31e24; background: #fff5f5; box-shadow: 0 0 0 3px rgba(227,30,36,.12); }
+  .pr-fmt__ic { color: #e31e24; flex-shrink: 0; margin-top: .1rem; }
+  .pr-fmt__n { font-size: 1.35rem; font-weight: 600; color: #0a1c20; margin-bottom: .2rem; }
+  .pr-fmt__t { font-size: 1.25rem; color: #718096; }
+
+  /* includes */
+  .pr-inc-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; }
+  .pr-inc { display: flex; gap: 1rem; align-items: flex-start; background: #f7f8fa; border: 1px solid #e7e9ee; border-radius: 1rem; padding: 1.2rem 1.4rem; }
+  .pr-inc__ck { width: 2rem; height: 2rem; border-radius: 50%; background: #d1fae5; color: #065f46; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: .1rem; }
+  .pr-inc__tx { font-size: 1.3rem; color: #4a5568; line-height: 1.5; } .pr-inc__tx strong { color: #0a1c20; font-weight: 600; }
+
+  /* conditions */
+  .pr-cond { display: flex; gap: 1.1rem; align-items: flex-start; padding: 1.3rem 0; border-bottom: 1px solid #eef1f3; }
+  .pr-cond:last-child { border-bottom: none; }
+  .pr-cond__ic { width: 3.4rem; height: 3.4rem; border-radius: .9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pr-cond__t { font-size: 1.35rem; color: #4a5568; line-height: 1.55; } .pr-cond__t strong { color: #0a1c20; font-weight: 600; }
+
+  /* faq */
+  .pr-faq__item { border-bottom: 1px solid #eef1f3; } .pr-faq__item:last-child { border-bottom: none; }
+  .pr-faq__q { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 1.5rem 0; cursor: pointer; font-size: 1.45rem; font-weight: 500; color: #4a5568; background: none; border: none; width: 100%; text-align: left; font-family: inherit; transition: color .15s; }
+  .pr-faq__q:hover { color: #e31e24; }
+  .pr-faq__ic { width: 2.2rem; height: 2.2rem; border-radius: 50%; flex-shrink: 0; border: 1.5px solid #e7e9ee; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #718096; transition: all .18s; }
+  .pr-faq__item.open .pr-faq__ic { background: #e31e24; color: #fff; border-color: #e31e24; transform: rotate(45deg); }
+  .pr-faq__a { font-size: 1.35rem; color: #4a5568; line-height: 1.7; padding-bottom: 0; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding-bottom .4s ease; }
+  .pr-faq__item.open .pr-faq__a { padding-bottom: 1.5rem; }
+
+  /* other promos */
+  .pr-other { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+  .pr-op { display: block; border: 1px solid #e7e9ee; border-radius: 1.2rem; overflow: hidden; transition: all .15s; background: #fff; }
+  .pr-op:hover { border-color: #e31e24; box-shadow: 0 6px 20px rgba(10,28,32,.1); }
+  .pr-op__img { aspect-ratio: 16/9; overflow: hidden; background: #eef1f3; }
+  .pr-op__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
+  .pr-op__img img { transition: none; }
+  .pr-op__body { padding: 1.3rem 1.4rem; }
+  .pr-op__badge { display: inline-block; font-size: 1.05rem; font-weight: 700; padding: .3rem .9rem; border-radius: 10rem; margin-bottom: .7rem; }
+  .pr-op__t { font-size: 1.35rem; font-weight: 600; color: #0a1c20; line-height: 1.3; margin-bottom: .5rem; }
+  .pr-op__d { font-family: "Roboto",sans-serif; font-size: 1.6rem; font-weight: 800; color: #e31e24; letter-spacing: -.02em; }
+  @media (max-width: 767px) { .pr-other { grid-template-columns: 1fr; } }
+
+  /* sidebar order card */
+  .pr-side { display: flex; flex-direction: column; gap: 1.4rem; position: sticky; }
+  .pr-order { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; overflow: hidden; box-shadow: 0 8px 30px rgba(10,28,32,.1); }
+  .pr-order__hdr { background: linear-gradient(135deg,#b91c1c,#e31e24); padding: 2rem 2.2rem; }
+  .pr-order__lbl { font-size: 1.15rem; font-weight: 700; color: rgba(255,255,255,.85); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .7rem; }
+  .pr-order__old { font-family: "Roboto",sans-serif; font-size: 1.6rem; font-weight: 700; color: rgba(255,255,255,.65); text-decoration: line-through; line-height: 1; }
+  .pr-order__price { font-family: "Roboto",sans-serif; font-size: 3rem; font-weight: 800; color: #fff; letter-spacing: -.03em; line-height: 1; margin: .3rem 0 .6rem; }
+  .pr-order__save { display: inline-flex; align-items: center; gap: .4rem; background: rgba(255,255,255,.16); color: #fff; border-radius: 10rem; padding: .4rem 1rem; font-size: 1.15rem; font-weight: 700; }
+  .pr-order__body { padding: 1.6rem 2.2rem; }
+  .pr-ng { display: flex; align-items: center; gap: .8rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 1rem; padding: .9rem 1.2rem; margin-bottom: 1.4rem; font-size: 1.25rem; color: #065f46; font-weight: 500; }
+  .pr-ng__dot { width: .8rem; height: .8rem; border-radius: 50%; background: #4ade80; flex-shrink: 0; animation: prblink 1.5s ease infinite; }
+  @keyframes prblink { 0%,100%{opacity:1} 50%{opacity:.4} }
+  .pr-order__cta { width: 100%; background: linear-gradient(217deg,#f00,#b30909); color: #fff; border: none; border-radius: 1rem; padding: 1.3rem; font-family: inherit; font-size: 1.45rem; font-weight: 700; cursor: pointer; margin-bottom: 1rem; position: relative; overflow: hidden; }
+  .pr-contacts { display: flex; flex-direction: column; gap: .7rem; }
+  .pr-contact { display: flex; align-items: center; gap: .8rem; padding: .9rem 1.2rem; border-radius: 1rem; font-size: 1.3rem; font-weight: 500; cursor: pointer; border: 1px solid #e7e9ee; background: #f7f8fa; color: #0a1c20; font-family: inherit; transition: .15s; text-align: left; }
+  .pr-contact:hover { border-color: #1a4d58; background: #f0f6f7; }
+  .pr-contact svg, .pr-contact img { width: 1.7rem; height: 1.7rem; flex-shrink: 0; }
+  .pr-order__warr { border-top: 1px solid #eef1f3; margin-top: 1.3rem; padding-top: 1.2rem; font-size: 1.2rem; color: #718096; text-align: center; line-height: 1.55; }
+
+  .pr-sb { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; overflow: hidden; }
+  .pr-sb__t { font-size: 1.1rem; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .07em; padding: 1.4rem 1.8rem .9rem; border-bottom: 1px solid #eef1f3; }
+  .pr-spec { display: flex; justify-content: space-between; gap: 1rem; padding: 1rem 1.8rem; font-size: 1.3rem; border-bottom: 1px solid #eef1f3; }
+  .pr-spec:last-child { border-bottom: none; } .pr-spec__l { color: #718096; } .pr-spec__v { color: #0a1c20; font-weight: 600; text-align: right; }
+
+  @media (max-width: 1024px) { .pr-hero__in, .pr-layout { grid-template-columns: 1fr; } .pr-hero__img { display: none; } .pr-side { display: none; } }
+  @media (max-width: 767px) { .pr-hero__title { font-size: 2.8rem; } .pr-hero__disc { font-size: 4rem; } .pr-fmt-grid, .pr-inc-grid { grid-template-columns: 1fr; } }
+
+  [data-appear] { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  [data-appear].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1 !important; transform: none !important; } }
+</style>
+<script src="custom-select.js"></script>
+</helmet>
+
+<div class="cwrap">
+<header class="header">
+    <div class="header__desktop">
+        <div class="header__top">
+            <div class="header__container container">
+                <div class="header__top-inner">
+                    <nav class="header__top-nav" aria-label="Дополнительное меню" data-header-overflow-nav="top">
+                        <a href="#">О компании</a>
+                        <a href="#">Полезная информация</a>
+                        <a href="#">Сведения об образовательной организации</a>
+                        <a href="#">Часто задаваемые вопросы</a>
+                        <a href="#">Отзывы</a>
+                        <a href="#">Контакты</a>
+                    </nav>
+
+                    <details class="header__more header__more--top" data-header-more="top">
+                        <summary class="header__more-toggle">
+                            Ещё
+                        </summary>
+
+                        <div class="header__more-list" data-header-more-list="top"></div>
+                    </details>
+
+                    <a class="header__phone" href="tel:+73512201415">
+                        <span class="header__phone-icon"><img src="главная/images/icon-phone.svg" alt=""></span>
+                        +7 (351) 220-14-15
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="header__main">
+            <div class="header__container container">
+
+                <div class="header__main-inner">
+
+                    <a class="header__logo" href="Главная.dc.html">
+                        <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+                    </a>
+
+                    <nav class="header__main-nav" aria-label="Основное меню" data-header-overflow-nav="main">
+                        <a href="Услуги и цены.dc.html">Категории и цены</a>
+                        <a href="#">Инструкторы</a>
+                        <a href="#">Филиалы</a>
+                        <a class="is-accent" href="Акции.dc.html" style="border-bottom:2px solid #e31e24;">Акции</a>
+                        <a href="#">Оплатить обучение</a>
+                    </nav>
+
+                    <details class="header__more header__more--main" data-header-more="main">
+                        <summary class="header__more-toggle">
+                            Ещё
+                        </summary>
+
+                        <div class="header__more-list" data-header-more-list="main"></div>
+                    </details>
+
+                    <div class="socials header__socials">
+                        <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4" />
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20" />
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4" />
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20" />
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <a class="btn btn--primary header__button" href="#callback" data-scroll-to>
+                        Записаться
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="mobile-header header__mobile" data-mobile-header>
+        <div class="mobile-header__top-nav">
+            <a href="">О компании</a>
+            <a href="">Контакты</a>
+        </div>
+        <div class="mobile-header__bar">
+            <a class="mobile-header__logo" href="Главная.dc.html">
+                <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+            </a>
+
+            <a class="mobile-header__phone" href="tel:+73512201415">
+            <span class="mobile-header__phone-icon">
+                <img src="главная/images/icon-phone-red.svg" alt="">
+            </span>
+                +7 (351) 220-14-15
+            </a>
+
+            <button
+                    class="mobile-header__toggle"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    data-mobile-menu-toggle
+            >
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-header__panel" aria-hidden="true" data-mobile-menu>
+            <div class="mobile-header__panel-inner">
+                <nav class="mobile-header__main-nav" aria-label="Основное меню">
+                    <a href="Услуги и цены.dc.html">Категории и цены</a>
+                    <a href="#">Инструкторы</a>
+                    <a href="#">Филиалы</a>
+                    <a class="is-accent" href="Акции.dc.html" style="border-bottom:2px solid #e31e24;">Акции</a>
+                    <a href="#">Оплатить обучение</a>
+                </nav>
+
+                <nav class="mobile-header__secondary-nav" aria-label="Дополнительное меню">
+                    <a href="#">О компании</a>
+                    <a href="#">Полезная информация</a>
+                    <a href="#">Сведения об образовательной организации</a>
+                    <a href="#">Часто задаваемые вопросы</a>
+                    <a href="#">Отзывы</a>
+                    <a href="#">Контакты</a>
+                </nav>
+
+                <div class="mobile-header__bottom">
+                    <a class="mobile-header__contact" href="tel:+73512201415">
+                        <span class="mobile-header__contact-icon">
+                            <img src="главная/images/icon-phone-red.svg" alt="">
+                        </span>
+                        +7 (351) 220-14-15
+                    </a>
+                    <div class="socials mobile-header__socials header__socials">
+
+                        <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4"></rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20"></path>
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4"></rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20"></path>
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="pr-hero" id="prHero">
+  <svg class="pr-hero__spark" viewBox="0 0 24 24" fill="rgba(255,255,255,.06)" style="position:absolute;right:-4rem;top:-5rem;width:28rem;height:28rem;pointer-events:none;"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M4 4l2 2M18 18l2 2M1 12h3M20 12h3M4 20l2-2M18 6l2-2" stroke="rgba(255,255,255,.06)" stroke-width="2" stroke-linecap="round"/></svg>
+  <div class="container">
+    <div class="pr-hero__in">
+      <div>
+        <nav class="pr-crumbs" aria-label="Хлебные крошки">
+          <a href="Главная.dc.html">Главная</a><span class="pr-crumbs__sep">›</span>
+          <a href="Акции.dc.html">Акции и скидки</a><span class="pr-crumbs__sep">›</span>
+          <span class="pr-crumbs__cur">Успей за лето!</span>
+        </nav>
+        <div class="pr-hero__label"><span>Акции и скидки</span><span style="opacity:.4;">·</span><span>Летняя акция</span></div>
+        <h1 class="pr-hero__title">Успей за лето!</h1>
+        <div class="pr-hero__disc">−2 000 ₽</div>
+        <div class="pr-hero__note">на ускоренный курс категории B · июнь – август</div>
+        <div class="pr-hero__badges">
+          <span class="pr-hbadge pr-hbadge--hot"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.3rem;height:1.3rem;"><path d="M12 3c1 3-1.5 4-1.5 6.5A2.5 2.5 0 0 0 12 12a2.5 2.5 0 0 0 2-4c2 1.5 3 3.5 3 6a5 5 0 0 1-10 0c0-3 2-4.5 5-11z"/></svg>Горячая акция</span>
+          <span class="pr-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>1,5 месяца</span>
+          <span class="pr-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Июнь – август 2026</span>
+          <span class="pr-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>29 филиалов</span>
+        </div>
+        <div class="pr-count">
+          <span class="pr-count__lbl">До конца акции:</span>
+          <div class="pr-count__row" data-countdown>
+            <div class="pr-seg"><div class="pr-seg__n" data-t="d">00</div><div class="pr-seg__l">дней</div></div>
+            <div class="pr-seg"><div class="pr-seg__n" data-t="h">00</div><div class="pr-seg__l">часов</div></div>
+            <div class="pr-seg"><div class="pr-seg__n" data-t="m">00</div><div class="pr-seg__l">минут</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="pr-hero__img">
+        <img src="https://dosaaf8marta.ru/upload/iblock/50b/s34o85u8fjgljiy7o5k35yhr1h2ni324/ChatGPT-Image-20-apr.-2026-g._-10_39_47.png" alt="Успей за лето – скидка 2 000 ₽ на ускоренный курс ДОСААФ" loading="eager">
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="pr-layout">
+    <main class="pr-main">
+
+      <div class="pr-card" data-appear>
+        <div class="pr-eyebrow">Стоимость</div>
+        <h2 class="pr-title">Цена со скидкой</h2>
+        <div class="pr-price">
+          <div><div class="pr-price__old-l">Обычная цена</div><div class="pr-price__old">66 000 ₽</div></div>
+          <div>
+            <div class="pr-price__save"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.2rem;height:1.2rem;"><path d="M12 3c1 3-1.5 4-1.5 6.5A2.5 2.5 0 0 0 12 12a2.5 2.5 0 0 0 2-4c2 1.5 3 3.5 3 6a5 5 0 0 1-10 0c0-3 2-4.5 5-11z"/></svg>Экономия 2 000 ₽</div>
+            <div class="pr-price__new">64 000 ₽</div>
+            <div class="pr-price__sub">Ускоренный курс · 1,5 месяца · рассрочка от 5 000 ₽/мес</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1.8rem;">
+          <button class="pr-order__cta" data-ripple data-open-modal style="width:auto;flex:1;min-width:20rem;margin-bottom:0;">Записаться со скидкой</button>
+          <a href="Категория B Стандарт.dc.html" class="pr-contact" style="flex:1;min-width:16rem;justify-content:center;">Подробнее о курсе</a>
+        </div>
+      </div>
+
+      <div class="pr-card" data-appear>
+        <div class="pr-eyebrow">О курсе</div>
+        <h2 class="pr-title">Ускоренный курс категории B – что это</h2>
+        <p class="pr-about">Записывайтесь в летние группы автошколы и проходите обучение в ускоренном формате – всего за 1,5 месяца. Удобный вариант для тех, кто хочет начать летом и не растягивать обучение надолго. Занятия по теории – 3 раза в неделю (утром, днём или вечером), вождение по индивидуальному графику.</p>
+        <div style="font-size:1.4rem;font-weight:600;color:#0a1c20;margin:1.8rem 0 1.1rem;">Выберите удобное расписание:</div>
+        <div class="pr-fmt-grid" data-fmts></div>
+      </div>
+
+      <div class="pr-card" data-appear>
+        <div class="pr-eyebrow">Что входит</div>
+        <h2 class="pr-title">Что включено в стоимость</h2>
+        <div class="pr-inc-grid" data-inc></div>
+      </div>
+
+      <div class="pr-card" data-appear>
+        <div class="pr-eyebrow">Условия</div>
+        <h2 class="pr-title">Условия акции</h2>
+        <div data-conds></div>
+      </div>
+
+      <div class="pr-card" data-appear>
+        <div class="pr-eyebrow">Вопросы</div>
+        <h2 class="pr-title">Частые вопросы об акции</h2>
+        <div class="pr-faq" data-faq></div>
+      </div>
+
+      <div class="pr-card" data-appear>
+        <div class="pr-eyebrow">Ещё выгоднее</div>
+        <h2 class="pr-title">Другие акции</h2>
+        <div class="pr-other" data-other></div>
+        <a href="Акции.dc.html" style="display:inline-flex;align-items:center;gap:.5rem;margin-top:1.6rem;font-size:1.35rem;color:#e31e24;font-weight:600;">Все акции и скидки<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.4rem;height:1.4rem;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
+      </div>
+
+    </main>
+
+    <aside class="pr-side" id="prSide">
+      <div class="pr-order">
+        <div class="pr-order__hdr">
+          <div class="pr-order__lbl">Ускоренный курс · Кат. B</div>
+          <div class="pr-order__old">66 000 ₽</div>
+          <div class="pr-order__price">64 000 ₽</div>
+          <div class="pr-order__save"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.2rem;height:1.2rem;"><path d="M12 3c1 3-1.5 4-1.5 6.5A2.5 2.5 0 0 0 12 12a2.5 2.5 0 0 0 2-4c2 1.5 3 3.5 3 6a5 5 0 0 1-10 0c0-3 2-4.5 5-11z"/></svg>Скидка 2 000 ₽ · Успей за лето</div>
+        </div>
+        <div class="pr-order__body">
+          <div class="pr-ng"><span class="pr-ng__dot"></span>Ближайшая летняя группа – 16 июня · 4 места</div>
+          <button class="pr-order__cta" data-ripple data-open-modal>Записаться со скидкой</button>
+          <div class="pr-contacts">
+            <button class="pr-contact" data-open-modal><svg viewBox="0 0 16 16" fill="#1a4d58" xmlns="http://www.w3.org/2000/svg"><path d="M14.7011 1.41966L0.525845 6.91423C-0.0445927 7.1701 -0.23753 7.68251 0.38797 7.9606L4.02453 9.12226L12.8173 3.66007C13.2974 3.31716 13.7889 3.4086 13.3659 3.78582L5.81416 10.6588L5.57694 13.5674C5.79666 14.0165 6.19897 14.0186 6.45559 13.7954L8.54491 11.8082L12.1232 14.5016C12.9543 14.9961 13.4065 14.677 13.5853 13.7705L15.9323 2.59957C16.176 1.48379 15.7605 0.992164 14.7011 1.41966Z"/></svg>Написать в Telegram</button>
+            <button class="pr-contact" data-open-modal><svg viewBox="0 0 19 19" fill="#1a4d58" xmlns="http://www.w3.org/2000/svg" style="width:1.7rem;height:1.7rem;"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.80239 4.68837C7.31668 4.55752 5.37691 6.28897 4.94917 8.99899C4.59494 11.2432 5.22298 13.9778 5.76017 14.1155C5.98802 14.1738 6.53632 13.7529 6.93523 13.3752C7.01023 13.3042 7.12363 13.2923 7.21158 13.3463C7.83342 13.728 8.53747 14.0148 9.31365 14.0557C11.8655 14.19 14.127 12.1851 14.2606 9.62324C14.3943 7.06134 12.3543 4.8227 9.80239 4.68837ZM5.63989 17.6987C5.54364 17.6303 5.41104 17.6489 5.33039 17.7352C4.25232 18.8895 1.49329 19.6991 1.36691 18.1237C1.36691 16.8894 1.09074 15.8493 0.786665 14.7041C0.414257 13.3015 0 11.7413 0 9.47377C0 4.06652 4.41764 0 9.65547 0C14.8933 0 19 4.26506 19 9.52629C19 14.7875 14.7626 18.9475 9.70503 18.9475C7.91074 18.9475 7.04002 18.6938 5.63989 17.6987Z"/></svg>Написать в MAX</button>
+            <a class="pr-contact" href="tel:+73512201415"><svg viewBox="0 0 24 24" fill="#1a4d58" style="width:1.7rem;height:1.7rem;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg>8 (351) 220-14-15</a>
+          </div>
+          <div class="pr-order__warr">Скидка применяется автоматически при записи в летнюю группу</div>
+        </div>
+      </div>
+
+      <div class="pr-sb">
+        <div class="pr-sb__t">Ускоренный курс · подробнее</div>
+        <div class="pr-spec"><span class="pr-spec__l">Срок обучения</span><span class="pr-spec__v">1,5 месяца</span></div>
+        <div class="pr-spec"><span class="pr-spec__l">Теория</span><span class="pr-spec__v">3 раза в неделю</span></div>
+        <div class="pr-spec"><span class="pr-spec__l">Вождение</span><span class="pr-spec__v">54 часа + тренажёр</span></div>
+        <div class="pr-spec"><span class="pr-spec__l">Формат теории</span><span class="pr-spec__v">Очно или онлайн</span></div>
+        <div class="pr-spec"><span class="pr-spec__l">Экзамен в ГИБДД</span><span class="pr-spec__v">На учебном авто</span></div>
+        <a href="Категория B Стандарт.dc.html" class="pr-spec" style="color:#1a4d58;font-weight:600;justify-content:center;"><span>Всё о категории B<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-.1em;margin-left:.3em;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></span></a>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="quick-start">
+  <div class="quick-start__container container">
+    <h2 class="quick-start__title">Успей записаться <span>до конца лета</span></h2>
+    <p class="quick-start__text">Скидка 2 000 ₽ действует на все ускоренные группы июня, июля и августа.</p>
+    <div class="contact-pills quick-start__contacts">
+      <a class="contact-pill contact-pill--red" data-open-modal href="#">Записаться со скидкой</a>
+      <a class="contact-pill contact-pill--telegram" href="#" target="_blank" rel="noopener"><span class="contact-pill__icon"><img src="главная/images/icon-telegram.svg" alt=""></span>Написать в Telegram</a>
+      <a class="contact-pill contact-pill--max" href="#" target="_blank" rel="noopener"><span class="contact-pill__icon"><img src="главная/images/icon-max.svg" alt=""></span>Написать в MAX</a>
+      <a class="contact-pill contact-pill--phone" href="tel:+73512201415"><span class="contact-pill__icon"><img src="главная/images/icon-phone.svg" alt=""></span>+7 (351) 220-14-15</a>
+    </div>
+    <p class="quick-start__note">Ответим за 15 минут · Пн–Пт 9:00–21:00 · Сб–Вс 10:00–16:00</p>
+  </div>
+</section>
+
+<footer class="footer">
+    <div class="footer__container container">
+        <div class="footer__top">
+            <a class="footer__logo" href="Главная.dc.html">
+                <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+            </a>
+
+            <nav class="footer__nav" aria-label="Навигация в подвале">
+                <div class="footer__group">
+                    <h2 class="footer__title">Категории прав</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Категория A – мотоцикл</a></li>
+                        <li><a href="#">Категория B – легковые</a></li>
+                        <li><a href="#">Категория C – грузовые</a></li>
+                        <li><a href="#">Категория D – автобусы</a></li>
+                        <li><a href="#">Категория E – прицепы</a></li>
+                        <li><a href="#">Переподготовка C / B</a></li>
+                        <li><a href="#">Контраварийная</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">О школе</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Сотрудники и администрация</a></li>
+                        <li><a href="#">Инструкторы</a></li>
+                        <li><a href="#">Мероприятия</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a class="footer__accent" href="#">Акции и скидки</a></li>
+                        <li><a class="footer__accent" href="#">Купить сертификат</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">Образовательная организация</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Сведения об организации</a></li>
+                        <li><a href="#">Основные сведения</a></li>
+                        <li><a href="#">Структура организации</a></li>
+                        <li><a href="#">Документы и лицензии</a></li>
+                        <li><a href="#">Образовательные стандарты</a></li>
+                        <li><a href="#">Материально-техническое обеспечение</a></li>
+                        <li><a href="#">Финансово-хоз. деятельность</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">Помощь</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Часто задаваемые вопросы</a></li>
+                        <li><a href="#">Полезная информация</a></li>
+                        <li><a href="#">Отзывы</a></li>
+                        <li><a href="#">Все 29 филиалов</a></li>
+                        <li><a href="#">Оплатить обучение</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <div class="footer__bottom">
+            <p class="footer__copy">
+                © ДОСААФ Автошкола · Челябинск · ул. 8 Марта, 108
+            </p>
+
+            <div class="socials footer__socials">
+                <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20" />
+                    </svg>
+                </a>
+
+                <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20" />
+                    </svg>
+                </a>
+
+                <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<div class="p-modal" id="prModal" style="display:none;position:fixed;inset:0;background:rgba(10,28,32,.6);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;padding:1.6rem;">
+  <div style="background:#fff;border-radius:2rem;padding:3.2rem;max-width:44rem;width:100%;box-shadow:0 20px 60px rgba(10,28,32,.3);">
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:2rem;">
+      <div><div style="font-family:Roboto,sans-serif;font-size:1.8rem;font-weight:700;color:#0a1c20;letter-spacing:-.02em;">Записаться со скидкой</div><div style="font-size:1.25rem;color:#e31e24;margin-top:.3rem;font-weight:600;">Успей за лето – скидка 2 000 ₽ · 64 000 ₽</div></div>
+      <button data-close-modal style="background:#f7f8fa;border:none;width:3.2rem;height:3.2rem;border-radius:50%;cursor:pointer;font-size:1.6rem;color:#4a5568;flex-shrink:0;">✕</button>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2rem;">
+      <div style="display:flex;flex-direction:column;gap:.5rem;"><label style="font-size:1.1rem;font-weight:600;color:#718096;text-transform:uppercase;letter-spacing:.05em;">Ваше имя</label><input placeholder="Иван Иванов" style="padding:1.1rem 1.4rem;border:1.5px solid #e7e9ee;border-radius:1rem;font-size:1.4rem;font-family:inherit;outline:none;"></div>
+      <div style="display:flex;flex-direction:column;gap:.5rem;"><label style="font-size:1.1rem;font-weight:600;color:#718096;text-transform:uppercase;letter-spacing:.05em;">Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__" style="padding:1.1rem 1.4rem;border:1.5px solid #e7e9ee;border-radius:1rem;font-size:1.4rem;font-family:inherit;outline:none;"></div>
+      <div style="display:flex;flex-direction:column;gap:.5rem;"><label style="font-size:1.1rem;font-weight:600;color:#718096;text-transform:uppercase;letter-spacing:.05em;">Удобное расписание</label><select id="prModalSch" style="padding:1.1rem 1.4rem;border:1.5px solid #e7e9ee;border-radius:1rem;font-size:1.4rem;font-family:inherit;outline:none;background:#fff;"><option value="">Выберите формат...</option><option>Утренние (9:00)</option><option>Дневные (13:00)</option><option>Вечерние (18:00–19:00)</option></select></div>
+      <button data-ripple id="prModalSubmit" style="background:linear-gradient(217deg,#f00,#b30909);color:#fff;border:none;border-radius:1rem;padding:1.4rem;font-size:1.5rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:.4rem;">Записаться со скидкой</button>
+    </div>
+  </div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this._init) return;
+    this._init = true;
+    this._build();
+    this._wire();
+    this._syncOffsets();
+    this._initAppear();
+    this._startCountdown();
+    this._loadSiteScripts();
+    window.addEventListener('resize', this._syncOffsets);
+    const header = document.querySelector('.header');
+    if (header && 'ResizeObserver' in window) { this._ro = new ResizeObserver(() => requestAnimationFrame(() => this._syncOffsets())); this._ro.observe(header); }
+    document.querySelectorAll('.header img').forEach((img) => { if (!img.complete) img.addEventListener('load', this._syncOffsets, { once: true }); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._syncOffsets());
+    [200, 600, 1200, 2000].forEach((t) => setTimeout(this._syncOffsets, t));
+    let ticking = false;
+    window.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { this._syncOffsets(); ticking = false; }); }, { passive: true });
+  }
+  renderVals() { return {}; }
+
+  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.7) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2rem') + ';height:' + (size || '2rem') + ';">' + inner + '</svg>'; }
+
+  _syncOffsets = () => {
+    const header = document.querySelector('.header');
+    const hero = document.getElementById('prHero');
+    const side = document.getElementById('prSide');
+    if (!header) return;
+    const fh = header.offsetHeight;
+    if (hero) hero.style.paddingTop = (fh + 48) + 'px';
+    if (side) {
+      const gap = 16, topPx = fh + gap;
+      const vh = window.innerHeight, ah = side.offsetHeight;
+      side.style.top = (ah + topPx > vh) ? (vh - ah - gap) + 'px' : topPx + 'px';
+    }
+  };
+
+  _build() {
+    const P = {
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/>',
+      cal: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+      check: '<path d="M20 6L9 17l-5-5"/>', bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+      money: '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2 0 0 1 5 0c0 1.5-5 1-5 3a2.5 2 0 0 0 5 0"/>',
+      doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/>',
+      ban: '<circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/>',
+    };
+    // formats
+    const fmts = [
+      ['sun', 'Утренние группы', 'Начало в 9:00 · 3 раза в неделю'],
+      ['clock', 'Дневные группы', 'Начало в 13:00 · 3 раза в неделю'],
+      ['moon', 'Вечерние группы', 'Начало в 18:00–19:00 · 3 раза в неделю'],
+      ['cal', 'Группы выходного дня', 'По субботам · интенсив'],
+    ];
+    const fg = document.querySelector('[data-fmts]');
+    if (fg) {
+      fg.innerHTML = fmts.map((f, i) => '<div class="pr-fmt' + (i === 0 ? ' on' : '') + '"><div class="pr-fmt__ic">' + this._ic(P[f[0]], '2rem') + '</div><div><div class="pr-fmt__n">' + f[1] + '</div><div class="pr-fmt__t">' + f[2] + '</div></div></div>').join('');
+      fg.querySelectorAll('.pr-fmt').forEach((el) => el.addEventListener('click', () => { fg.querySelectorAll('.pr-fmt').forEach((x) => x.classList.remove('on')); el.classList.add('on'); }));
+    }
+    // includes
+    const inc = [
+      ['Весь курс лекций', ' по теории ПДД – очно или онлайн'],
+      ['54 часа вождения', ' + 2 часа на тренажёре'],
+      ['Топливо', ' на всё время обучения'],
+      ['Приложение для учеников', ' – видеоуроки и билеты'],
+      ['Внутренние экзамены', ' в составе группы'],
+      ['Сопровождение', ' на экзамен в ГИБДД'],
+    ];
+    const ig = document.querySelector('[data-inc]');
+    if (ig) ig.innerHTML = inc.map((x) => '<div class="pr-inc"><div class="pr-inc__ck">' + this._ic(P.check, '1.1rem', 3) + '</div><div class="pr-inc__tx"><strong>' + x[0] + '</strong>' + x[1] + '</div></div>').join('');
+    // conditions
+    const conds = [
+      ['#92400e', '#fef3c7', 'cal', '<strong>Сроки:</strong> акция действует на записи в группы июня, июля и августа 2026 года.'],
+      ['#991b1b', '#fee2e2', 'bolt', '<strong>Только ускоренный формат:</strong> срок обучения 1,5 месяца. На стандартный курс (2,5 мес.) скидка не распространяется.'],
+      ['#065f46', '#d1fae5', 'money', '<strong>Скидка 2 000 ₽</strong> применяется при заключении договора. Итоговая цена – 64 000 ₽.'],
+      ['#1a4d58', '#e2f1f3', 'doc', '<strong>Документы не нужны:</strong> акция действует для всех без ограничений – просто упомяните её при записи.'],
+      ['#475569', '#eef2f4', 'ban', '<strong>Не суммируется</strong> с другими акциями. На один договор – одна акция. С рассрочкой сочетается.'],
+    ];
+    const cg = document.querySelector('[data-conds]');
+    if (cg) cg.innerHTML = conds.map((c) => '<div class="pr-cond"><div class="pr-cond__ic" style="background:' + c[1] + ';color:' + c[0] + ';">' + this._ic(P[c[2]], '1.8rem') + '</div><div class="pr-cond__t">' + c[3] + '</div></div>').join('');
+    // faq
+    const faq = [
+      ['Нужно ли что-то специально делать, чтобы получить скидку?', 'Нет. Просто запишитесь на ускоренный курс июня, июля или августа – скидка 2 000 ₽ применяется автоматически при заключении договора. Упомяните акцию менеджеру.'],
+      ['Акция распространяется на онлайн-формат?', 'Да. Скидка действует на ускоренный курс во всех форматах теории – очно и онлайн. Главное условие – именно ускоренный формат (1,5 месяца).'],
+      ['Можно ли оплатить со скидкой в рассрочку?', 'Да. Скидка применяется к стоимости курса (64 000 ₽), после чего сумма делится на части по условиям беспроцентной рассрочки. Первоначальный взнос – от 5 000 ₽.'],
+      ['До какого числа действует акция?', 'Акция действует на записи в летние группы – июнь, июль и август 2026 года. Количество мест в ускоренных группах ограничено, рекомендуем записаться заранее.'],
+    ];
+    const fq = document.querySelector('[data-faq]');
+    if (fq) fq.innerHTML = faq.map((f) => '<div class="pr-faq__item"><button class="pr-faq__q">' + f[0] + '<span class="pr-faq__ic">+</span></button><div class="pr-faq__a">' + f[1] + '</div></div>').join('');
+
+    // other promos
+    const other = [
+      { img: 'https://dosaaf8marta.ru/upload/resize_cache/iblock/8af/4ejjg3nsmzcfdm0livsoi62fv6zui8mt/293_253_2/Skidka-dlya-shkolnikov-na-avtoshkolu.png', bg: '#d1fae5', col: '#065f46', badge: 'Школьникам', t: 'Скидка школьникам', d: '−2 000 ₽' },
+      { img: 'https://dosaaf8marta.ru/upload/resize_cache/iblock/904/2urvvg50c1v5v2mhlaay19oqs3c1s4yt/293_253_2/Voditel-s-pravami-i-reklamoy.png', bg: '#d1fae5', col: '#065f46', badge: 'Вдвоём', t: 'Вместе дешевле!', d: '−2 000 ₽ каждому' },
+      { img: 'https://dosaaf8marta.ru/upload/resize_cache/iblock/073/293_253_2/1.jpg.png', bg: '#ede9fe', col: '#5b21b6', badge: 'Корпоративная', t: 'Сотрудникам ЧМК', d: '−2 000 ₽ / 10%' },
+    ];
+    const og = document.querySelector('[data-other]');
+    if (og) og.innerHTML = other.map((o) => '<a href="Акции.dc.html" class="pr-op"><div class="pr-op__img"><img src="' + o.img + '" alt="' + o.t + '" loading="lazy"></div><div class="pr-op__body"><span class="pr-op__badge" style="background:' + o.bg + ';color:' + o.col + ';">' + o.badge + '</span><div class="pr-op__t">' + o.t + '</div><div class="pr-op__d">' + o.d + '</div></div></a>').join('');
+  }
+
+  _wire() {
+    document.querySelectorAll('.pr-faq__q').forEach((btn) => btn.addEventListener('click', () => {
+      const item = btn.closest('.pr-faq__item'); const open = item.classList.contains('open');
+      document.querySelectorAll('.pr-faq__item').forEach((i) => { i.classList.remove('open'); const a = i.querySelector('.pr-faq__a'); if (a) a.style.maxHeight = null; });
+      if (!open) { item.classList.add('open'); const a = item.querySelector('.pr-faq__a'); if (a) a.style.maxHeight = (a.scrollHeight + 24) + 'px'; }
+    }));
+    const modal = document.getElementById('prModal');
+    document.querySelectorAll('[data-open-modal]').forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); if (modal) modal.style.display = 'flex'; }));
+    document.querySelectorAll('[data-close-modal]').forEach((b) => b.addEventListener('click', () => modal.style.display = 'none'));
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.style.display = 'none'; });
+    const ms = document.getElementById('prModalSubmit'); if (ms) ms.addEventListener('click', () => { ms.textContent = '✓ Заявка принята!'; ms.style.background = '#059669'; setTimeout(() => modal.style.display = 'none', 1600); });
+    document.querySelectorAll('[data-ripple]').forEach((el) => el.addEventListener('mouseenter', (e) => this._ripple(el, e)));
+  }
+
+  _ripple(el, e) {
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    el.style.overflow = 'hidden';
+    const rect = el.getBoundingClientRect(); const size = Math.max(rect.width, rect.height);
+    const rip = document.createElement('span');
+    rip.style.cssText = 'position:absolute;pointer-events:none;border-radius:50%;width:' + size + 'px;height:' + size + 'px;left:' + (e.clientX - rect.left) + 'px;top:' + (e.clientY - rect.top) + 'px;transform:translate(-50%,-50%) scale(0);background:rgba(255,255,255,.5);z-index:0;';
+    rip.animate([{ transform: 'translate(-50%,-50%) scale(0)', opacity: .7 }, { transform: 'translate(-50%,-50%) scale(2.6)', opacity: 0 }], { duration: 800, easing: 'ease-out' });
+    el.appendChild(rip); setTimeout(() => rip.remove(), 820);
+  }
+
+  _startCountdown() {
+    const end = Date.now() + (23 * 864e5 + 11 * 36e5 + 42 * 6e4);
+    const pad = (n) => String(n).padStart(2, '0');
+    const tick = () => {
+      const diff = Math.max(0, end - Date.now());
+      const d = Math.floor(diff / 864e5), h = Math.floor((diff % 864e5) / 36e5), m = Math.floor((diff % 36e5) / 6e4);
+      document.querySelectorAll('[data-t="d"]').forEach((e) => e.textContent = pad(d));
+      document.querySelectorAll('[data-t="h"]').forEach((e) => e.textContent = pad(h));
+      document.querySelectorAll('[data-t="m"]').forEach((e) => e.textContent = pad(m));
+    };
+    tick(); this._timer = setInterval(tick, 20000);
+  }
+
+  _initAppear() {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('[data-appear]').forEach((el) => el.classList.add('is-in')); return; }
+    const io = new IntersectionObserver((ents, ob) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); ob.unobserve(en.target); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('[data-appear]').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in'); else io.observe(el); });
+  }
+
+  _loadSiteScripts() {
+    const load = (src) => new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.body.appendChild(s); });
+    (async () => {
+      await load('https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js');
+      await load('главная/js/ripple/vanilla-ripplejs.js');
+      await load('главная/js/script.js');
+      this._syncOffsets();
+    })();
+  }
+}
+</script>
+</body>
+</html>

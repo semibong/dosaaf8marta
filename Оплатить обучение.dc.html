@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="главная/css/reset.css">
+<link rel="stylesheet" href="главная/css/style.css">
+<style>
+  html, body { background: #f4f6f8; }
+  a { text-decoration: none; }
+  .op-card__sub a, .op-note a, .op-faq__a a { text-decoration: underline; text-underline-offset: .2rem; }
+
+  .op-crumbs { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; font-size: 1.25rem; color: rgba(255,255,255,.6); margin-bottom: 1.6rem; position: relative; z-index: 1; }
+  .op-crumbs a { color: rgba(255,255,255,.6); } .op-crumbs a:hover { color: #fff; }
+  .op-crumbs__sep { opacity: .5; } .op-crumbs__cur { color: rgba(255,255,255,.9); font-weight: 500; }
+
+  .op-hero { background: linear-gradient(120deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.9) 45%, rgba(26,77,88,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 4.2rem 0; position: relative; overflow: hidden; }
+  .op-hero::after { content: ''; position: absolute; top: -8rem; right: -10rem; width: 34rem; height: 34rem; border-radius: 50%; border: 6rem solid rgba(255,255,255,.05); pointer-events: none; }
+  .op-hero__in { position: relative; z-index: 1; }
+  .op-hero__label { font-size: 1.2rem; font-weight: 600; color: #f59e0b; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem; }
+  .op-hero__title { font-family: "Roboto",sans-serif; font-size: 3.6rem; font-weight: 700; color: #fff; letter-spacing: -.03em; line-height: 1.12; margin-bottom: 1.1rem; }
+  .op-hero__sub { font-size: 1.5rem; color: rgba(255,255,255,.78); line-height: 1.65; margin-bottom: 2rem; max-width: 52rem; }
+  .op-hero__badges { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .op-hbadge { display: inline-flex; align-items: center; gap: .6rem; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 10rem; padding: .7rem 1.4rem; font-size: 1.3rem; color: #fff; font-weight: 500; }
+  .op-hbadge svg { color: #f59e0b; flex-shrink: 0; }
+
+  .op-layout { display: grid; grid-template-columns: 1fr 30rem; gap: 2.8rem; padding: 3rem 0 5.6rem; align-items: start; }
+  .op-main { min-width: 0; }
+  .op-card { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; padding: 2.2rem 2.4rem; margin-bottom: 1.6rem; }
+  .op-card__title { font-family: "Roboto",sans-serif; font-size: 1.8rem; font-weight: 700; color: #0a1c20; letter-spacing: -.02em; margin-bottom: .5rem; }
+  .op-card__sub { font-size: 1.35rem; color: #718096; line-height: 1.6; margin-bottom: 1.6rem; }
+
+  /* method tabs */
+  .op-methods { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; }
+  .op-method { border: 2px solid #e7e9ee; border-radius: 1.3rem; padding: 1.6rem 1.8rem; cursor: pointer; transition: all .15s; background: #fff; text-align: left; font-family: inherit; }
+  .op-method:hover { border-color: #1a4d58; background: #f0f6f7; }
+  .op-method.on { border-color: #1a4d58; background: #f0f6f7; box-shadow: 0 0 0 3px rgba(26,77,88,.12); }
+  .op-method__ico { color: #1a4d58; margin-bottom: .8rem; }
+  .op-method__name { font-size: 1.45rem; font-weight: 600; color: #0a1c20; margin-bottom: .3rem; }
+  .op-method__desc { font-size: 1.25rem; color: #718096; line-height: 1.5; }
+  .op-method__tag { display: inline-flex; align-items: center; gap: .35rem; font-size: 1.05rem; font-weight: 700; padding: .25rem .8rem; border-radius: 10rem; margin-top: .7rem; }
+  .op-tag-instant { background: #d1fae5; color: #065f46; } .op-tag-free { background: #e2f1f3; color: #1a5c72; }
+
+  .op-panel { display: none; }
+  .op-panel.on { display: block; }
+
+  .op-online { background: linear-gradient(135deg,#0a1c20,#1a4d58); border-radius: 1.3rem; padding: 2rem; margin-bottom: 1.6rem; position: relative; overflow: hidden; }
+  .op-online::before { content: ''; position: absolute; top: -3rem; right: -3rem; width: 15rem; height: 15rem; border-radius: 50%; border: 3rem solid rgba(255,255,255,.05); pointer-events: none; }
+  .op-online__t { font-family: "Roboto",sans-serif; font-size: 1.5rem; font-weight: 700; color: #fff; letter-spacing: -.02em; margin-bottom: .4rem; }
+  .op-online__s { font-size: 1.25rem; color: rgba(255,255,255,.65); margin-bottom: 1.4rem; }
+  .op-logos { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .op-logo { background: #fff; border-radius: .6rem; padding: .6rem 1.2rem; font-family: "Roboto",sans-serif; font-size: 1.2rem; font-weight: 800; color: #0a1c20; letter-spacing: .03em; }
+
+  .op-frow { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+  .op-fg { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1.2rem; }
+  .op-fg label { font-size: 1.1rem; font-weight: 600; color: #718096; text-transform: uppercase; letter-spacing: .05em; }
+  .op-fg input { padding: 1.2rem 1.4rem; border: 1.5px solid #e7e9ee; border-radius: 1rem; font-size: 1.4rem; font-family: inherit; color: #4a5568; outline: none; background: #fff; transition: border-color .15s; }
+  .op-fg input:focus { border-color: #1a4d58; }
+  .op-amount { position: relative; display: flex; align-items: center; }
+  .op-amount input { flex: 1; font-family: "Roboto",sans-serif; font-weight: 700; }
+  .op-amount__cur { position: absolute; right: 1.4rem; font-size: 1.5rem; font-weight: 700; color: #718096; pointer-events: none; }
+  .op-summary { display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 1rem; padding: 1.2rem 1.4rem; margin: 1.2rem 0; font-size: 1.3rem; color: #065f46; }
+  .op-summary.vis { display: block; }
+  .op-cta { width: 100%; background: linear-gradient(217deg,#f00,#b30909); color: #fff; border: none; border-radius: 1rem; padding: 1.4rem; font-family: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer; position: relative; overflow: hidden; }
+  .op-note { font-size: 1.15rem; color: #718096; line-height: 1.55; margin-top: 1rem; text-align: center; }
+
+  .op-transfer { background: #f7f8fa; border: 1px solid #e7e9ee; border-radius: 1.3rem; padding: 1.8rem; margin-bottom: 1.6rem; }
+  .op-transfer__t { font-size: 1.35rem; font-weight: 600; color: #0a1c20; margin-bottom: 1rem; }
+  .op-titem { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; border-bottom: 1px solid #e7e9ee; }
+  .op-titem:last-child { border-bottom: none; }
+  .op-titem__l { font-size: 1.3rem; color: #718096; } .op-titem__v { font-size: 1.35rem; font-weight: 600; color: #0a1c20; display: flex; align-items: center; gap: .8rem; }
+  .op-copy { background: #fff; border: 1px solid #e7e9ee; border-radius: .6rem; padding: .4rem 1rem; font-size: 1.15rem; color: #718096; cursor: pointer; transition: all .15s; font-family: inherit; }
+  .op-copy:hover { border-color: #1a4d58; color: #1a4d58; background: #f0f6f7; } .op-copy.done { border-color: #059669; color: #059669; }
+  .op-warn { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 1rem; padding: 1.2rem 1.6rem; font-size: 1.3rem; color: #92400e; margin-bottom: 1.6rem; line-height: 1.6; display: flex; gap: .8rem; align-items: flex-start; }
+  .op-warn svg { flex-shrink: 0; margin-top: .2rem; }
+
+  .op-office-info { background: #e2f1f3; border-radius: 1rem; padding: 1.3rem 1.6rem; font-size: 1.35rem; color: #1a4d58; line-height: 1.6; margin-bottom: 1.6rem; display: flex; gap: .8rem; align-items: flex-start; }
+  .op-office-info svg { flex-shrink: 0; margin-top: .2rem; }
+  .op-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+  .op-step { background: #f7f8fa; border-radius: 1.2rem; padding: 1.6rem; text-align: center; }
+  .op-step__n { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: #1a4d58; color: #fff; font-family: "Roboto",sans-serif; font-size: 1.4rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto .9rem; }
+  .op-step__t { font-size: 1.3rem; font-weight: 600; color: #0a1c20; margin-bottom: .4rem; }
+  .op-step__x { font-size: 1.2rem; color: #718096; line-height: 1.5; }
+  .op-cert-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 1.6rem; }
+  .op-cert-box { background: #f7f8fa; border-radius: 1rem; padding: 1.6rem; }
+  .op-cert-box__t { font-size: 1.3rem; font-weight: 600; color: #0a1c20; margin-bottom: .5rem; display: flex; align-items: center; gap: .6rem; }
+  .op-cert-box__x { font-size: 1.25rem; color: #718096; line-height: 1.55; }
+
+  /* faq */
+  .op-faq__item { border-bottom: 1px solid #eef1f3; } .op-faq__item:last-child { border-bottom: none; }
+  .op-faq__q { display: flex; align-items: center; justify-content: space-between; gap: 1.2rem; padding: 1.5rem 0; cursor: pointer; font-size: 1.45rem; font-weight: 500; color: #4a5568; background: none; border: none; width: 100%; text-align: left; font-family: inherit; transition: color .15s; }
+  .op-faq__q:hover { color: #1a4d58; }
+  .op-faq__ic { width: 2.2rem; height: 2.2rem; border-radius: 50%; flex-shrink: 0; border: 1.5px solid #e7e9ee; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; color: #718096; transition: all .18s; }
+  .op-faq__item.open .op-faq__ic { background: #1a4d58; color: #fff; border-color: #1a4d58; transform: rotate(45deg); }
+  .op-faq__a { font-size: 1.35rem; color: #4a5568; line-height: 1.7; padding-bottom: 0; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding-bottom .4s ease; }
+  .op-faq__item.open .op-faq__a { padding-bottom: 1.5rem; }
+
+  /* sidebar */
+  .op-side { display: flex; flex-direction: column; gap: 1.4rem; position: sticky; }
+  .op-sb { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; overflow: hidden; }
+  .op-sb__t { font-size: 1.1rem; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .07em; padding: 1.4rem 1.8rem .9rem; border-bottom: 1px solid #eef1f3; }
+  .op-sb__row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.8rem; font-size: 1.3rem; color: #4a5568; border-bottom: 1px solid #eef1f3; }
+  .op-sb__row:last-child { border-bottom: none; }
+  .op-sb__ic { width: 2.6rem; height: 2.6rem; border-radius: .7rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #e2f1f3; color: #1a4d58; }
+  .op-sb__row strong { color: #0a1c20; font-weight: 600; }
+  .op-help { background: linear-gradient(135deg,#0a1c20,#1a4d58); border-radius: 1.6rem; padding: 1.8rem; text-align: center; }
+  .op-help__t { font-family: "Roboto",sans-serif; font-size: 1.45rem; font-weight: 700; color: #fff; letter-spacing: -.02em; margin-bottom: .5rem; }
+  .op-help__s { font-size: 1.2rem; color: rgba(255,255,255,.65); margin-bottom: 1.3rem; line-height: 1.5; }
+  .op-help__btn { display: flex; align-items: center; justify-content: center; gap: .7rem; width: 100%; border-radius: 1rem; padding: 1.1rem; font-size: 1.3rem; font-weight: 600; cursor: pointer; border: none; font-family: inherit; margin-bottom: .8rem; transition: all .15s; }
+  .op-help__btn:last-child { margin-bottom: 0; }
+  .op-help__btn--red { background: linear-gradient(217deg,#f00,#b30909); color: #fff; }
+  .op-help__btn--ghost { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.25); }
+  .op-help__btn svg { flex-shrink: 0; }
+
+  @media (max-width: 1024px) { .op-layout { grid-template-columns: 1fr; } .op-side { display: none; } }
+  @media (max-width: 767px) { .op-hero__title { font-size: 2.6rem; } .op-methods, .op-frow, .op-cert-grid { grid-template-columns: 1fr; } .op-steps { grid-template-columns: 1fr; } }
+
+  [data-appear] { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  [data-appear].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1 !important; transform: none !important; } }
+</style>
+<script src="custom-select.js"></script>
+</helmet>
+
+<div class="cwrap">
+<header class="header">
+    <div class="header__desktop">
+        <div class="header__top">
+            <div class="header__container container">
+                <div class="header__top-inner">
+                    <nav class="header__top-nav" aria-label="Дополнительное меню" data-header-overflow-nav="top">
+                        <a href="#">О компании</a>
+                        <a href="#">Полезная информация</a>
+                        <a href="#">Сведения об образовательной организации</a>
+                        <a href="#">Часто задаваемые вопросы</a>
+                        <a href="#">Отзывы</a>
+                        <a href="#">Контакты</a>
+                    </nav>
+
+                    <details class="header__more header__more--top" data-header-more="top">
+                        <summary class="header__more-toggle">
+                            Ещё
+                        </summary>
+
+                        <div class="header__more-list" data-header-more-list="top"></div>
+                    </details>
+
+                    <a class="header__phone" href="tel:+73512201415">
+                        <span class="header__phone-icon"><img src="главная/images/icon-phone.svg" alt=""></span>
+                        +7 (351) 220-14-15
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="header__main">
+            <div class="header__container container">
+
+                <div class="header__main-inner">
+
+                    <a class="header__logo" href="Главная.dc.html">
+                        <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+                    </a>
+
+                    <nav class="header__main-nav" aria-label="Основное меню" data-header-overflow-nav="main">
+                        <a href="Услуги и цены.dc.html">Категории и цены</a>
+                        <a href="#">Инструкторы</a>
+                        <a href="#">Филиалы</a>
+                        <a class="is-accent" href="#">Акции</a>
+                        <a href="#" style="color:#1a4d58;">Оплатить обучение</a>
+                    </nav>
+
+                    <details class="header__more header__more--main" data-header-more="main">
+                        <summary class="header__more-toggle">
+                            Ещё
+                        </summary>
+
+                        <div class="header__more-list" data-header-more-list="main"></div>
+                    </details>
+
+                    <div class="socials header__socials">
+                        <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4" />
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20" />
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4" />
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20" />
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <a class="btn btn--primary header__button" href="#callback" data-scroll-to>
+                        Записаться
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="mobile-header header__mobile" data-mobile-header>
+        <div class="mobile-header__top-nav">
+            <a href="">О компании</a>
+            <a href="">Контакты</a>
+        </div>
+        <div class="mobile-header__bar">
+            <a class="mobile-header__logo" href="Главная.dc.html">
+                <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+            </a>
+
+            <a class="mobile-header__phone" href="tel:+73512201415">
+            <span class="mobile-header__phone-icon">
+                <img src="главная/images/icon-phone-red.svg" alt="">
+            </span>
+                +7 (351) 220-14-15
+            </a>
+
+            <button
+                    class="mobile-header__toggle"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    data-mobile-menu-toggle
+            >
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-header__panel" aria-hidden="true" data-mobile-menu>
+            <div class="mobile-header__panel-inner">
+                <nav class="mobile-header__main-nav" aria-label="Основное меню">
+                    <a href="Услуги и цены.dc.html">Категории и цены</a>
+                    <a href="#">Инструкторы</a>
+                    <a href="#">Филиалы</a>
+                    <a class="is-accent" href="#">Акции</a>
+                    <a href="#" style="color:#1a4d58;">Оплатить обучение</a>
+                </nav>
+
+                <nav class="mobile-header__secondary-nav" aria-label="Дополнительное меню">
+                    <a href="#">О компании</a>
+                    <a href="#">Полезная информация</a>
+                    <a href="#">Сведения об образовательной организации</a>
+                    <a href="#">Часто задаваемые вопросы</a>
+                    <a href="#">Отзывы</a>
+                    <a href="#">Контакты</a>
+                </nav>
+
+                <div class="mobile-header__bottom">
+                    <a class="mobile-header__contact" href="tel:+73512201415">
+                        <span class="mobile-header__contact-icon">
+                            <img src="главная/images/icon-phone-red.svg" alt="">
+                        </span>
+                        +7 (351) 220-14-15
+                    </a>
+                    <div class="socials mobile-header__socials header__socials">
+
+                        <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4"></rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20"></path>
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4"></rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20"></path>
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="op-hero" id="opHero">
+  <div class="container">
+    <div class="op-hero__in">
+      <nav class="op-crumbs" aria-label="Хлебные крошки">
+        <a href="Главная.dc.html">Главная</a><span class="op-crumbs__sep">›</span>
+        <span class="op-crumbs__cur">Оплатить обучение</span>
+      </nav>
+      <div class="op-hero__label">Автошкола ДОСААФ · Челябинск</div>
+      <h1 class="op-hero__title">Оплатить обучение</h1>
+      <p class="op-hero__sub">Оплатите картой онлайн, переводом по номеру телефона или наличными в любом из 29 офисов Челябинска. Доступна беспроцентная рассрочка.</p>
+      <div class="op-hero__badges">
+        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Картой онлайн</span>
+        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>СБП · перевод</span>
+        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>Наличными в офисе</span>
+        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M20 6L9 17l-5-5"/></svg>Без переплат</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+  <div class="op-layout">
+    <main class="op-main">
+
+      <div class="op-card" data-appear>
+        <div class="op-card__title">Выберите способ оплаты</div>
+        <div class="op-methods" data-methods></div>
+      </div>
+
+      <!-- ONLINE -->
+      <div class="op-panel on" data-panel="online" data-appear>
+        <div class="op-card">
+          <div class="op-card__title">Оплата картой</div>
+          <div class="op-card__sub">Введите номер договора и сумму – перенаправим на страницу оплаты. Платёж защищён по стандарту PCI DSS.</div>
+          <div class="op-online">
+            <div class="op-online__t">Принимаемые карты</div>
+            <div class="op-online__s">Оплата проходит через защищённый шлюз. Данные карты не передаются автошколе.</div>
+            <div class="op-logos"><span class="op-logo">VISA</span><span class="op-logo">Mastercard</span><span class="op-logo">МИР</span></div>
+          </div>
+          <div class="op-frow">
+            <div class="op-fg"><label>Номер договора</label><input id="opContract" placeholder="Например: 12345"></div>
+            <div class="op-fg"><label>Ваша фамилия</label><input id="opSurname" placeholder="Иванов"></div>
+          </div>
+          <div class="op-fg"><label>Сумма оплаты</label><div class="op-amount"><input type="number" id="opAmount" placeholder="0"><span class="op-amount__cur">₽</span></div></div>
+          <div class="op-summary" id="opSummary"></div>
+          <button class="op-cta" data-ripple id="opPayBtn">Перейти к оплате</button>
+          <div class="op-note">Нажимая, вы будете перенаправлены на защищённую страницу оплаты банка</div>
+        </div>
+      </div>
+
+      <!-- SBP -->
+      <div class="op-panel" data-panel="sbp" data-appear>
+        <div class="op-card">
+          <div class="op-card__title">Перевод по СБП</div>
+          <div class="op-card__sub">Переведите деньги по номеру телефона через приложение любого банка. Обязательно укажите номер договора в комментарии.</div>
+          <div class="op-transfer">
+            <div class="op-transfer__t">Реквизиты для перевода</div>
+            <div class="op-titem"><span class="op-titem__l">Получатель</span><div class="op-titem__v">ДОСААФ – Автошкола</div></div>
+            <div class="op-titem"><span class="op-titem__l">Номер телефона (СБП)</span><div class="op-titem__v">+7 (351) 220-14-15<button class="op-copy" data-copy="+73512201415">Копировать</button></div></div>
+            <div class="op-titem"><span class="op-titem__l">Банк получателя</span><div class="op-titem__v">Сбербанк</div></div>
+          </div>
+          <div class="op-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><path d="M12 9v4M12 17h.01M10.3 3.9l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0z"/></svg><div><strong>Обязательно</strong> укажите в комментарии к переводу: «Оплата обучения, договор №____». Без номера договора платёж сложно идентифицировать.</div></div>
+          <div class="op-frow">
+            <div class="op-fg"><label>Номер договора</label><input placeholder="Например: 12345"></div>
+            <div class="op-fg"><label>Сумма перевода</label><div class="op-amount"><input type="number" placeholder="0"><span class="op-amount__cur">₽</span></div></div>
+          </div>
+          <div class="op-note">После перевода пришлите чек в Telegram или MAX – подтвердим зачисление</div>
+        </div>
+      </div>
+
+      <!-- OFFICE -->
+      <div class="op-panel" data-panel="office" data-appear>
+        <div class="op-card">
+          <div class="op-card__title">Оплата наличными в офисе</div>
+          <div class="op-card__sub">Приходите в любой удобный офис ДОСААФ с паспортом и договором. Касса работает в часы работы офиса.</div>
+          <div class="op-office-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><div><strong>29 офисов</strong> по всему Челябинску · Часы работы: Пн–Пт 9:00–20:00, Сб 10:00–16:00</div></div>
+          <div class="op-steps">
+            <div class="op-step"><div class="op-step__n">1</div><div class="op-step__t">Возьмите документы</div><div class="op-step__x">Паспорт и ваш экземпляр договора об обучении</div></div>
+            <div class="op-step"><div class="op-step__n">2</div><div class="op-step__t">Придите в офис</div><div class="op-step__x">Любой из 29 филиалов – выберите ближайший</div></div>
+            <div class="op-step"><div class="op-step__n">3</div><div class="op-step__t">Оплатите в кассе</div><div class="op-step__x">Наличными или картой. Получите квитанцию</div></div>
+          </div>
+          <div class="op-note"><a href="Инструкторы.dc.html">Посмотреть все 29 офисов на карте<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-.1em;margin-left:.3em;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a></div>
+        </div>
+      </div>
+
+      <!-- CERT -->
+      <div class="op-panel" data-panel="cert" data-appear>
+        <div class="op-card">
+          <div class="op-card__title">Оплата подарочным сертификатом</div>
+          <div class="op-card__sub">Предъявите PDF или бумажный сертификат при записи или позвоните нам – активируем и зачислим номинал в счёт обучения.</div>
+          <div class="op-cert-grid">
+            <div class="op-cert-box"><div class="op-cert-box__t"><svg viewBox="0 0 24 24" fill="none" stroke="#1a4d58" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:1.6rem;height:1.6rem;"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg>Есть сертификат</div><div class="op-cert-box__x">Назовите номер сертификата менеджеру при записи – мы зачислим его номинал в счёт выбранного курса.</div></div>
+            <div class="op-cert-box"><div class="op-cert-box__t"><svg viewBox="0 0 24 24" fill="none" stroke="#1a4d58" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:1.6rem;height:1.6rem;"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Хотите купить</div><div class="op-cert-box__x">Оформите подарочный сертификат на любую сумму – на странице «Купить сертификат».</div></div>
+          </div>
+          <a href="Купить сертификат.dc.html"><button class="op-cta" data-ripple>Оформить сертификат</button></a>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="op-card" data-appear>
+        <div class="op-card__title" style="margin-bottom:.4rem;">Частые вопросы об оплате</div>
+        <div class="op-faq" data-faq style="margin-top:1rem;"></div>
+      </div>
+
+    </main>
+
+    <aside class="op-side" id="opSide">
+      <div class="op-sb">
+        <div class="op-sb__t">Оплата – коротко</div>
+        <div class="op-sb__row"><span class="op-sb__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><strong>Картой онлайн</strong> – мгновенно, чек на email</div></div>
+        <div class="op-sb__row"><span class="op-sb__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><strong>СБП</strong> – по номеру телефона, без комиссии</div></div>
+        <div class="op-sb__row"><span class="op-sb__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg></span><div><strong>Наличными</strong> – в 29 офисах</div></div>
+        <div class="op-sb__row"><span class="op-sb__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><strong>Рассрочка</strong> – без переплат, взнос от 5 000 ₽</div></div>
+      </div>
+      <div class="op-help">
+        <div class="op-help__t">Нужна помощь с оплатой?</div>
+        <div class="op-help__s">Свяжитесь с нами – поможем разобраться с платежом.</div>
+        <button class="op-help__btn op-help__btn--red" data-ripple onclick="window.open('#','_blank')"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.6rem;height:1.6rem;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4.6 6.8l-1.6 7.4c-.1.5-.4.7-.9.4l-2.5-1.8-1.2 1.2c-.1.1-.3.2-.5.2l.2-2.5 4.6-4.1c.2-.2 0-.3-.3-.1L8.4 13 6 12.2c-.5-.2-.5-.5.1-.7l9.5-3.7c.4-.2.8.1.6.9z"/></svg>Написать в Telegram</button>
+        <button class="op-help__btn op-help__btn--ghost" data-ripple onclick="window.location.href='tel:+73512201415'"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.5rem;height:1.5rem;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg>8 (351) 220-14-15</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<section class="quick-start">
+  <div class="quick-start__container container">
+    <h2 class="quick-start__title">Остались вопросы <span>по оплате?</span></h2>
+    <p class="quick-start__text">Напишите – поможем с платежом и оформлением рассрочки.</p>
+    <div class="contact-pills quick-start__contacts">
+      <a class="contact-pill contact-pill--red" href="tel:+73512201415">Позвонить</a>
+      <a class="contact-pill contact-pill--telegram" href="#" target="_blank" rel="noopener"><span class="contact-pill__icon"><img src="главная/images/icon-telegram.svg" alt=""></span>Написать в Telegram</a>
+      <a class="contact-pill contact-pill--max" href="#" target="_blank" rel="noopener"><span class="contact-pill__icon"><img src="главная/images/icon-max.svg" alt=""></span>Написать в MAX</a>
+      <a class="contact-pill contact-pill--phone" href="tel:+73512201415"><span class="contact-pill__icon"><img src="главная/images/icon-phone.svg" alt=""></span>+7 (351) 220-14-15</a>
+    </div>
+    <p class="quick-start__note">Ответим за 15 минут · Пн–Пт 9:00–21:00 · Сб–Вс 10:00–16:00</p>
+  </div>
+</section>
+
+<footer class="footer">
+    <div class="footer__container container">
+        <div class="footer__top">
+            <a class="footer__logo" href="Главная.dc.html">
+                <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+            </a>
+
+            <nav class="footer__nav" aria-label="Навигация в подвале">
+                <div class="footer__group">
+                    <h2 class="footer__title">Категории прав</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Категория A – мотоцикл</a></li>
+                        <li><a href="#">Категория B – легковые</a></li>
+                        <li><a href="#">Категория C – грузовые</a></li>
+                        <li><a href="#">Категория D – автобусы</a></li>
+                        <li><a href="#">Категория E – прицепы</a></li>
+                        <li><a href="#">Переподготовка C / B</a></li>
+                        <li><a href="#">Контраварийная</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">О школе</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Сотрудники и администрация</a></li>
+                        <li><a href="#">Инструкторы</a></li>
+                        <li><a href="#">Мероприятия</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a class="footer__accent" href="#">Акции и скидки</a></li>
+                        <li><a class="footer__accent" href="#">Купить сертификат</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">Образовательная организация</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Сведения об организации</a></li>
+                        <li><a href="#">Основные сведения</a></li>
+                        <li><a href="#">Структура организации</a></li>
+                        <li><a href="#">Документы и лицензии</a></li>
+                        <li><a href="#">Образовательные стандарты</a></li>
+                        <li><a href="#">Материально-техническое обеспечение</a></li>
+                        <li><a href="#">Финансово-хоз. деятельность</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">Помощь</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Часто задаваемые вопросы</a></li>
+                        <li><a href="#">Полезная информация</a></li>
+                        <li><a href="#">Отзывы</a></li>
+                        <li><a href="#">Все 29 филиалов</a></li>
+                        <li><a href="#" style="color:#1a4d58;">Оплатить обучение</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <div class="footer__bottom">
+            <p class="footer__copy">
+                © ДОСААФ Автошкола · Челябинск · ул. 8 Марта, 108
+            </p>
+
+            <div class="socials footer__socials">
+                <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20" />
+                    </svg>
+                </a>
+
+                <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20" />
+                    </svg>
+                </a>
+
+                <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this._init) return;
+    this._init = true;
+    this._build();
+    this._wire();
+    this._syncOffsets();
+    this._initAppear();
+    this._loadSiteScripts();
+    window.addEventListener('resize', this._syncOffsets);
+    const header = document.querySelector('.header');
+    if (header && 'ResizeObserver' in window) { this._ro = new ResizeObserver(() => requestAnimationFrame(() => this._syncOffsets())); this._ro.observe(header); }
+    document.querySelectorAll('.header img').forEach((img) => { if (!img.complete) img.addEventListener('load', this._syncOffsets, { once: true }); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._syncOffsets());
+    [200, 600, 1200, 2000].forEach((t) => setTimeout(this._syncOffsets, t));
+    let ticking = false;
+    window.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { this._syncOffsets(); ticking = false; }); }, { passive: true });
+  }
+  renderVals() { return {}; }
+
+  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.7) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2.6rem') + ';height:' + (size || '2.6rem') + ';">' + inner + '</svg>'; }
+
+  _syncOffsets = () => {
+    const header = document.querySelector('.header');
+    const hero = document.getElementById('opHero');
+    const side = document.getElementById('opSide');
+    if (!header) return;
+    const fh = header.offsetHeight;
+    if (hero) hero.style.paddingTop = (fh + 48) + 'px';
+    if (side) {
+      const gap = 16, topPx = fh + gap;
+      const vh = window.innerHeight, ah = side.offsetHeight;
+      side.style.top = (ah + topPx > vh) ? (vh - ah - gap) + 'px' : topPx + 'px';
+    }
+  };
+
+  _build() {
+    const P = {
+      card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+      phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+      office: '<path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/>',
+      gift: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8C12 8 12 3 8.5 3 6.5 3 6.5 8 12 8zM12 8c0 0 0-5 3.5-5C17.5 3 17.5 8 12 8z"/>',
+    };
+    const methods = [
+      { id: 'online', ic: 'card', name: 'Картой онлайн', desc: 'Visa, Mastercard, Мир. Оплата через защищённый шлюз', tag: 'instant' },
+      { id: 'sbp', ic: 'phone', name: 'СБП / перевод', desc: 'Перевод по номеру телефона через любой банк', tag: 'instant' },
+      { id: 'office', ic: 'office', name: 'Наличными в офисе', desc: 'В любом из 29 офисов ДОСААФ в Челябинске', tag: 'free' },
+      { id: 'cert', ic: 'gift', name: 'Сертификатом', desc: 'Оплата подарочным сертификатом ДОСААФ', tag: 'free' },
+    ];
+    const tagHtml = (t) => t === 'instant'
+      ? '<span class="op-method__tag op-tag-instant"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.1rem;height:1.1rem;"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Мгновенно</span>'
+      : '<span class="op-method__tag op-tag-free">Без комиссии</span>';
+    const mg = document.querySelector('[data-methods]');
+    if (mg) mg.innerHTML = methods.map((m, i) => '<button class="op-method' + (i === 0 ? ' on' : '') + '" data-method="' + m.id + '"><div class="op-method__ico">' + this._ic(P[m.ic], '2.6rem') + '</div><div class="op-method__name">' + m.name + '</div><div class="op-method__desc">' + m.desc + '</div>' + tagHtml(m.tag) + '</button>').join('');
+
+    const faq = [
+      ['Как узнать номер своего договора?', 'Номер договора указан на вашем экземпляре договора об обучении, который вы получили при записи. Если не можете найти – позвоните нам или напишите в Telegram, подскажем по ФИО.'],
+      ['Можно ли оплатить частями?', 'Да. ДОСААФ предоставляет беспроцентную рассрочку – вы вносите первый взнос при заключении договора (от 5 000 ₽), а остаток оплачиваете частями в процессе обучения.'],
+      ['Есть ли комиссия за оплату картой или СБП?', 'Нет. Автошкола не берёт комиссию за оплату картой онлайн или переводом по СБП. Вы платите ровно сумму по договору.'],
+      ['Можно ли получить квитанцию об оплате?', 'Да. При оплате картой онлайн квитанция приходит на email автоматически. При оплате в офисе выдаётся кассовый чек. При переводе по СБП – сохраните чек из приложения банка.'],
+      ['Можно ли вернуть деньги за обучение?', 'Да, возврат возможен согласно законодательству РФ о защите прав потребителей. За неиспользованную часть обучения средства возвращаются. Обратитесь в офис или напишите нам.'],
+    ];
+    const fq = document.querySelector('[data-faq]');
+    if (fq) fq.innerHTML = faq.map((f) => '<div class="op-faq__item"><button class="op-faq__q">' + f[0] + '<span class="op-faq__ic">+</span></button><div class="op-faq__a">' + f[1] + '</div></div>').join('');
+  }
+
+  _wire() {
+    document.querySelectorAll('[data-method]').forEach((b) => b.addEventListener('click', () => {
+      document.querySelectorAll('[data-method]').forEach((x) => x.classList.remove('on'));
+      b.classList.add('on');
+      const id = b.dataset.method;
+      document.querySelectorAll('[data-panel]').forEach((p) => p.classList.toggle('on', p.dataset.panel === id));
+    }));
+    // live summary
+    const upd = () => {
+      const c = document.getElementById('opContract').value.trim();
+      const s = document.getElementById('opSurname').value.trim();
+      const a = parseInt(document.getElementById('opAmount').value) || 0;
+      const box = document.getElementById('opSummary');
+      if (c && s && a > 0) { box.classList.add('vis'); box.innerHTML = 'К оплате: <strong>Договор №' + c + ' · ' + s + ' · ' + a.toLocaleString('ru-RU') + ' ₽</strong>'; }
+      else box.classList.remove('vis');
+    };
+    ['opContract', 'opSurname', 'opAmount'].forEach((id) => { const el = document.getElementById(id); if (el) el.addEventListener('input', upd); });
+    const pay = document.getElementById('opPayBtn');
+    if (pay) pay.addEventListener('click', () => {
+      const c = document.getElementById('opContract').value.trim();
+      const a = parseInt(document.getElementById('opAmount').value) || 0;
+      if (!c) { this._flash('opContract'); return; }
+      if (!a) { this._flash('opAmount'); return; }
+      pay.textContent = '✓ Переход к оплате...'; pay.style.background = '#059669';
+    });
+    // copy
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', () => {
+      const v = b.dataset.copy;
+      if (navigator.clipboard) navigator.clipboard.writeText(v).catch(() => {});
+      const orig = b.textContent; b.textContent = '✓ Скопировано'; b.classList.add('done');
+      setTimeout(() => { b.textContent = orig; b.classList.remove('done'); }, 1500);
+    }));
+    // faq
+    document.querySelectorAll('.op-faq__q').forEach((btn) => btn.addEventListener('click', () => {
+      const item = btn.closest('.op-faq__item'); const open = item.classList.contains('open');
+      document.querySelectorAll('.op-faq__item').forEach((i) => { i.classList.remove('open'); const a = i.querySelector('.op-faq__a'); if (a) a.style.maxHeight = null; });
+      if (!open) { item.classList.add('open'); const a = item.querySelector('.op-faq__a'); if (a) a.style.maxHeight = (a.scrollHeight + 24) + 'px'; }
+    }));
+    document.querySelectorAll('[data-ripple]').forEach((el) => el.addEventListener('mouseenter', (e) => this._ripple(el, e)));
+  }
+
+  _flash(id) { const el = document.getElementById(id); if (el) { el.focus(); el.style.borderColor = '#e31e24'; setTimeout(() => { el.style.borderColor = ''; }, 2000); } }
+
+  _ripple(el, e) {
+    if (getComputedStyle(el).position === 'static') el.style.position = 'relative';
+    el.style.overflow = 'hidden';
+    const rect = el.getBoundingClientRect(); const size = Math.max(rect.width, rect.height);
+    const dark = el.classList.contains('op-help__btn--ghost');
+    const rip = document.createElement('span');
+    rip.style.cssText = 'position:absolute;pointer-events:none;border-radius:50%;width:' + size + 'px;height:' + size + 'px;left:' + (e.clientX - rect.left) + 'px;top:' + (e.clientY - rect.top) + 'px;transform:translate(-50%,-50%) scale(0);background:rgba(255,255,255,.5);z-index:0;';
+    rip.animate([{ transform: 'translate(-50%,-50%) scale(0)', opacity: .7 }, { transform: 'translate(-50%,-50%) scale(2.6)', opacity: 0 }], { duration: 800, easing: 'ease-out' });
+    el.appendChild(rip); setTimeout(() => rip.remove(), 820);
+  }
+
+  _initAppear() {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('[data-appear]').forEach((el) => el.classList.add('is-in')); return; }
+    const io = new IntersectionObserver((ents, ob) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); ob.unobserve(en.target); } }), { threshold: 0.05, rootMargin: '0px 0px -5% 0px' });
+    document.querySelectorAll('[data-appear]').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in'); else io.observe(el); });
+  }
+
+  _loadSiteScripts() {
+    const load = (src) => new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.body.appendChild(s); });
+    (async () => {
+      await load('https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js');
+      await load('главная/js/ripple/vanilla-ripplejs.js');
+      await load('главная/js/script.js');
+      this._syncOffsets();
+    })();
+  }
+}
+</script>
+</body>
+</html>

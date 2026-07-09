@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оплатить обучение в автошколе ДОСААФ | Автошкола ДОСААФ</title>
+<meta name="description" content="Оплатить обучение в автошколе ДОСААФ">
+<meta name="robots" content="index, follow">
+<meta name="yandex-verification" content="0025b1b67298ba2d">
+<meta property="og:title" content="Оплатить обучение в автошколе ДОСААФ | Автошкола ДОСААФ">
+<meta property="og:description" content="Оплатить обучение в автошколе ДОСААФ">
+<meta property="og:url" content="https://dosaaf8marta.ru/oplatit-obuchenie/">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="dosaaf8marta.ru">
+<link rel="canonical" href="https://dosaaf8marta.ru/oplatit-obuchenie/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Golos Text',sans-serif;color:#1A202C;background:#F4F6FA;font-size:15px;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button{font-family:'Golos Text',sans-serif;cursor:pointer}
+:root{
+  --navy:#0F2041;--blue:#1A3566;--red:#D52B1E;--green:#059669;
+  --white:#fff;--gray-bg:#F4F6FA;--gray-bd:#E2E8F0;
+  --text-2:#4A5568;--text-3:#718096;
+  --r:10px;--rl:14px;
+  --sh:0 2px 8px rgba(0,0,0,.07);--sh2:0 6px 20px rgba(0,0,0,.12);
+  --font-h:'Unbounded',sans-serif;--max-w:1200px;
+}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 24px}
+
+/* TOPBAR */
+.topbar{background:var(--navy);padding:9px 0;font-size:12px}
+.topbar__inner{display:flex;align-items:center;justify-content:space-between}
+.topbar__links{display:flex}
+.topbar__link{color:rgba(255,255,255,.55);padding:2px 11px;border-right:1px solid rgba(255,255,255,.1);white-space:nowrap;transition:color .15s}
+.topbar__link:first-child{padding-left:0}
+.topbar__link:last-child{border-right:none}
+.topbar__link:hover,.topbar__link--accent{color:rgba(255,255,255,.85)}
+.topbar__phone{color:rgba(255,255,255,.7);font-size:12.5px;font-weight:500}
+
+/* NAV */
+.nav{background:var(--white);border-bottom:1px solid var(--gray-bd);position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.nav__inner{display:flex;align-items:center;height:66px;max-width:var(--max-w);margin:0 auto;padding:0 24px;gap:4px}
+.logo-fb{display:flex;align-items:center;gap:8px;margin-right:20px;flex-shrink:0}
+.logo-fb__icon{width:38px;height:38px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;font-family:var(--font-h);flex-shrink:0}
+.logo-fb__name{font-family:var(--font-h);font-size:13px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+.logo-fb__sub{font-size:10.5px;color:var(--text-3)}
+.nav__menu{display:flex;align-items:center;flex:1;list-style:none}
+.nav__link{display:flex;align-items:center;gap:4px;padding:0 13px;height:66px;font-size:13.5px;color:var(--text-2);font-weight:500;white-space:nowrap;transition:color .15s;border-bottom:2px solid transparent}
+.nav__link:hover{color:var(--blue)}
+.nav__link.active{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+.nav__link--promo{color:var(--red)!important;font-weight:600}
+.nav__actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:var(--r);font-family:'Golos Text',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-primary{background:var(--red);color:white}.btn-primary:hover{background:#B82218}
+.btn-green{background:var(--green);color:white}.btn-green:hover{background:#047857}
+.btn-tg{background:#E3F4FF;color:#0088CC;border:1px solid #B5DCF5}
+.btn-max{background:#EDE9FE;color:#5B21B6;border:1px solid #C4B5FD}
+.btn-ghost{background:transparent;color:var(--text-2);border:1px solid var(--gray-bd)}.btn-ghost:hover{background:var(--gray-bg)}
+.btn-sm{padding:7px 14px;font-size:12.5px;border-radius:8px}
+.btn-md{padding:11px 20px;font-size:13.5px}
+.btn-lg{padding:14px 24px;font-size:15px}
+
+/* BREADCRUMB */
+.breadcrumb{padding:13px 0;font-size:12.5px;color:var(--text-3);background:var(--white);border-bottom:1px solid var(--gray-bd)}
+.breadcrumb__inner{display:flex;align-items:center;gap:6px}
+.breadcrumb a{color:var(--text-3)}.breadcrumb a:hover{color:var(--blue)}
+
+/* HERO */
+.page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);padding:44px 0;position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;top:-60px;right:-80px;width:320px;height:320px;border-radius:50%;border:60px solid rgba(255,255,255,.04);pointer-events:none}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.hero-label{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+h1.hero-title{font-family:var(--font-h);font-size:30px;font-weight:700;color:white;letter-spacing:-.03em;line-height:1.2;margin-bottom:10px}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.7);max-width:480px;line-height:1.65;margin-bottom:22px}
+.hero-badges{display:flex;gap:10px;flex-wrap:wrap}
+.hbadge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:6px 14px;font-size:13px;color:white;font-weight:500}
+
+/* TABS */
+.pay-tabs{display:flex;gap:0;border-bottom:2px solid var(--gray-bd);margin-bottom:24px}
+.pay-tab{padding:12px 20px;font-size:14px;font-weight:500;color:var(--text-3);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s;display:flex;align-items:center;gap:7px}
+.pay-tab:hover{color:var(--blue)}
+.pay-tab.on{color:var(--blue);border-bottom-color:var(--blue);font-weight:600}
+
+/* LAYOUT */
+.page-layout{display:grid;grid-template-columns:1fr 320px;gap:24px;padding:28px 0 64px;align-items:start}
+
+/* CARD */
+.card{background:var(--white);border:1px solid var(--gray-bd);border-radius:var(--rl);padding:22px 24px;margin-bottom:16px}
+.card:last-child{margin-bottom:0}
+.card__title{font-family:var(--font-h);font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-.02em;margin-bottom:16px}
+.card__sub{font-size:13.5px;color:var(--text-3);margin-top:-10px;margin-bottom:16px;line-height:1.6}
+
+/* СПОСОБЫ ОПЛАТЫ */
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.pay-method{border:2px solid var(--gray-bd);border-radius:var(--rl);padding:18px;cursor:pointer;transition:all .15s;background:white;text-align:left}
+.pay-method:hover{border-color:var(--blue);background:#EBF4FF}
+.pay-method.on{border-color:var(--blue);background:#EBF4FF;box-shadow:0 0 0 3px rgba(26,53,102,.1)}
+.pay-method__ico{font-size:28px;margin-bottom:8px;display:block}
+.pay-method__name{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:3px}
+.pay-method__desc{font-size:12px;color:var(--text-3);line-height:1.5}
+.pay-method__tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:20px;margin-top:5px}
+.tag-instant{background:#D1FAE5;color:#065F46}
+.tag-free{background:#EBF4FF;color:#1A5DB0}
+.tag-office{background:#FEF3C7;color:#92400E}
+
+/* ФОРМА */
+.form-section{display:none}
+.form-section.active{display:block}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.form-group label{font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em}
+.form-group input,.form-group select{padding:12px 14px;border:1.5px solid var(--gray-bd);border-radius:var(--r);font-size:14px;font-family:'Golos Text',sans-serif;color:var(--text-2);outline:none;background:white;transition:border-color .15s}
+.form-group input:focus,.form-group select:focus{border-color:var(--blue)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-note{font-size:11.5px;color:var(--text-3);line-height:1.55;margin-top:8px}
+.form-note a{color:var(--blue)}
+
+/* AMOUNT INPUT */
+.amount-wrap{position:relative}
+.amount-wrap input{padding-right:36px;font-family:var(--font-h);font-size:20px;font-weight:700;color:var(--navy)}
+.amount-wrap__cur{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:16px;color:var(--text-3);font-weight:600;pointer-events:none}
+
+/* ONLINE PAYMENT CARD */
+.online-card{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);border-radius:var(--rl);padding:22px;margin-bottom:16px;position:relative;overflow:hidden}
+.online-card::before{content:'';position:absolute;top:-30px;right:-30px;width:150px;height:150px;border-radius:50%;border:30px solid rgba(255,255,255,.05);pointer-events:none}
+.online-card__title{font-family:var(--font-h);font-size:15px;font-weight:700;color:white;letter-spacing:-.02em;margin-bottom:4px}
+.online-card__sub{font-size:12.5px;color:rgba(255,255,255,.65);margin-bottom:16px}
+.card-logos{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.card-logo{background:white;border-radius:6px;padding:5px 10px;font-size:11px;font-weight:700;color:var(--navy)}
+.card-logo--visa{color:#1A1F71}
+.card-logo--mc{color:#EB001B}
+.card-logo--mir{color:#0B2342}
+.card-logo--sbp{background:#1DB954;color:white}
+
+/* TRANSFER BLOCK */
+.transfer-block{background:var(--gray-bg);border-radius:var(--rl);padding:18px;margin-bottom:16px}
+.transfer-block__title{font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:10px}
+.transfer-item{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--gray-bd)}
+.transfer-item:last-child{border-bottom:none}
+.transfer-item__label{font-size:13px;color:var(--text-3)}
+.transfer-item__val{font-size:13.5px;font-weight:600;color:var(--navy);display:flex;align-items:center;gap:6px}
+.copy-btn{background:none;border:1px solid var(--gray-bd);border-radius:6px;padding:3px 8px;font-size:11px;color:var(--text-3);cursor:pointer;transition:all .15s}
+.copy-btn:hover{border-color:var(--blue);color:var(--blue);background:#EBF4FF}
+.copy-btn.copied{border-color:var(--green);color:var(--green)}
+
+/* OFFICE LIST */
+.office-info{background:#FFF7ED;border:1px solid #FED7AA;border-radius:var(--r);padding:14px 16px;margin-bottom:16px;font-size:13.5px;color:#92400E;line-height:1.6}
+.offices-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;max-height:320px;overflow-y:auto;padding-right:2px}
+.offices-grid::-webkit-scrollbar{width:3px}
+.offices-grid::-webkit-scrollbar-thumb{background:var(--gray-bd);border-radius:3px}
+.office-card{background:var(--gray-bg);border-radius:var(--r);padding:10px 12px;border:1px solid transparent;transition:all .15s}
+.office-card:hover{border-color:var(--blue);background:#EBF4FF}
+.office-card__addr{font-size:12.5px;font-weight:600;color:var(--navy);margin-bottom:2px;line-height:1.3}
+.office-card__district{font-size:11px;color:var(--text-3)}
+.office-search{width:100%;padding:10px 14px 10px 36px;border:1.5px solid var(--gray-bd);border-radius:var(--r);font-size:13px;font-family:'Golos Text',sans-serif;outline:none;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='8' stroke='%23A0AEC0' stroke-width='2'/%3E%3Cpath d='m21 21-4.35-4.35' stroke='%23A0AEC0' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 11px center;transition:border-color .15s;margin-bottom:10px}
+.office-search:focus{border-color:var(--blue)}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--gray-bd)}
+.faq-item__q{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;cursor:pointer;font-size:14px;font-weight:500;color:var(--text-2);background:none;border:none;width:100%;text-align:left;font-family:'Golos Text',sans-serif;transition:color .15s}
+.faq-item__q:hover{color:var(--blue)}
+.faq-ico{width:22px;height:22px;border-radius:50%;flex-shrink:0;border:1.5px solid var(--gray-bd);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--text-3);transition:all .18s}
+.faq-item.open .faq-ico{background:var(--blue);color:white;border-color:var(--blue);transform:rotate(45deg)}
+.faq-item__a{font-size:13.5px;color:var(--text-2);line-height:1.7;padding-bottom:14px;display:none}
+.faq-item.open .faq-item__a{display:block}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:14px;position:sticky;top:82px}
+.sb-block{background:var(--white);border:1px solid var(--gray-bd);border-radius:var(--rl);overflow:hidden}
+.sb-title{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.07em;padding:13px 18px 10px;border-bottom:1px solid var(--gray-bd)}
+.sb-link{display:flex;align-items:center;gap:9px;padding:9px 18px;font-size:13px;color:var(--text-2);transition:background .12s;border-bottom:1px solid var(--gray-bd)}
+.sb-link:last-child{border-bottom:none}
+.sb-link:hover{background:var(--gray-bg);color:var(--blue)}
+.sb-link__ic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:#EBF4FF;color:#1A5DB0}
+.sb-link__price{font-size:12px;color:var(--blue);font-weight:600;margin-left:auto}
+.help-block{background:var(--navy);border-radius:var(--rl);padding:18px;text-align:center}
+.help-block__title{font-family:var(--font-h);font-size:13.5px;font-weight:700;color:white;letter-spacing:-.02em;margin-bottom:5px}
+.help-block__sub{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:14px;line-height:1.5}
+.help-btn{display:flex;align-items:center;gap:8px;padding:10px 13px;border-radius:var(--r);font-size:13px;font-weight:600;width:100%;border:none;cursor:pointer;font-family:'Golos Text',sans-serif;margin-bottom:7px;transition:all .15s;text-align:left}
+.help-btn--red{background:var(--red);color:white}.help-btn--red:hover{background:#B82218}
+.help-btn--tg{background:#2AABEE;color:white}.help-btn--tg:hover{background:#1D96D8}
+.help-btn--phone{background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.2)}.help-btn--phone:hover{background:rgba(255,255,255,.18)}
+.help-note{font-size:11px;color:rgba(255,255,255,.4);line-height:1.5}
+
+/* SUCCESS */
+.pay-success{display:none;text-align:center;padding:40px 20px}
+.pay-success.show{display:block}
+.success-ico{font-size:64px;margin-bottom:16px}
+.success-title{font-family:var(--font-h);font-size:22px;font-weight:700;color:var(--navy);letter-spacing:-.03em;margin-bottom:8px}
+.success-sub{font-size:14px;color:var(--text-3);line-height:1.65;margin-bottom:24px}
+
+/* CTA */
+.cta-section{background:var(--navy);padding:52px 0;text-align:center;margin-top:16px}
+.cta-section__title{font-family:var(--font-h);font-size:24px;font-weight:700;color:white;letter-spacing:-.03em;margin-bottom:6px}
+.cta-section__sub{font-size:15px;color:rgba(255,255,255,.65);margin-bottom:26px}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.cta-note{font-size:12px;color:rgba(255,255,255,.35)}
+.ha-btn{display:inline-flex;align-items:center;gap:7px;padding:12px 20px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:'Golos Text',sans-serif}
+.ha-tg{background:#2AABEE;color:white}
+.ha-ghost{background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.25)}
+
+/* FOOTER */
+.footer{background:#07162E;padding:48px 0 0}
+.footer__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:36px}
+.footer__col-title{font-family:var(--font-h);font-size:11px;font-weight:700;color:rgba(255,255,255,.9);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.footer__link{display:block;font-size:13px;color:rgba(255,255,255,.45);padding:3px 0;transition:color .15s}
+.footer__link:hover{color:rgba(255,255,255,.85)}
+.footer__link--accent{color:var(--red)!important;font-weight:500}
+.footer__hr{border:none;border-top:1px solid rgba(255,255,255,.07)}
+.footer__bottom{padding:16px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer__copy{font-size:12px;color:rgba(255,255,255,.28)}
+.footer__social{display:flex;gap:8px}
+.soc-btn{padding:5px 12px;border-radius:7px;font-size:12px;font-weight:500}
+.soc-tg{background:rgba(42,171,238,.18);color:#7CD4F5}
+.soc-max{background:rgba(109,40,217,.2);color:#C4B5FD}
+.soc-vk{background:rgba(27,95,181,.2);color:#93C5FD}
+
+@media(max-width:1024px){.page-layout{grid-template-columns:1fr}.sidebar{display:none}.hero-inner{grid-template-columns:1fr}}
+@media(max-width:768px){
+  .topbar,.nav__menu{display:none}
+  .pay-methods{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .offices-grid{grid-template-columns:1fr 1fr}
+  .footer__grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__inner">
+      <div class="topbar__links">
+        <a href="https://dosaaf8marta.ru/o-kompanii/" class="topbar__link">О компании</a>
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/" class="topbar__link">Полезная информация</a>
+        <a href="https://dosaaf8marta.ru/o-kompanii/svedeniya-ob-organizatsii/" class="topbar__link topbar__link--accent">Сведения об образовательной организации</a>
+        <a href="https://dosaaf8marta.ru/chasto-zadavaemye-voprosy/" class="topbar__link">FAQ</a>
+        <a href="https://dosaaf8marta.ru/otzyvy/" class="topbar__link">Отзывы</a>
+        <a href="https://dosaaf8marta.ru/kontakty/" class="topbar__link">Контакты</a>
+      </div>
+      <div class="topbar__phone">+7 (351) 220-14-15</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="https://dosaaf8marta.ru/" class="logo-fb">
+      <div class="logo-fb__icon">Д</div>
+      <div><div class="logo-fb__name">ДОСААФ</div><div class="logo-fb__sub">Автошкола · с 1970</div></div>
+    </a>
+    <ul class="nav__menu">
+      <li><a href="https://dosaaf8marta.ru/uslugi-i-tseny/" class="nav__link">Категории и цены</a></li>
+      <li><a href="https://dosaaf8marta.ru/instruktory/" class="nav__link">Инструкторы</a></li>
+      <li><a href="https://dosaaf8marta.ru/kontakty/" class="nav__link">Филиалы</a></li>
+      <li><a href="https://dosaaf8marta.ru/aktsii-i-skidki/" class="nav__link nav__link--promo">🔥 Акции</a></li>
+      <li><a href="https://dosaaf8marta.ru/oplatit-obuchenie/" class="nav__link active">Оплатить обучение</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="https://t.me/dosaaf74" class="btn btn-tg btn-sm" target="_blank">✈ Telegram</a>
+      <a href="https://max.ru/u/f9LHodD0cOLbl8hoAz4R6lAmN9KGFn-xzBgLM3mV3Tf2AMhsnN-seR5U75w" class="btn btn-max btn-sm" target="_blank">◆ MAX</a>
+      <a href="https://dosaaf8marta.ru/kupit-sertifikat/" class="btn btn-ghost btn-sm" style="color:#C2410C;border-color:#FED7AA;background:#FFF7ED">🎁 Сертификат</a>
+      <a href="https://dosaaf8marta.ru/aktsii-i-skidki/" class="btn btn-primary btn-sm">🔥 Акции</a>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <div class="breadcrumb__inner">
+      <a href="https://dosaaf8marta.ru/">Главная</a>
+      <span style="opacity:.4">›</span>
+      <span style="color:var(--text-2);font-weight:500">Оплатить обучение</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-label">Автошкола ДОСААФ · Челябинск</div>
+        <h1 class="hero-title">Оплатить обучение</h1>
+        <p class="hero-sub">Оплатите картой онлайн, переводом по номеру телефона или наличными в любом из 29 офисов Челябинска. Безопасно, быстро, без очередей.</p>
+        <div class="hero-badges">
+          <span class="hbadge">💳 Картой онлайн</span>
+          <span class="hbadge">📱 СБП · перевод</span>
+          <span class="hbadge">🏢 29 офисов</span>
+          <span class="hbadge">🔒 Защищённая оплата</span>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;flex-shrink:0">
+        <div style="background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--rl);padding:16px 20px;min-width:200px">
+          <div style="font-size:11px;color:rgba(255,255,255,.5);font-weight:600;text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px">Способы оплаты</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.85)"><span>💳</span> Банковская карта</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.85)"><span>📱</span> СБП / перевод</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.85)"><span>💵</span> Наличные в офисе</div>
+            <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:rgba(255,255,255,.85)"><span>🎁</span> Сертификат ДОСААФ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="page-layout">
+    <main>
+
+      <!-- ВЫБОР СПОСОБА -->
+      <div class="card">
+        <div class="card__title">Выберите способ оплаты</div>
+        <div class="pay-methods">
+          <button class="pay-method on" onclick="selectMethod(this,'online')">
+            <span class="pay-method__ico">💳</span>
+            <div class="pay-method__name">Картой онлайн</div>
+            <div class="pay-method__desc">Visa, Mastercard, Мир. Оплата через защищённый шлюз</div>
+            <span class="pay-method__tag tag-instant">⚡ Мгновенно</span>
+          </button>
+          <button class="pay-method" onclick="selectMethod(this,'sbp')">
+            <span class="pay-method__ico">📱</span>
+            <div class="pay-method__name">СБП / перевод</div>
+            <div class="pay-method__desc">Перевод по номеру телефона через любой банк</div>
+            <span class="pay-method__tag tag-instant">⚡ Мгновенно</span>
+          </button>
+          <button class="pay-method" onclick="selectMethod(this,'office')">
+            <span class="pay-method__ico">🏢</span>
+            <div class="pay-method__name">Наличными в офисе</div>
+            <div class="pay-method__desc">В любом из 29 офисов ДОСААФ в Челябинске</div>
+            <span class="pay-method__tag tag-office">📍 29 офисов</span>
+          </button>
+          <button class="pay-method" onclick="selectMethod(this,'cert')">
+            <span class="pay-method__ico">🎁</span>
+            <div class="pay-method__name">Подарочный сертификат</div>
+            <div class="pay-method__desc">Оплата сертификатом автошколы ДОСААФ</div>
+            <span class="pay-method__tag tag-free">🎁 Сертификат</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- ФОРМА ОНЛАЙН -->
+      <div class="form-section active" id="form-online">
+        <div class="card">
+          <div class="card__title">Оплата картой</div>
+          <div class="card__sub">Введите номер договора и сумму — перенаправим на страницу оплаты. Платёж защищён по стандарту PCI DSS.</div>
+          <div class="online-card">
+            <div class="online-card__title">Принимаемые карты</div>
+            <div class="online-card__sub">Оплата проходит через защищённый шлюз. Данные карты не передаются автошколе.</div>
+            <div class="card-logos">
+              <div class="card-logo card-logo--visa">VISA</div>
+              <div class="card-logo card-logo--mc">MC</div>
+              <div class="card-logo card-logo--mir">МИР</div>
+              <div class="card-logo card-logo--sbp">СБП</div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Номер договора</label><input id="contract" placeholder="Например: 12345" oninput="updateSummary()"></div>
+            <div class="form-group"><label>Ваша фамилия</label><input id="surname" placeholder="Иванов" oninput="updateSummary()"></div>
+          </div>
+          <div class="form-group">
+            <label>Сумма оплаты</label>
+            <div class="amount-wrap">
+              <input type="number" id="amount" placeholder="0" oninput="updateSummary()">
+              <span class="amount-wrap__cur">₽</span>
+            </div>
+          </div>
+          <div id="onlineSummary" style="display:none;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:13.5px;color:#065F46">
+            <strong id="summaryText"></strong>
+          </div>
+          <div class="form-group">
+            <label>Email для квитанции</label>
+            <input type="email" placeholder="email@example.com">
+          </div>
+          <button class="btn btn-green btn-lg" style="width:100%" id="payBtn" onclick="processPayment()">
+            🔒 Перейти к оплате
+          </button>
+          <div class="form-note" style="text-align:center;margin-top:10px">
+            Нажимая, вы соглашаетесь на обработку персональных данных согласно <a href="https://dosaaf8marta.ru/upload/polozhenie.pdf">пользовательскому соглашению</a> и <a href="https://dosaaf8marta.ru/upload/politika.pdf">политике обработки персональных данных</a>
+          </div>
+        </div>
+        <div class="pay-success" id="paySuccess">
+          <div class="success-ico">✅</div>
+          <div class="success-title">Платёж принят!</div>
+          <div class="success-sub">Квитанция отправлена на ваш email. Деньги зачислены на ваш лицевой счёт в автошколе.<br>Если у вас есть вопросы — позвоните нам: <strong>8 (351) 220-14-15</strong></div>
+          <a href="https://dosaaf8marta.ru/" class="btn btn-ghost btn-md">← На главную</a>
+        </div>
+      </div>
+
+      <!-- ФОРМА СБП -->
+      <div class="form-section" id="form-sbp">
+        <div class="card">
+          <div class="card__title">Перевод по СБП</div>
+          <div class="card__sub">Переведите деньги по номеру телефона через приложение любого банка. Обязательно укажите номер договора в комментарии.</div>
+          <div class="transfer-block">
+            <div class="transfer-block__title">Реквизиты для перевода</div>
+            <div class="transfer-item">
+              <span class="transfer-item__label">Получатель</span>
+              <div class="transfer-item__val">ДОСААФ — Автошкола</div>
+            </div>
+            <div class="transfer-item">
+              <span class="transfer-item__label">Номер телефона (СБП)</span>
+              <div class="transfer-item__val">
+                +7 (351) 220-14-15
+                <button class="copy-btn" onclick="copyText(this,'+73512201415')">Копировать</button>
+              </div>
+            </div>
+            <div class="transfer-item">
+              <span class="transfer-item__label">Банк получателя</span>
+              <div class="transfer-item__val">Сбербанк</div>
+            </div>
+          </div>
+          <div style="background:#FFF7ED;border:1px solid #FED7AA;border-radius:var(--r);padding:12px 16px;font-size:13.5px;color:#92400E;margin-bottom:16px;line-height:1.65">
+            ⚠️ <strong>Обязательно</strong> укажите в комментарии к переводу: «Оплата обучения, договор №____». Без номера договора зачисление может задержаться.
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Номер договора</label><input placeholder="Например: 12345"></div>
+            <div class="form-group"><label>Сумма перевода</label>
+              <div class="amount-wrap"><input type="number" placeholder="0"><span class="amount-wrap__cur">₽</span></div>
+            </div>
+          </div>
+          <button class="btn btn-green btn-lg" style="width:100%" onclick="this.textContent='✓ Реквизиты скопированы. Откройте приложение банка';this.style.background='#047857'">
+            📋 Скопировать реквизиты и открыть банк
+          </button>
+          <div class="form-note" style="margin-top:10px;text-align:center">После перевода пришлите скриншот в <a href="https://t.me/dosaaf74" target="_blank">Telegram</a> или на <a href="mailto:dosaaf-chel.otsh@mail.ru">dosaaf-chel.otsh@mail.ru</a> — подтвердим получение</div>
+        </div>
+      </div>
+
+      <!-- ФОРМА ОФИС -->
+      <div class="form-section" id="form-office">
+        <div class="card">
+          <div class="card__title">Оплата наличными в офисе</div>
+          <div class="card__sub">Приходите в любой удобный офис ДОСААФ с паспортом и договором. Касса работает в часы работы офиса.</div>
+          <div class="office-info">
+            📍 <strong>29 офисов</strong> по всему Челябинску · Часы работы: Пн–Пт 9:00–20:00, Сб 10:00–16:00
+          </div>
+          <input class="office-search" placeholder="Поиск по адресу или району..." oninput="filterOffices(this.value)">
+          <div class="offices-grid" id="officesGrid">
+            <div class="office-card" data-a="8 Марта Ленинский основное"><div class="office-card__addr">8 Марта, 108 ⭐</div><div class="office-card__district">Ленинский · Главный офис</div></div>
+            <div class="office-card" data-a="250-летия Советский"><div class="office-card__addr">250-летия Чел., 46</div><div class="office-card__district">Советский р-н</div></div>
+            <div class="office-card" data-a="60-летия Калининский"><div class="office-card__addr">60-летия Октября, 5</div><div class="office-card__district">Калининский р-н</div></div>
+            <div class="office-card" data-a="Бейвеля Тракторозаводский"><div class="office-card__addr">Бейвеля, 48</div><div class="office-card__district">Тракторозав. р-н</div></div>
+            <div class="office-card" data-a="Воровского Центральный"><div class="office-card__addr">Воровского, 50б</div><div class="office-card__district">Центральный р-н</div></div>
+            <div class="office-card" data-a="Дарвина Центральный"><div class="office-card__addr">Дарвина, 6</div><div class="office-card__district">Центральный р-н</div></div>
+            <div class="office-card" data-a="Дружбы Металлургический"><div class="office-card__addr">Дружбы, 3</div><div class="office-card__district">Металлург. р-н</div></div>
+            <div class="office-card" data-a="Евтеева Ленинский"><div class="office-card__addr">Евтеева, 6</div><div class="office-card__district">Ленинский р-н</div></div>
+            <div class="office-card" data-a="Зыкова Советский"><div class="office-card__addr">Зыкова, 20</div><div class="office-card__district">Советский р-н</div></div>
+            <div class="office-card" data-a="Комсомольский Центральный"><div class="office-card__addr">Комсомольский, 76</div><div class="office-card__district">Центральный р-н</div></div>
+            <div class="office-card" data-a="Ленина Центральный"><div class="office-card__addr">Ленина, 7</div><div class="office-card__district">Центральный р-н</div></div>
+            <div class="office-card" data-a="Либкнехта Центральный"><div class="office-card__addr">Либкнехта, 2</div><div class="office-card__district">Центральный р-н</div></div>
+            <div class="office-card" data-a="Масленникова Центральный"><div class="office-card__addr">Масленникова, 17Б</div><div class="office-card__district">Центральный р-н</div></div>
+            <div class="office-card" data-a="Молодогвардейцев Калининский"><div class="office-card__addr">Молодогварде., 32а</div><div class="office-card__district">Калининский р-н</div></div>
+            <div class="office-card" data-a="Новоэлеваторная Ленинский"><div class="office-card__addr">Новоэлеват., 49</div><div class="office-card__district">Ленинский р-н</div></div>
+            <div class="office-card" data-a="Лермонтова Центральный переулок"><div class="office-card__addr">пер. Лермонтова, 4А</div><div class="office-card__district">Центральный р-н</div></div>
+            <div class="office-card" data-a="Столыпина Советский Петра"><div class="office-card__addr">Петра Столыпина, 9</div><div class="office-card__district">Советский р-н</div></div>
+            <div class="office-card" data-a="Пограничная Советский"><div class="office-card__addr">Пограничная, 4</div><div class="office-card__district">Советский р-н</div></div>
+            <div class="office-card" data-a="Победы Советский проспект"><div class="office-card__addr">пр. Победы, 388</div><div class="office-card__district">Советский р-н</div></div>
+            <div class="office-card" data-a="Российская Советский"><div class="office-card__addr">Российская, 33</div><div class="office-card__district">Советский р-н</div></div>
+            <div class="office-card" data-a="Свердловская Долгодеревенское село"><div class="office-card__addr">Свердловская, 28</div><div class="office-card__district">с. Долгодеревенское</div></div>
+            <div class="office-card" data-a="Герасимова Курчатовский Сергея"><div class="office-card__addr">С. Герасимова, 27</div><div class="office-card__district">Курчатовский р-н</div></div>
+            <div class="office-card" data-a="Труда Центральный"><div class="office-card__addr">Труда, 84</div><div class="office-card__district">Центральный р-н</div></div>
+            <div class="office-card" data-a="Университетская Набережная Центральный"><div class="office-card__addr">Унив. Наб., 22Б</div><div class="office-card__district">Центральный р-н</div></div>
+            <div class="office-card" data-a="Университетская Набережная Центральный"><div class="office-card__addr">Унив. Наб., 63</div><div class="office-card__district">Центральный р-н</div></div>
+            <div class="office-card" data-a="Чайковского Калининский"><div class="office-card__addr">Чайковского, 20Б</div><div class="office-card__district">Калининский р-н</div></div>
+            <div class="office-card" data-a="Чичерина Курчатовский"><div class="office-card__addr">Чичерина, 3</div><div class="office-card__district">Курчатовский р-н</div></div>
+            <div class="office-card" data-a="Шаумяна Металлургический"><div class="office-card__addr">Шаумяна, 79</div><div class="office-card__district">Металлург. р-н</div></div>
+            <div class="office-card" data-a="Энтузиастов Калининский"><div class="office-card__addr">Энтузиастов, 11</div><div class="office-card__district">Калининский р-н</div></div>
+          </div>
+          <div style="margin-top:12px;text-align:center">
+            <a href="https://dosaaf8marta.ru/kontakty/" style="font-size:13px;color:var(--blue);font-weight:500">📍 Все офисы на карте →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ФОРМА СЕРТИФИКАТ -->
+      <div class="form-section" id="form-cert">
+        <div class="card">
+          <div class="card__title">Оплата подарочным сертификатом</div>
+          <div class="card__sub">Предъявите PDF или бумажный сертификат при записи или позвоните нам — активируем и зачислим номинал на ваш счёт.</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+            <div style="background:var(--gray-bg);border-radius:var(--r);padding:16px">
+              <div style="font-size:20px;margin-bottom:8px">📧</div>
+              <div style="font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:4px">Электронный сертификат</div>
+              <div style="font-size:12.5px;color:var(--text-3);line-height:1.5">Покажите PDF с экрана телефона при первом визите в офис</div>
+            </div>
+            <div style="background:var(--gray-bg);border-radius:var(--r);padding:16px">
+              <div style="font-size:20px;margin-bottom:8px">🏢</div>
+              <div style="font-size:13.5px;font-weight:600;color:var(--navy);margin-bottom:4px">Бумажный сертификат</div>
+              <div style="font-size:12.5px;color:var(--text-3);line-height:1.5">Принесите в любой офис — активируем и зачислим на счёт</div>
+            </div>
+          </div>
+          <div class="form-group"><label>Номер сертификата</label><input placeholder="Номер с бланка сертификата"></div>
+          <div class="form-group"><label>Ваш телефон</label><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+          <button class="btn btn-green btn-lg" style="width:100%" onclick="this.textContent='✓ Заявка принята! Свяжемся в течение 15 минут';this.style.background='#047857'">
+            Активировать сертификат
+          </button>
+          <div style="margin-top:14px;text-align:center">
+            <a href="https://dosaaf8marta.ru/kupit-sertifikat/" style="font-size:13px;color:var(--blue);font-weight:500">🎁 Купить подарочный сертификат →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="card" style="padding:8px 24px;margin-top:0">
+        <div style="font-family:var(--font-h);font-size:17px;font-weight:700;color:var(--navy);letter-spacing:-.02em;padding:14px 0 4px">Частые вопросы об оплате</div>
+        <div class="faq-item">
+          <button class="faq-item__q">Как узнать номер своего договора? <span class="faq-ico">+</span></button>
+          <div class="faq-item__a">Номер договора указан на вашем экземпляре договора об обучении, который вы получили при записи в офисе. Также его можно уточнить по телефону 8 (351) 220-14-15 или в Telegram @dosaaf74.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q">Можно ли оплатить частями? <span class="faq-ico">+</span></button>
+          <div class="faq-item__a">Да. ДОСААФ предоставляет рассрочку без переплат — вы вносите первый взнос при заключении договора, а остаток оплачиваете в течение курса обучения. Минимальный взнос — от 5 000 ₽. Подробности уточняйте у менеджера при записи.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q">Как долго зачисляется платёж после перевода? <span class="faq-ico">+</span></button>
+          <div class="faq-item__a">При оплате картой онлайн — мгновенно. При переводе по СБП — в течение нескольких минут, но зачисление на лицевой счёт в автошколе может занять 1 рабочий день. Чтобы ускорить — отправьте скриншот перевода в Telegram @dosaaf74.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q">Что делать если платёж прошёл, но не зачислен? <span class="faq-ico">+</span></button>
+          <div class="faq-item__a">Позвоните в бухгалтерию по телефону 8 (351) 791-29-56 или напишите на dosaaf-chel.otsh@mail.ru. Приложите скриншот или квитанцию об оплате — разберём в течение 1 рабочего дня.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-item__q">Можно ли получить квитанцию об оплате? <span class="faq-ico">+</span></button>
+          <div class="faq-item__a">Да. При оплате картой онлайн квитанция приходит на email автоматически. При оплате в офисе выдаётся кассовый чек. При переводе — банковская выписка служит подтверждением.</div>
+        </div>
+        <div class="faq-item" style="border-bottom:none">
+          <button class="faq-item__q">Можно ли вернуть деньги за обучение? <span class="faq-ico">+</span></button>
+          <div class="faq-item__a">Да, возврат возможен согласно законодательству РФ о защите прав потребителей. За неиспользованные занятия возвращается пропорциональная часть стоимости. Для оформления возврата обратитесь в офис с договором и паспортом.</div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <!-- ПОМОЩЬ -->
+      <div class="help-block">
+        <div class="help-block__title">Нужна помощь с оплатой?</div>
+        <div class="help-block__sub">Свяжитесь с нами — поможем разобраться с платежом</div>
+        <button class="help-btn help-btn--tg" onclick="window.open('https://t.me/dosaaf74','_blank')">✈ Telegram — ответим за 5 мин</button>
+        <button class="help-btn help-btn--phone" onclick="window.location.href='tel:+73512201415'">📞 8 (351) 220-14-15</button>
+        <button class="help-btn help-btn--phone" style="font-size:12px" onclick="window.location.href='mailto:dosaaf-chel.otsh@mail.ru'">✉ dosaaf-chel.otsh@mail.ru</button>
+        <div class="help-note" style="margin-top:10px">Бухгалтерия: 8 (351) 791-29-56<br>Пн–Пт 9:00–18:00</div>
+      </div>
+
+      <!-- ПРОГРАММЫ -->
+      <div class="sb-block">
+        <div class="sb-title">Стоимость курсов</div>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-b-standart/" class="sb-link"><span class="sb-link__ic">B</span>Кат. B стандарт<span class="sb-link__price">59 900 ₽</span></a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-b-onlayn/" class="sb-link"><span class="sb-link__ic">B</span>Кат. B онлайн<span class="sb-link__price">59 900 ₽</span></a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-b-uskorenno/" class="sb-link"><span class="sb-link__ic">B</span>Кат. B ускоренно<span class="sb-link__price">64 000 ₽</span></a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-b-vip/" class="sb-link"><span class="sb-link__ic">B</span>Кат. B ВИП<span class="sb-link__price">86 800 ₽</span></a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-a/" class="sb-link"><span class="sb-link__ic" style="background:#FEF3C7;color:#92400E">A</span>Кат. A<span class="sb-link__price">35 000 ₽</span></a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/c/" class="sb-link"><span class="sb-link__ic" style="background:#FEE2E2;color:#991B1B">C</span>Кат. C<span class="sb-link__price">56 000 ₽</span></a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/" class="sb-link" style="justify-content:center;color:var(--blue);font-weight:500">Все программы →</a>
+      </div>
+
+      <!-- АКЦИИ -->
+      <div class="sb-block">
+        <div class="sb-title">Сэкономьте на обучении</div>
+        <div style="padding:14px 18px">
+          <div style="font-size:13px;color:var(--text-2);margin-bottom:10px;line-height:1.55">Действуют скидки до 2 000 ₽ — школьникам, студентам, при записи вдвоём и в летние группы</div>
+          <a href="https://dosaaf8marta.ru/aktsii-i-skidki/" class="btn btn-primary btn-sm" style="width:100%;justify-content:center">🔥 Посмотреть акции</a>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-section__title">Есть вопросы по оплате?</div>
+    <div class="cta-section__sub">Свяжитесь с нами — ответим за 15 минут</div>
+    <div class="cta-btns">
+      <button class="ha-btn ha-tg" onclick="window.open('https://t.me/dosaaf74','_blank')">✈ Telegram</button>
+      <button class="ha-btn ha-ghost" onclick="window.location.href='tel:+73512201415'">📞 8 (351) 220-14-15</button>
+      <button class="ha-btn ha-ghost" onclick="window.location.href='tel:+73517912956'">📞 Бухгалтерия: 791-29-56</button>
+    </div>
+    <div class="cta-note">Пн–Пт 9:00–21:00 · Сб–Вс 10:00–16:00 · Бухгалтерия Пн–Пт 9:00–18:00</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__col-title">Категории прав</div>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-a/" class="footer__link">Категория A — мотоцикл</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-b-standart/" class="footer__link">Категория B — легковые</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/c/" class="footer__link">Категория C — грузовые</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/d/" class="footer__link">Категория D — автобусы</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/e/" class="footer__link">Категория E — прицепы</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/kontravariynaya-podgotovka-voditeley/" class="footer__link">Контраварийная</a>
+      </div>
+      <div>
+        <div class="footer__col-title">О школе</div>
+        <a href="https://dosaaf8marta.ru/o-kompanii/" class="footer__link">О компании</a>
+        <a href="https://dosaaf8marta.ru/instruktory/" class="footer__link">Инструкторы</a>
+        <a href="https://dosaaf8marta.ru/otzyvy/" class="footer__link">Отзывы</a>
+        <a href="https://dosaaf8marta.ru/aktsii-i-skidki/" class="footer__link footer__link--accent">🔥 Акции и скидки</a>
+        <a href="https://dosaaf8marta.ru/kupit-sertifikat/" class="footer__link" style="color:#F97316!important;font-weight:500">🎁 Купить сертификат</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Образовательная организация</div>
+        <a href="https://dosaaf8marta.ru/o-kompanii/svedeniya-ob-organizatsii/" class="footer__link" style="color:rgba(255,255,255,.7);font-weight:500">Сведения об организации</a>
+        <a href="https://dosaaf8marta.ru/o-kompanii/dokumentatsiya/" class="footer__link">Документы и лицензии</a>
+        <a href="https://dosaaf8marta.ru/upload/polozhenie.pdf" class="footer__link">Пользовательское соглашение</a>
+        <a href="https://dosaaf8marta.ru/upload/politika.pdf" class="footer__link">Политика обработки ПД</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Помощь</div>
+        <a href="https://dosaaf8marta.ru/chasto-zadavaemye-voprosy/" class="footer__link">Частые вопросы</a>
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/" class="footer__link">Полезная информация</a>
+        <a href="https://dosaaf8marta.ru/otzyvy/" class="footer__link">Отзывы</a>
+        <a href="https://dosaaf8marta.ru/kontakty/" class="footer__link">Все 29 филиалов</a>
+        <a href="https://dosaaf8marta.ru/kontakty/" class="footer__link">Контакты</a>
+      </div>
+    </div>
+    <hr class="footer__hr">
+    <div class="footer__bottom">
+      <div class="footer__copy">© ДОСААФ Автошкола · Челябинск · ул. 8 Марта, 108 · с 1970 года</div>
+      <div class="footer__social">
+        <a href="https://t.me/dosaaf74" class="soc-btn soc-tg">✈ Telegram</a>
+        <a href="https://max.ru/u/f9LHodD0cOLbl8hoAz4R6lAmN9KGFn-xzBgLM3mV3Tf2AMhsnN-seR5U75w" class="soc-btn soc-max">◆ MAX</a>
+        <a href="https://vk.com/74dosaaf" class="soc-btn soc-vk">ВКонтакте</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ВЫБОР СПОСОБА ОПЛАТЫ
+function selectMethod(btn, method) {
+  document.querySelectorAll('.pay-method').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+  const form = document.getElementById('form-' + method);
+  if (form) form.classList.add('active');
+  form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ОБНОВИТЬ СВОДКУ
+function updateSummary() {
+  const contract = document.getElementById('contract')?.value;
+  const surname = document.getElementById('surname')?.value;
+  const amount = document.getElementById('amount')?.value;
+  const summary = document.getElementById('onlineSummary');
+  const text = document.getElementById('summaryText');
+  if (contract && surname && amount && parseInt(amount) > 0) {
+    summary.style.display = 'block';
+    text.textContent = `Договор №${contract} · ${surname} · ${parseInt(amount).toLocaleString('ru-RU')} ₽`;
+  } else {
+    summary.style.display = 'none';
+  }
+}
+
+// ОПЛАТА
+function processPayment() {
+  const amount = document.getElementById('amount')?.value;
+  const contract = document.getElementById('contract')?.value;
+  if (!contract) { alert('Укажите номер договора'); return; }
+  if (!amount || parseInt(amount) <= 0) { alert('Укажите сумму оплаты'); return; }
+  const card = document.getElementById('form-online');
+  const success = document.getElementById('paySuccess');
+  card.querySelector('.card').style.display = 'none';
+  success.classList.add('show');
+}
+
+// КОПИРОВАТЬ
+function copyText(btn, text) {
+  navigator.clipboard?.writeText(text).then(() => {
+    btn.textContent = '✓ Скопировано';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Копировать'; btn.classList.remove('copied'); }, 1800);
+  }).catch(() => {
+    btn.textContent = '✓';
+    setTimeout(() => { btn.textContent = 'Копировать'; }, 1800);
+  });
+}
+
+// ПОИСК ОФИСОВ
+function filterOffices(q) {
+  q = q.toLowerCase();
+  document.querySelectorAll('#officesGrid .office-card').forEach(el => {
+    const txt = (el.dataset.a + ' ' + el.textContent).toLowerCase();
+    el.style.display = (!q || txt.includes(q)) ? '' : 'none';
+  });
+}
+
+// FAQ
+document.querySelectorAll('.faq-item__q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>

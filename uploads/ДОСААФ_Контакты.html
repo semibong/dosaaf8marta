@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты | Автошкола ДОСААФ г. Челябинск, ул. 8 Марта</title>
+<meta name="description" content="Контакты автошколы ДОСААФ в Челябинске. 29 филиалов, телефон 8 (351) 220-14-15, email dosaaf-chel.otsh@mail.ru">
+<meta name="robots" content="index, follow">
+<meta name="yandex-verification" content="0025b1b67298ba2d">
+<link rel="canonical" href="https://dosaaf8marta.ru/kontakty/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"DrivingSchool","name":"Автошкола ДОСААФ","url":"https://dosaaf8marta.ru/","telephone":"+73512201415","email":"dosaaf-chel.otsh@mail.ru","address":{"@type":"PostalAddress","streetAddress":"ул. 8 Марта, 108","addressLocality":"Челябинск","addressCountry":"RU"},"openingHours":["Mo-Fr 09:00-21:00","Sa 10:00-16:00"]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Golos Text',sans-serif;color:#1A202C;background:#F4F6FA;font-size:15px;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button{font-family:'Golos Text',sans-serif;cursor:pointer}
+:root{
+  --navy:#0F2041;--blue:#1A3566;--red:#D52B1E;
+  --white:#fff;--gray-bg:#F4F6FA;--gray-bd:#E2E8F0;
+  --text-2:#4A5568;--text-3:#718096;
+  --r:10px;--rl:14px;
+  --font-h:'Unbounded',sans-serif;--max-w:1200px;
+}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 24px}
+
+/* TOPBAR */
+.topbar{background:var(--navy);padding:9px 0;font-size:12px}
+.topbar__inner{display:flex;align-items:center;justify-content:space-between}
+.topbar__links{display:flex}
+.topbar__link{color:rgba(255,255,255,.55);padding:2px 11px;border-right:1px solid rgba(255,255,255,.1);white-space:nowrap;transition:color .15s}
+.topbar__link:first-child{padding-left:0}
+.topbar__link:last-child{border-right:none}
+.topbar__link:hover,.topbar__link--accent{color:rgba(255,255,255,.85)}
+.topbar__phone{color:rgba(255,255,255,.7);font-size:12.5px;font-weight:500}
+
+/* NAV */
+.nav{background:var(--white);border-bottom:1px solid var(--gray-bd);position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.nav__inner{display:flex;align-items:center;height:66px;max-width:var(--max-w);margin:0 auto;padding:0 24px;gap:4px}
+.logo-fb{display:flex;align-items:center;gap:8px;margin-right:20px;flex-shrink:0}
+.logo-fb__icon{width:38px;height:38px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;font-family:var(--font-h);flex-shrink:0}
+.logo-fb__name{font-family:var(--font-h);font-size:13px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+.logo-fb__sub{font-size:10.5px;color:var(--text-3)}
+.nav__menu{display:flex;align-items:center;flex:1;list-style:none}
+.nav__link{display:flex;align-items:center;gap:4px;padding:0 13px;height:66px;font-size:13.5px;color:var(--text-2);font-weight:500;white-space:nowrap;transition:color .15s;border-bottom:2px solid transparent}
+.nav__link:hover{color:var(--blue)}
+.nav__link.active{color:var(--blue);border-bottom-color:var(--red);font-weight:600}
+.nav__link--promo{color:var(--red)!important;font-weight:600}
+.nav__actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:var(--r);font-family:'Golos Text',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-primary{background:var(--red);color:white}.btn-primary:hover{background:#B82218}
+.btn-tg{background:#E3F4FF;color:#0088CC;border:1px solid #B5DCF5}
+.btn-max{background:#EDE9FE;color:#5B21B6;border:1px solid #C4B5FD}
+.btn-ghost{background:transparent;color:var(--text-2);border:1px solid var(--gray-bd)}.btn-ghost:hover{background:var(--gray-bg)}
+.btn-sm{padding:7px 14px;font-size:12.5px;border-radius:8px}
+.btn-md{padding:11px 20px;font-size:13.5px}
+.btn-lg{padding:14px 24px;font-size:15px}
+
+/* BREADCRUMB */
+.breadcrumb{padding:13px 0;font-size:12.5px;color:var(--text-3);background:var(--white);border-bottom:1px solid var(--gray-bd)}
+.breadcrumb__inner{display:flex;align-items:center;gap:6px}
+.breadcrumb a{color:var(--text-3)}.breadcrumb a:hover{color:var(--blue)}
+
+/* HERO */
+.page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);padding:44px 0;position:relative;overflow:hidden}
+.page-hero::after{content:'';position:absolute;top:-60px;right:-80px;width:320px;height:320px;border-radius:50%;border:60px solid rgba(255,255,255,.04);pointer-events:none}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.hero-label{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+h1.hero-title{font-family:var(--font-h);font-size:30px;font-weight:700;color:white;letter-spacing:-.03em;line-height:1.2;margin-bottom:16px}
+.hero-contacts{display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.hero-contact{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(255,255,255,.85)}
+.hero-contact a{color:white;font-weight:600;transition:opacity .15s}
+.hero-contact a:hover{opacity:.8}
+.hero-badges{display:flex;gap:8px;flex-wrap:wrap}
+.hbadge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;padding:5px 12px;font-size:12.5px;color:white;font-weight:500}
+.hero-hours{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--rl);padding:16px 20px;min-width:220px;flex-shrink:0}
+.hero-hours__title{font-size:11px;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px}
+.hero-hours__row{display:flex;justify-content:space-between;gap:16px;font-size:13px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.hero-hours__row:last-child{border-bottom:none}
+.hero-hours__day{color:rgba(255,255,255,.6)}
+.hero-hours__time{font-weight:600;color:white}
+
+/* === БЛОК ФИЛИАЛОВ: СПИСОК + КАРТА (стиль нового дизайна) === */
+.branches-section{background:var(--white);padding:0 0 48px}
+.branches-header{padding:36px 0 20px}
+.branches-label{font-size:11.5px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+.branches-title{font-family:var(--font-h);font-size:26px;font-weight:700;color:var(--navy);letter-spacing:-.03em;line-height:1.2;margin-bottom:6px}
+.branches-sub{font-size:14px;color:var(--text-3)}
+
+/* ПОИСК */
+.branch-search-wrap{position:relative;margin-bottom:20px}
+.branch-search{width:100%;padding:14px 130px 14px 20px;border:1.5px solid var(--gray-bd);border-radius:40px;font-size:15px;font-family:'Golos Text',sans-serif;color:var(--text-2);outline:none;background:white;transition:border-color .15s;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.branch-search:focus{border-color:var(--navy)}
+.branch-search-mic{position:absolute;right:112px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--text-3);font-size:18px;padding:4px;line-height:1}
+.branch-search-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:var(--navy);color:white;border:none;border-radius:30px;padding:9px 20px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:'Golos Text',sans-serif;transition:background .15s}
+.branch-search-btn:hover{background:var(--blue)}
+
+/* LAYOUT СПИСОК+КАРТА */
+.branches-layout{display:grid;grid-template-columns:340px 1fr;border:1px solid var(--gray-bd);border-radius:var(--rl);overflow:hidden;background:white}
+
+/* СПИСОК */
+.bl-list{overflow-y:auto;max-height:560px;border-right:1px solid var(--gray-bd)}
+.bl-list::-webkit-scrollbar{width:4px}
+.bl-list::-webkit-scrollbar-thumb{background:var(--gray-bd);border-radius:2px}
+
+/* ОНЛАЙН */
+.bl-online{padding:14px 20px;border-bottom:1px solid var(--gray-bd);background:#EBF4FF;cursor:pointer;transition:background .15s}
+.bl-online:hover{background:#DBEAFE}
+.bl-online__title{font-size:14px;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:7px;margin-bottom:2px}
+.bl-online__sub{font-size:12px;color:var(--text-3)}
+
+/* ЭЛЕМЕНТ СПИСКА */
+.bl-item{border-bottom:1px solid var(--gray-bd)}
+.bl-item:last-child{border-bottom:none}
+.bl-item__head{display:flex;align-items:center;justify-content:space-between;padding:13px 20px;cursor:pointer;transition:background .12s}
+.bl-item__head:hover{background:var(--gray-bg)}
+.bl-item.open .bl-item__head{background:#F8F9FA}
+.bl-item__addr{font-size:14px;font-weight:600;color:var(--navy)}
+.bl-item__district{font-size:12px;color:var(--text-3);margin-top:2px}
+.bl-item__toggle{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gray-bd);display:flex;align-items:center;justify-content:center;color:var(--text-3);font-size:14px;transition:all .18s;flex-shrink:0;background:white}
+.bl-item.open .bl-item__toggle{background:var(--navy);border-color:var(--navy);color:white;transform:rotate(45deg)}
+.bl-item__body{display:none;padding:0 20px 14px}
+.bl-item.open .bl-item__body{display:block}
+.bl-item__contacts{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.bl-contact{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text-2)}
+.bl-contact a{color:var(--blue);font-weight:500}
+.bl-contact a:hover{text-decoration:underline}
+.bl-btns{display:flex;gap:7px;flex-wrap:wrap}
+.bl-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:7px;border:1.5px solid var(--gray-bd);background:white;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--text-2);font-family:'Golos Text',sans-serif;transition:all .15s}
+.bl-btn:hover{border-color:var(--navy);color:var(--navy);background:var(--gray-bg)}
+.bl-btn--red{background:var(--red);color:white;border-color:var(--red)}.bl-btn--red:hover{background:#B82218}
+.bl-all{padding:13px 20px;text-align:center;border-top:1px solid var(--gray-bd);font-size:13px;font-weight:600;color:var(--blue);cursor:pointer}
+.bl-all:hover{background:var(--gray-bg)}
+
+/* КАРТА */
+.bl-map{background:#E8ECEF;position:relative;min-height:560px;overflow:hidden}
+.bl-map__bg{position:absolute;inset:0;background:linear-gradient(160deg,#dce3ea,#c8d2db 50%,#d4dce4)}
+/* Дороги-имитация */
+.bl-map__road{position:absolute;background:rgba(255,255,255,.55)}
+/* Пины */
+.map-pin{position:absolute;display:flex;flex-direction:column;align-items:center;cursor:pointer}
+.map-pin__circle{width:28px;height:28px;background:var(--red);border-radius:50% 50% 50% 0;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(213,43,30,.4);transition:transform .15s}
+.map-pin:hover .map-pin__circle,.map-pin--active .map-pin__circle{background:var(--navy);box-shadow:0 3px 8px rgba(15,32,65,.4);transform:rotate(-45deg) scale(1.2)}
+.map-pin__letter{transform:rotate(45deg);color:white;font-family:var(--font-h);font-size:10px;font-weight:700}
+/* Попап на карте */
+.map-popup{position:absolute;background:rgba(15,32,65,.92);border-radius:10px;padding:12px 16px;color:white;min-width:220px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:10}
+.map-popup__title{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.map-popup__row{font-size:12px;color:rgba(255,255,255,.8);display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.map-popup__row a{color:#7CD4F5}
+.map-popup__close{position:absolute;top:8px;right:8px;background:rgba(255,255,255,.15);border:none;border-radius:50%;width:22px;height:22px;color:white;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center;line-height:1}
+/* Бейдж */
+.bl-map__badge{position:absolute;top:14px;left:14px;background:white;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:600;color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.1);display:flex;align-items:center;gap:6px;z-index:5}
+/* Кнопки внизу */
+.bl-map__actions{position:absolute;bottom:14px;left:14px;display:flex;gap:8px;z-index:5}
+.bl-map__action{background:white;border:none;border-radius:7px;padding:7px 13px;font-size:12px;font-weight:600;color:var(--navy);cursor:pointer;font-family:'Golos Text',sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.1);transition:background .15s;display:flex;align-items:center;gap:5px}
+.bl-map__action:hover{background:var(--gray-bg)}
+
+/* КОНТАКТЫ */
+.contacts-section{background:var(--gray-bg);padding:48px 0}
+.contacts-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}
+.contact-card{background:white;border:1px solid var(--gray-bd);border-radius:var(--rl);padding:18px}
+.contact-card__ico{font-size:22px;margin-bottom:8px}
+.contact-card__label{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px}
+.contact-card__val{font-size:14px;font-weight:600;color:var(--navy);line-height:1.55}
+.contact-card__val a{color:var(--blue)}.contact-card__val a:hover{text-decoration:underline}
+.contact-card__sub{font-size:12px;color:var(--text-3);margin-top:4px;line-height:1.5}
+
+/* МЕССЕНДЖЕРЫ */
+.messengers-title{font-family:var(--font-h);font-size:20px;font-weight:700;color:var(--navy);letter-spacing:-.03em;margin-bottom:6px}
+.messengers-sub{font-size:14px;color:var(--text-3);margin-bottom:20px}
+.messengers-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.msg-card{border:1.5px solid var(--gray-bd);border-radius:var(--rl);padding:16px;display:flex;flex-direction:column;gap:7px;transition:all .15s;cursor:pointer;background:white}
+.msg-card:hover{border-color:var(--navy);box-shadow:0 4px 12px rgba(0,0,0,.08);transform:translateY(-2px)}
+.msg-card__ico{font-size:24px}
+.msg-card__name{font-size:14px;font-weight:600;color:var(--navy)}
+.msg-card__desc{font-size:12.5px;color:var(--text-3);line-height:1.5}
+.msg-card__speed{font-size:11.5px;font-weight:600;color:var(--blue);margin-top:auto}
+
+/* SIDEBAR */
+.page-layout{display:grid;grid-template-columns:1fr 300px;gap:28px;padding:36px 0 64px;align-items:start}
+.sidebar{display:flex;flex-direction:column;gap:14px;position:sticky;top:82px}
+.sb-block{background:var(--white);border:1px solid var(--gray-bd);border-radius:var(--rl);overflow:hidden}
+.sb-title{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.07em;padding:13px 18px 10px;border-bottom:1px solid var(--gray-bd)}
+.sb-link{display:flex;align-items:center;gap:9px;padding:9px 18px;font-size:13px;color:var(--text-2);transition:background .12s;border-bottom:1px solid var(--gray-bd)}
+.sb-link:last-child{border-bottom:none}
+.sb-link:hover{background:var(--gray-bg);color:var(--blue)}
+.sb-link__ic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:#EBF4FF;color:#1A5DB0}
+.sb-link__price{font-size:12px;color:var(--blue);font-weight:600;margin-left:auto}
+.help-block{background:var(--navy);border-radius:var(--rl);padding:18px;text-align:center}
+.help-block__title{font-family:var(--font-h);font-size:13.5px;font-weight:700;color:white;letter-spacing:-.02em;margin-bottom:5px}
+.help-block__sub{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:14px;line-height:1.5}
+.help-btn{display:flex;align-items:center;gap:8px;padding:10px 13px;border-radius:var(--r);font-size:13px;font-weight:600;width:100%;border:none;cursor:pointer;font-family:'Golos Text',sans-serif;margin-bottom:7px;transition:all .15s;text-align:left}
+.help-btn--tg{background:#2AABEE;color:white}.help-btn--tg:hover{background:#1D96D8}
+.help-btn--phone{background:rgba(255,255,255,.1);color:white;border:1px solid rgba(255,255,255,.2)}.help-btn--phone:hover{background:rgba(255,255,255,.18)}
+.help-note{font-size:11px;color:rgba(255,255,255,.4);line-height:1.5}
+
+/* CTA */
+.cta-section{background:var(--navy);padding:52px 0;text-align:center}
+.cta-section__title{font-family:var(--font-h);font-size:24px;font-weight:700;color:white;letter-spacing:-.03em;margin-bottom:6px}
+.cta-section__sub{font-size:15px;color:rgba(255,255,255,.65);margin-bottom:26px}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.cta-note{font-size:12px;color:rgba(255,255,255,.35)}
+.ha-btn{display:inline-flex;align-items:center;gap:7px;padding:12px 20px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:'Golos Text',sans-serif}
+.ha-tg{background:#2AABEE;color:white}
+.ha-ghost{background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.25)}
+
+/* FOOTER */
+.footer{background:#07162E;padding:48px 0 0}
+.footer__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:36px}
+.footer__col-title{font-family:var(--font-h);font-size:11px;font-weight:700;color:rgba(255,255,255,.9);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.footer__link{display:block;font-size:13px;color:rgba(255,255,255,.45);padding:3px 0;transition:color .15s}
+.footer__link:hover{color:rgba(255,255,255,.85)}
+.footer__link--accent{color:var(--red)!important;font-weight:500}
+.footer__hr{border:none;border-top:1px solid rgba(255,255,255,.07)}
+.footer__bottom{padding:16px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer__copy{font-size:12px;color:rgba(255,255,255,.28)}
+.footer__social{display:flex;gap:8px}
+.soc-btn{padding:5px 12px;border-radius:7px;font-size:12px;font-weight:500}
+.soc-tg{background:rgba(42,171,238,.18);color:#7CD4F5}
+.soc-max{background:rgba(109,40,217,.2);color:#C4B5FD}
+.soc-vk{background:rgba(27,95,181,.2);color:#93C5FD}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal{background:white;border-radius:20px;padding:32px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal__head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.modal__title{font-family:var(--font-h);font-size:18px;font-weight:700;color:var(--navy);letter-spacing:-.02em}
+.modal__close{background:var(--gray-bg);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.form-group label{font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em}
+.form-group input,.form-group select{padding:11px 14px;border:1.5px solid var(--gray-bd);border-radius:var(--r);font-size:14px;font-family:'Golos Text',sans-serif;color:var(--text-2);outline:none;background:white}
+
+@media(max-width:1024px){.branches-layout{grid-template-columns:300px 1fr}.contacts-grid{grid-template-columns:repeat(2,1fr)}.messengers-grid{grid-template-columns:repeat(2,1fr)}.page-layout{grid-template-columns:1fr}.sidebar{display:none}}
+@media(max-width:768px){.topbar,.nav__menu{display:none}.branches-layout{grid-template-columns:1fr}.bl-map{display:none}.footer__grid{grid-template-columns:repeat(2,1fr)}.contacts-grid{grid-template-columns:1fr}.messengers-grid{grid-template-columns:1fr 1fr}.hero-inner{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__inner">
+      <div class="topbar__links">
+        <a href="https://dosaaf8marta.ru/o-kompanii/" class="topbar__link">О компании</a>
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/" class="topbar__link">Полезная информация</a>
+        <a href="https://dosaaf8marta.ru/o-kompanii/svedeniya-ob-organizatsii/" class="topbar__link topbar__link--accent">Сведения об образовательной организации</a>
+        <a href="https://dosaaf8marta.ru/chasto-zadavaemye-voprosy/" class="topbar__link">FAQ</a>
+        <a href="https://dosaaf8marta.ru/otzyvy/" class="topbar__link">Отзывы</a>
+        <a href="https://dosaaf8marta.ru/kontakty/" class="topbar__link">Контакты</a>
+      </div>
+      <div class="topbar__phone">+7 (351) 220-14-15</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="https://dosaaf8marta.ru/" class="logo-fb">
+      <div class="logo-fb__icon">Д</div>
+      <div><div class="logo-fb__name">ДОСААФ</div><div class="logo-fb__sub">Автошкола · с 1970</div></div>
+    </a>
+    <ul class="nav__menu">
+      <li><a href="https://dosaaf8marta.ru/uslugi-i-tseny/" class="nav__link">Категории и цены</a></li>
+      <li><a href="https://dosaaf8marta.ru/instruktory/" class="nav__link">Инструкторы</a></li>
+      <li><a href="https://dosaaf8marta.ru/kontakty/" class="nav__link active">Филиалы</a></li>
+      <li><a href="https://dosaaf8marta.ru/aktsii-i-skidki/" class="nav__link nav__link--promo">🔥 Акции</a></li>
+      <li><a href="https://dosaaf8marta.ru/oplatit-obuchenie/" class="nav__link">Оплатить обучение</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="https://t.me/dosaaf74" class="btn btn-tg btn-sm" target="_blank">✈ Telegram</a>
+      <a href="https://max.ru/u/f9LHodD0cOLbl8hoAz4R6lAmN9KGFn-xzBgLM3mV3Tf2AMhsnN-seR5U75w" class="btn btn-max btn-sm" target="_blank">◆ MAX</a>
+      <a href="https://dosaaf8marta.ru/kupit-sertifikat/" class="btn btn-ghost btn-sm" style="color:#C2410C;border-color:#FED7AA;background:#FFF7ED">🎁 Сертификат</a>
+      <button class="btn btn-primary btn-sm" onclick="openModal()">Записаться</button>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <div class="breadcrumb__inner">
+      <a href="https://dosaaf8marta.ru/">Главная</a>
+      <span style="opacity:.4">›</span>
+      <span style="color:var(--text-2);font-weight:500">Контакты</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-label">Автошкола ДОСААФ · Челябинск · с 1970</div>
+        <h1 class="hero-title">Контакты и филиалы</h1>
+        <div class="hero-contacts">
+          <div class="hero-contact"><span>📞</span><span>Общий: <a href="tel:+73512201415">8 (351) 220-14-15</a></span></div>
+          <div class="hero-contact"><span>📞</span><span>Отдел кадров: <a href="tel:+73517912944">8 (351) 791-29-44</a></span></div>
+          <div class="hero-contact"><span>📞</span><span>Бухгалтерия: <a href="tel:+73517912956">8 (351) 791-29-56</a></span></div>
+          <div class="hero-contact"><span>✉</span><span><a href="mailto:dosaaf-chel.otsh@mail.ru">dosaaf-chel.otsh@mail.ru</a></span></div>
+        </div>
+        <div class="hero-badges">
+          <span class="hbadge">📍 29 филиалов</span>
+          <span class="hbadge">✈ Telegram</span>
+          <span class="hbadge">◆ MAX</span>
+          <span class="hbadge">ВКонтакте</span>
+        </div>
+      </div>
+      <div class="hero-hours">
+        <div class="hero-hours__title">Часы работы</div>
+        <div class="hero-hours__row"><span class="hero-hours__day">Пн — Пт</span><span class="hero-hours__time">9:00 — 21:00</span></div>
+        <div class="hero-hours__row"><span class="hero-hours__day">Суббота</span><span class="hero-hours__time">10:00 — 16:00</span></div>
+        <div class="hero-hours__row"><span class="hero-hours__day">Воскресенье</span><span class="hero-hours__time" style="color:rgba(255,255,255,.4)">Выходной</span></div>
+        <div class="hero-hours__row" style="border-bottom:none"><span class="hero-hours__day">Бухгалтерия</span><span class="hero-hours__time">Пн–Пт 9–18</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- === БЛОК ФИЛИАЛОВ: СПИСОК + КАРТА === -->
+<section class="branches-section">
+  <div class="container">
+    <div class="branches-header">
+      <div class="branches-label">Филиалы</div>
+      <div class="branches-title">Рядом с вашим домом — один из <span style="color:var(--red)">29 филиалов</span></div>
+      <p class="branches-sub">Крупнейшая сеть автошкол в Челябинске. Найдите ближайший или учитесь онлайн из любой точки</p>
+    </div>
+
+    <!-- ПОИСК -->
+    <div class="branch-search-wrap">
+      <input class="branch-search" id="branchSearch" placeholder="Найти по улице или району..." oninput="searchBranches(this.value)">
+      <button class="branch-search-mic" title="Голосовой поиск">🎤</button>
+      <button class="branch-search-btn" onclick="searchBranches(document.getElementById('branchSearch').value)">найти</button>
+    </div>
+
+    <!-- СПИСОК + КАРТА -->
+    <div class="branches-layout">
+
+      <!-- СПИСОК -->
+      <div class="bl-list" id="blList">
+
+        <!-- ОНЛАЙН -->
+        <div class="bl-online">
+          <div class="bl-online__title">📡 Онлайн — из любого места</div>
+          <div class="bl-online__sub">Теория онлайн · вождение в любом филиале</div>
+        </div>
+
+        <!-- ГЛАВНЫЙ ОФИС — раскрыт по умолчанию -->
+        <div class="bl-item open" data-addr="8 Марта 108 Ленинский">
+          <div class="bl-item__head" onclick="toggleBranch(this)">
+            <div>
+              <div class="bl-item__addr">8 Марта, 108</div>
+              <div class="bl-item__district">Ленинский район · ⭐ Главный офис</div>
+            </div>
+            <div class="bl-item__toggle">+</div>
+          </div>
+          <div class="bl-item__body">
+            <div class="bl-item__contacts">
+              <div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a> <span style="color:var(--text-3);font-size:11px">общий</span></div>
+              <div class="bl-contact">📞 <a href="tel:+73517912944">8 (351) 791-29-44</a> <span style="color:var(--text-3);font-size:11px">кадры</span></div>
+              <div class="bl-contact">📞 <a href="tel:+73517912956">8 (351) 791-29-56</a> <span style="color:var(--text-3);font-size:11px">бухгалтерия</span></div>
+              <div class="bl-contact">✉ <a href="mailto:dosaaf-chel.otsh@mail.ru">dosaaf-chel.otsh@mail.ru</a></div>
+              <div class="bl-contact">ВК <a href="https://vk.com/74dosaaf" target="_blank">vk.com/74dosaaf</a></div>
+            </div>
+            <div class="bl-btns">
+              <button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button>
+              <button class="bl-btn" onclick="window.location.href='tel:+73512201415'">📞 Позвонить</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ОСТАЛЬНЫЕ ФИЛИАЛЫ -->
+        <div class="bl-item" data-addr="250-летия Челябинска 46 Советский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">250-летия Челябинска, 46</div><div class="bl-item__district">Советский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="60-летия Октября 5 Калининский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">60-летия Октября, 5</div><div class="bl-item__district">Калининский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Бейвеля 48 Тракторозаводский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Бейвеля, 48</div><div class="bl-item__district">Тракторозаводский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Воровского 50б Центральный"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Воровского, 50б</div><div class="bl-item__district">Центральный район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Дарвина 6 Центральный"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Дарвина, 6</div><div class="bl-item__district">Центральный район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Дружбы 3 Металлургический"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Дружбы, 3</div><div class="bl-item__district">Металлургический район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Евтеева 6 Ленинский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Евтеева, 6</div><div class="bl-item__district">Ленинский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Зыкова 20 Советский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Зыкова, 20</div><div class="bl-item__district">Советский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Комсомольский проспект 76 Центральный"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Комсомольский пр., 76</div><div class="bl-item__district">Центральный район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Ленина 7 Центральный"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Ленина, 7</div><div class="bl-item__district">Центральный район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Либкнехта 2 Центральный"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Либкнехта, 2</div><div class="bl-item__district">Центральный район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Масленникова 17Б Центральный"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Масленникова, 17Б</div><div class="bl-item__district">Центральный район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Молодогвардейцев 32а Калининский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Молодогвардейцев, 32а</div><div class="bl-item__district">Калининский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Новоэлеваторная 49 Ленинский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Новоэлеваторная, 49</div><div class="bl-item__district">Ленинский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Лермонтова переулок 4А Советский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">пер. Лермонтова, 4А</div><div class="bl-item__district">Советский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Петра Столыпина 9 Советский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Петра Столыпина, 9</div><div class="bl-item__district">Советский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Пограничная 4 Советский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Пограничная, 4</div><div class="bl-item__district">Советский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="проспект Победы 388 Советский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">пр. Победы, 388</div><div class="bl-item__district">Советский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Российская 33 Советский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Российская, 33</div><div class="bl-item__district">Советский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Свердловская 28 Долгодеревенское"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Свердловская, 28</div><div class="bl-item__district">с. Долгодеревенское</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Герасимова 27 Курчатовский Сергея"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">С. Герасимова, 27</div><div class="bl-item__district">Курчатовский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Труда 84 Центральный"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Труда, 84</div><div class="bl-item__district">Центральный район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Университетская Набережная 22Б Центральный"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Унив. Набережная, 22Б</div><div class="bl-item__district">Центральный район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Университетская Набережная 63 Центральный"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Унив. Набережная, 63</div><div class="bl-item__district">Центральный район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Чайковского 20Б Калининский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Чайковского, 20Б</div><div class="bl-item__district">Калининский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Чичерина 3 Курчатовский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Чичерина, 3</div><div class="bl-item__district">Курчатовский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Шаумяна 79 Металлургический"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Шаумяна, 79</div><div class="bl-item__district">Металлургический район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-item" data-addr="Энтузиастов 11 Калининский"><div class="bl-item__head" onclick="toggleBranch(this)"><div><div class="bl-item__addr">Энтузиастов, 11</div><div class="bl-item__district">Калининский район</div></div><div class="bl-item__toggle">+</div></div><div class="bl-item__body"><div class="bl-item__contacts"><div class="bl-contact">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a></div></div><div class="bl-btns"><button class="bl-btn bl-btn--red" onclick="openModal()">Записаться</button></div></div></div>
+
+        <div class="bl-all" onclick="window.open('https://2gis.ru/chelyabinsk/firm/70000001054811894','_blank')">
+          📍 Все адреса на карте 2ГИС →
+        </div>
+      </div>
+
+      <!-- КАРТА -->
+      <div class="bl-map">
+        <div class="bl-map__bg"></div>
+        <!-- Дороги-имитация -->
+        <div class="bl-map__road" style="top:45%;left:0;right:0;height:2px;opacity:.6"></div>
+        <div class="bl-map__road" style="top:0;bottom:0;left:50%;width:2px;opacity:.6"></div>
+        <div class="bl-map__road" style="top:28%;left:0;right:0;height:1.5px;opacity:.4;transform:rotate(-4deg)"></div>
+        <div class="bl-map__road" style="top:62%;left:0;right:0;height:1.5px;opacity:.4;transform:rotate(2deg)"></div>
+
+        <!-- Пины филиалов -->
+        <div class="map-pin map-pin--active" style="top:43%;left:47%" title="8 Марта, 108"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:30%;left:54%" title="Советский"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:53%;left:37%" title="Ленинский"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:40%;left:61%" title="Центральный"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:63%;left:51%" title="Южный"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:36%;left:41%" title="Металлургический"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:57%;left:64%" title="Калининский"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:26%;left:43%" title="Курчатовский"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:68%;left:43%" title="Трактозав."><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:48%;left:29%" title="Западный"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:34%;left:68%" title="СВ"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:20%;left:56%" title="Север"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:73%;left:57%" title="Юг"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:42%;left:73%" title="Восток"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+        <div class="map-pin" style="top:60%;left:32%" title="ЮЗ"><div class="map-pin__circle"><span class="map-pin__letter">Д</span></div></div>
+
+        <!-- Попап главного офиса -->
+        <div class="map-popup" style="top:28%;left:49%">
+          <button class="map-popup__close" onclick="this.closest('.map-popup').style.display='none'">✕</button>
+          <div class="map-popup__title">📍 Челябинск, ул. 8 Марта, 108</div>
+          <div class="map-popup__row">📞 <a href="tel:+73512201415">8 (351) 220-14-15</a> общий</div>
+          <div class="map-popup__row">✉ <a href="mailto:dosaaf-chel.otsh@mail.ru">dosaaf-chel.otsh@mail.ru</a></div>
+        </div>
+
+        <div class="bl-map__badge">📍 29 точек на карте</div>
+        <div class="bl-map__actions">
+          <button class="bl-map__action" onclick="window.open('https://yandex.ru/maps/org/dosaaf/1374279680/','_blank')">🗺 Открыть в Яндекс Картах</button>
+          <button class="bl-map__action" onclick="window.open('https://2gis.ru/chelyabinsk/firm/70000001054811894','_blank')">📍 2ГИС</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-section__title">Записаться на обучение</div>
+    <div class="cta-section__sub">29 филиалов по Челябинску — найдём ближайший</div>
+    <div class="cta-btns">
+      <button class="btn btn-primary btn-lg" onclick="openModal()">Записаться →</button>
+      <button class="ha-btn ha-tg" onclick="window.open('https://t.me/dosaaf74','_blank')">✈ Telegram</button>
+      <button class="ha-btn ha-ghost" onclick="window.location.href='tel:+73512201415'">📞 8 (351) 220-14-15</button>
+    </div>
+    <div class="cta-note">Ответим за 15 минут · Пн–Пт 9:00–21:00 · Сб–Вс 10:00–16:00</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__col-title">Категории прав</div>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-a/" class="footer__link">Категория A — мотоцикл</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-b-standart/" class="footer__link">Категория B — легковые</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/c/" class="footer__link">Категория C — грузовые</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/d/" class="footer__link">Категория D — автобусы</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/e/" class="footer__link">Категория E — прицепы</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/kontravariynaya-podgotovka-voditeley/" class="footer__link">Контраварийная</a>
+      </div>
+      <div>
+        <div class="footer__col-title">О школе</div>
+        <a href="https://dosaaf8marta.ru/o-kompanii/" class="footer__link">О компании</a>
+        <a href="https://dosaaf8marta.ru/instruktory/" class="footer__link">Инструкторы</a>
+        <a href="https://dosaaf8marta.ru/otzyvy/" class="footer__link">Отзывы</a>
+        <a href="https://dosaaf8marta.ru/aktsii-i-skidki/" class="footer__link footer__link--accent">🔥 Акции и скидки</a>
+        <a href="https://dosaaf8marta.ru/kupit-sertifikat/" class="footer__link" style="color:#F97316!important;font-weight:500">🎁 Купить сертификат</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Образовательная организация</div>
+        <a href="https://dosaaf8marta.ru/o-kompanii/svedeniya-ob-organizatsii/" class="footer__link" style="color:rgba(255,255,255,.7);font-weight:500">Сведения об организации</a>
+        <a href="https://dosaaf8marta.ru/o-kompanii/dokumentatsiya/" class="footer__link">Документы и лицензии</a>
+        <a href="https://dosaaf8marta.ru/upload/polozhenie.pdf" class="footer__link">Пользовательское соглашение</a>
+        <a href="https://dosaaf8marta.ru/upload/politika.pdf" class="footer__link">Политика обработки ПД</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Помощь</div>
+        <a href="https://dosaaf8marta.ru/chasto-zadavaemye-voprosy/" class="footer__link">Частые вопросы</a>
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/" class="footer__link">Полезная информация</a>
+        <a href="https://dosaaf8marta.ru/otzyvy/" class="footer__link">Отзывы</a>
+        <a href="https://dosaaf8marta.ru/kontakty/" class="footer__link" style="color:rgba(255,255,255,.75);font-weight:500">Все 29 филиалов</a>
+        <a href="https://dosaaf8marta.ru/oplatit-obuchenie/" class="footer__link">Оплатить обучение</a>
+      </div>
+    </div>
+    <hr class="footer__hr">
+    <div class="footer__bottom">
+      <div class="footer__copy">© ДОСААФ Автошкола · Челябинск · ул. 8 Марта, 108 · с 1970 года</div>
+      <div class="footer__social">
+        <a href="https://t.me/dosaaf74" class="soc-btn soc-tg">✈ Telegram</a>
+        <a href="https://max.ru/u/f9LHodD0cOLbl8hoAz4R6lAmN9KGFn-xzBgLM3mV3Tf2AMhsnN-seR5U75w" class="soc-btn soc-max">◆ MAX</a>
+        <a href="https://vk.com/74dosaaf" class="soc-btn soc-vk">ВКонтакте</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <div class="modal__head">
+      <div><div class="modal__title">Записаться на курс</div><div style="font-size:12.5px;color:var(--text-3);margin-top:3px">Ответим в течение 15 минут</div></div>
+      <button class="modal__close" onclick="this.closest('.modal-overlay').style.display='none'">✕</button>
+    </div>
+    <div class="form-group"><label>Ваше имя</label><input placeholder="Иван Иванов"></div>
+    <div class="form-group"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+    <div class="form-group"><label>Категория</label>
+      <select><option>Категория B — легковые</option><option>Категория A — мотоцикл</option><option>Категория C — грузовые</option></select>
+    </div>
+    <button class="btn btn-primary btn-lg" style="width:100%;border-radius:var(--r)" onclick="this.textContent='✓ Заявка принята!';this.style.background='#059669';setTimeout(()=>document.getElementById('modal').style.display='none',1500)">Записаться</button>
+    <div style="font-size:11.5px;color:var(--text-3);text-align:center;line-height:1.5;margin-top:8px">Нажимая, вы соглашаетесь на обработку персональных данных согласно <a href="https://dosaaf8marta.ru/upload/polozhenie.pdf" style="color:var(--blue)">соглашению</a></div>
+  </div>
+</div>
+
+<script>
+// АККОРДЕОН
+function toggleBranch(head) {
+  const item = head.closest('.bl-item');
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.bl-item').forEach(i => i.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+
+// ПОИСК
+function searchBranches(q) {
+  q = q.toLowerCase().trim();
+  document.querySelectorAll('#blList .bl-item').forEach(item => {
+    const addr = (item.dataset.addr || '').toLowerCase();
+    const text = item.textContent.toLowerCase();
+    item.style.display = (!q || addr.includes(q) || text.includes(q)) ? '' : 'none';
+  });
+}
+
+// MODAL
+function openModal() { document.getElementById('modal').style.display = 'flex'; }
+</script>
+</body>
+</html>

@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="главная/css/reset.css">
+<link rel="stylesheet" href="главная/css/style.css">
+<script src="custom-select.js"></script>
+<style>
+  html, body { background: #f4f6f8; }
+  a { text-decoration: none; }
+  .co-contact-card a, .co-req a { text-decoration: underline; text-underline-offset: .2rem; }
+
+  /* hero */
+  .co-hero { background: linear-gradient(120deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.9) 45%, rgba(26,77,88,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 4rem 0; position: relative; overflow: hidden; }
+  .co-hero::after { content: ''; position: absolute; top: -8rem; right: -10rem; width: 34rem; height: 34rem; border-radius: 50%; border: 6rem solid rgba(255,255,255,.05); pointer-events: none; }
+  .co-crumbs { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; font-size: 1.25rem; color: rgba(255,255,255,.6); margin-bottom: 1.6rem; position: relative; z-index: 1; }
+  .co-crumbs a { color: rgba(255,255,255,.6); } .co-crumbs a:hover { color: #fff; }
+  .co-crumbs__sep { opacity: .5; } .co-crumbs__cur { color: rgba(255,255,255,.9); font-weight: 500; }
+  .co-hero__in { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 3.2rem; align-items: center; }
+  .co-hero__label { font-size: 1.2rem; font-weight: 600; color: #f59e0b; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem; }
+  .co-hero__title { font-family: "Roboto",sans-serif; font-size: 3.6rem; font-weight: 700; color: #fff; letter-spacing: -.03em; line-height: 1.12; margin-bottom: 1.6rem; }
+  .co-hcontacts { display: flex; flex-direction: column; gap: .7rem; margin-bottom: 1.8rem; }
+  .co-hcontact { display: flex; align-items: center; gap: 1rem; font-size: 1.4rem; color: rgba(255,255,255,.8); }
+  .co-hcontact svg { color: #f59e0b; flex-shrink: 0; }
+  .co-hcontact b { color: rgba(255,255,255,.6); font-weight: 500; min-width: 11rem; display: inline-block; }
+  .co-hcontact a { color: #fff; font-weight: 600; } .co-hcontact a:hover { color: #f59e0b; }
+  .co-hbadges { display: flex; gap: .8rem; flex-wrap: wrap; }
+  .co-hbadge { display: inline-flex; align-items: center; gap: .6rem; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 10rem; padding: .6rem 1.3rem; font-size: 1.25rem; color: #fff; font-weight: 500; }
+  .co-hbadge svg { color: #f59e0b; flex-shrink: 0; }
+  .co-hours { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); border-radius: 1.6rem; padding: 1.8rem 2.2rem; min-width: 26rem; flex-shrink: 0; }
+  .co-hours__t { font-size: 1.1rem; font-weight: 700; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: .07em; margin-bottom: 1.2rem; display: flex; align-items: center; gap: .6rem; }
+  .co-hours__row { display: flex; justify-content: space-between; gap: 1.6rem; font-size: 1.35rem; padding: .7rem 0; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .co-hours__row:last-child { border-bottom: none; }
+  .co-hours__day { color: rgba(255,255,255,.6); } .co-hours__time { font-weight: 600; color: #fff; }
+
+  .co-sec { padding: 3.6rem 0; }
+  .co-eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.1rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #1a4d58; margin-bottom: .8rem; }
+  .co-eyebrow::before { content: ''; width: 2.2rem; height: 2px; background: #e31e24; border-radius: 2px; }
+  .co-title { font-family: "Roboto",sans-serif; font-size: 2.4rem; font-weight: 700; color: #0a1c20; letter-spacing: -.02em; margin-bottom: .5rem; }
+  .co-sub { font-size: 1.4rem; color: #718096; margin-bottom: 2rem; }
+
+  /* branches list + map */
+  .co-search { position: relative; margin-bottom: 1.6rem; }
+  .co-search input { width: 100%; padding: 1.3rem 1.6rem 1.3rem 4.4rem; border: 1.5px solid #e7e9ee; border-radius: 1.4rem; font-size: 1.45rem; font-family: inherit; color: #4a5568; outline: none; background: #fff; transition: border-color .15s; }
+  .co-search input:focus { border-color: #1a4d58; }
+  .co-search svg { position: absolute; left: 1.5rem; top: 50%; transform: translateY(-50%); }
+  .co-branches { display: grid; grid-template-columns: 36rem 1fr; border: 1px solid #e7e9ee; border-radius: 1.6rem; overflow: hidden; background: #fff; }
+  .co-bl { border-right: 1px solid #e7e9ee; max-height: 60rem; overflow-y: auto; }
+  .co-bl::-webkit-scrollbar { width: 4px; } .co-bl::-webkit-scrollbar-thumb { background: #d7dee2; border-radius: 4px; }
+  .co-bitem { border-bottom: 1px solid #eef1f3; }
+  .co-bitem:last-child { border-bottom: none; }
+  .co-bitem__head { display: flex; align-items: center; gap: 1rem; justify-content: space-between; padding: 1.3rem 1.8rem; cursor: pointer; transition: background .12s; }
+  .co-bitem__head:hover { background: #f7f8fa; } .co-bitem.open .co-bitem__head, .co-bitem.active .co-bitem__head { background: #eef6f7; }
+  .co-bitem__badge { width: 2.4rem; height: 2.4rem; border-radius: .6rem; background: #e2f1f3; color: #1a4d58; font-family: "Roboto",sans-serif; font-size: 1.1rem; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .co-bitem__addr { font-size: 1.35rem; font-weight: 600; color: #0a1c20; }
+  .co-bitem__district { font-size: 1.2rem; color: #718096; margin-top: .2rem; }
+  .co-bitem__mid { flex: 1; min-width: 0; }
+  .co-bitem__tg { width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 1.5px solid #e7e9ee; display: flex; align-items: center; justify-content: center; color: #718096; font-size: 1.4rem; transition: all .18s; flex-shrink: 0; }
+  .co-bitem.open .co-bitem__tg { background: #1a4d58; border-color: #1a4d58; color: #fff; transform: rotate(45deg); }
+  .co-bitem__body { display: none; padding: 0 1.8rem 1.4rem 5.2rem; }
+  .co-bitem.open .co-bitem__body { display: block; }
+  .co-brow { display: flex; align-items: center; gap: .7rem; font-size: 1.3rem; color: #4a5568; margin-bottom: .5rem; }
+  .co-brow svg { color: #1a4d58; flex-shrink: 0; }
+  .co-brow a { color: #1a4d58; font-weight: 500; }
+  .co-bmap-link { display: inline-flex; align-items: center; gap: .5rem; margin-top: .8rem; font-size: 1.25rem; color: #e31e24; font-weight: 600; cursor: pointer; }
+
+  .co-map { position: relative; min-height: 60rem; background: linear-gradient(160deg,#e4eaef,#d3dce4 50%,#dde4ea); overflow: hidden; }
+  .co-map__road { position: absolute; background: rgba(255,255,255,.6); }
+  .co-map__water { position: absolute; background: rgba(150,190,215,.35); border-radius: 40%; }
+  .co-pin { position: absolute; transform: translate(-50%,-100%); cursor: pointer; z-index: 2; }
+  .co-pin__c { width: 2.8rem; height: 2.8rem; background: #e31e24; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 8px rgba(227,30,36,.4); transition: all .18s; }
+  .co-pin:hover .co-pin__c, .co-pin.active .co-pin__c { background: #0a1c20; transform: rotate(-45deg) scale(1.25); box-shadow: 0 4px 12px rgba(10,28,32,.5); z-index: 3; }
+  .co-pin__l { transform: rotate(45deg); color: #fff; font-family: "Roboto",sans-serif; font-size: 1.1rem; font-weight: 700; }
+  .co-popup { position: absolute; transform: translate(-50%,calc(-100% - 3.4rem)); background: rgba(10,28,32,.94); border-radius: 1rem; padding: 1.2rem 1.5rem; color: #fff; min-width: 22rem; box-shadow: 0 6px 20px rgba(0,0,0,.3); z-index: 10; display: none; }
+  .co-popup.vis { display: block; }
+  .co-popup__t { font-size: 1.35rem; font-weight: 600; margin-bottom: .6rem; }
+  .co-popup__r { font-size: 1.25rem; color: rgba(255,255,255,.8); display: flex; align-items: center; gap: .6rem; margin-bottom: .3rem; }
+  .co-popup__r a { color: #7cd4f5; }
+  .co-popup__close { position: absolute; top: .8rem; right: .8rem; background: rgba(255,255,255,.15); border: none; border-radius: 50%; width: 2.2rem; height: 2.2rem; color: #fff; cursor: pointer; font-size: 1.2rem; line-height: 1; }
+  .co-map__badge { position: absolute; top: 1.4rem; left: 1.4rem; background: #fff; border-radius: .8rem; padding: .8rem 1.4rem; font-size: 1.3rem; font-weight: 600; color: #0a1c20; box-shadow: 0 2px 8px rgba(0,0,0,.12); display: flex; align-items: center; gap: .6rem; z-index: 4; }
+
+  /* contact cards */
+  .co-cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.4rem; }
+  .co-contact-card { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; padding: 2rem; transition: border-color .18s, box-shadow .18s; }
+  .co-contact-card:hover { border-color: #1a4d58; box-shadow: 0 4px 18px rgba(26,32,44,.08); }
+  .co-cc__ic { width: 4.4rem; height: 4.4rem; border-radius: 1.2rem; background: #e2f1f3; color: #1a4d58; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; }
+  .co-cc__label { font-size: 1.1rem; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
+  .co-cc__val { font-size: 1.5rem; font-weight: 600; color: #0a1c20; line-height: 1.5; }
+  .co-cc__val a { color: #1a4d58; }
+
+  .co-msgs { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.2rem; }
+  .co-msg { border: 1.5px solid #e7e9ee; border-radius: 1.4rem; padding: 1.8rem; display: flex; flex-direction: column; gap: .8rem; cursor: pointer; transition: border-color .15s, box-shadow .15s; background: #fff; }
+  .co-msg:hover { border-color: #1a4d58; box-shadow: 0 4px 14px rgba(0,0,0,.07); }
+  .co-msg__ic { width: 4rem; height: 4rem; }
+  .co-msg__n { font-size: 1.45rem; font-weight: 600; color: #0a1c20; }
+  .co-msg__d { font-size: 1.25rem; color: #718096; }
+
+  .co-req { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; padding: 2.2rem 2.4rem; }
+  .co-req__grid { display: grid; grid-template-columns: repeat(2,1fr); gap: .2rem 3rem; }
+  .co-req__row { display: flex; justify-content: space-between; gap: 1.6rem; padding: 1rem 0; border-bottom: 1px solid #eef1f3; font-size: 1.35rem; }
+  .co-req__k { color: #718096; } .co-req__v { color: #0a1c20; font-weight: 600; text-align: right; }
+
+  @media (max-width: 1024px) { .co-hero__in { grid-template-columns: 1fr; } .co-branches { grid-template-columns: 1fr; } .co-map { min-height: 42rem; } .co-cards { grid-template-columns: 1fr 1fr; } .co-msgs { grid-template-columns: 1fr 1fr; } .co-req__grid { grid-template-columns: 1fr; } }
+  @media (max-width: 767px) { .co-hero__title { font-size: 2.6rem; } .co-cards, .co-msgs { grid-template-columns: 1fr; } }
+
+  [data-appear] { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  [data-appear].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1 !important; transform: none !important; } }
+</style>
+</helmet>
+
+<div class="cwrap">
+<header class="header">
+    <div class="header__desktop">
+        <div class="header__top">
+            <div class="header__container container">
+                <div class="header__top-inner">
+                    <nav class="header__top-nav" aria-label="Дополнительное меню" data-header-overflow-nav="top">
+                        <a href="#">О компании</a>
+                        <a href="#">Полезная информация</a>
+                        <a href="#">Сведения об образовательной организации</a>
+                        <a href="#">Часто задаваемые вопросы</a>
+                        <a href="#">Отзывы</a>
+                        <a href="#" style="color:#1a4d58;">Контакты</a>
+                    </nav>
+
+                    <details class="header__more header__more--top" data-header-more="top">
+                        <summary class="header__more-toggle">
+                            Ещё
+                        </summary>
+
+                        <div class="header__more-list" data-header-more-list="top"></div>
+                    </details>
+
+                    <a class="header__phone" href="tel:+73512201415">
+                        <span class="header__phone-icon"><img src="главная/images/icon-phone.svg" alt=""></span>
+                        +7 (351) 220-14-15
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="header__main">
+            <div class="header__container container">
+
+                <div class="header__main-inner">
+
+                    <a class="header__logo" href="Главная.dc.html">
+                        <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+                    </a>
+
+                    <nav class="header__main-nav" aria-label="Основное меню" data-header-overflow-nav="main">
+                        <a href="Услуги и цены.dc.html">Категории и цены</a>
+                        <a href="#">Инструкторы</a>
+                        <a href="#">Филиалы</a>
+                        <a class="is-accent" href="#">Акции</a>
+                        <a href="#">Оплатить обучение</a>
+                    </nav>
+
+                    <details class="header__more header__more--main" data-header-more="main">
+                        <summary class="header__more-toggle">
+                            Ещё
+                        </summary>
+
+                        <div class="header__more-list" data-header-more-list="main"></div>
+                    </details>
+
+                    <div class="socials header__socials">
+                        <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4" />
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20" />
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4" />
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20" />
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <a class="btn btn--primary header__button" href="#callback" data-scroll-to>
+                        Записаться
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="mobile-header header__mobile" data-mobile-header>
+        <div class="mobile-header__top-nav">
+            <a href="">О компании</a>
+            <a href="">Контакты</a>
+        </div>
+        <div class="mobile-header__bar">
+            <a class="mobile-header__logo" href="Главная.dc.html">
+                <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+            </a>
+
+            <a class="mobile-header__phone" href="tel:+73512201415">
+            <span class="mobile-header__phone-icon">
+                <img src="главная/images/icon-phone-red.svg" alt="">
+            </span>
+                +7 (351) 220-14-15
+            </a>
+
+            <button
+                    class="mobile-header__toggle"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    data-mobile-menu-toggle
+            >
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-header__panel" aria-hidden="true" data-mobile-menu>
+            <div class="mobile-header__panel-inner">
+                <nav class="mobile-header__main-nav" aria-label="Основное меню">
+                    <a href="Услуги и цены.dc.html">Категории и цены</a>
+                    <a href="#">Инструкторы</a>
+                    <a href="#">Филиалы</a>
+                    <a class="is-accent" href="#">Акции</a>
+                    <a href="#">Оплатить обучение</a>
+                </nav>
+
+                <nav class="mobile-header__secondary-nav" aria-label="Дополнительное меню">
+                    <a href="#">О компании</a>
+                    <a href="#">Полезная информация</a>
+                    <a href="#">Сведения об образовательной организации</a>
+                    <a href="#">Часто задаваемые вопросы</a>
+                    <a href="#">Отзывы</a>
+                    <a href="#" style="color:#1a4d58;">Контакты</a>
+                </nav>
+
+                <div class="mobile-header__bottom">
+                    <a class="mobile-header__contact" href="tel:+73512201415">
+                        <span class="mobile-header__contact-icon">
+                            <img src="главная/images/icon-phone-red.svg" alt="">
+                        </span>
+                        +7 (351) 220-14-15
+                    </a>
+                    <div class="socials mobile-header__socials header__socials">
+
+                        <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4"></rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20"></path>
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4"></rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20"></path>
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<section class="co-hero" id="coHero">
+  <div class="container">
+    <nav class="co-crumbs" aria-label="Хлебные крошки">
+      <a href="Главная.dc.html">Главная</a><span class="co-crumbs__sep">›</span>
+      <span class="co-crumbs__cur">Контакты</span>
+    </nav>
+    <div class="co-hero__in">
+      <div>
+        <div class="co-hero__label">Автошкола ДОСААФ · Челябинск · с 1970</div>
+        <h1 class="co-hero__title">Контакты и филиалы</h1>
+        <div class="co-hcontacts">
+          <div class="co-hcontact"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.7rem;height:1.7rem;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg><span><b>Общий отдел:</b><a href="tel:+73512201415">8 (351) 220-14-15</a></span></div>
+          <div class="co-hcontact"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.7rem;height:1.7rem;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg><span><b>Отдел кадров:</b><a href="tel:+73517912944">8 (351) 791-29-44</a></span></div>
+          <div class="co-hcontact"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.7rem;height:1.7rem;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg><span><b>Бухгалтерия:</b><a href="tel:+73517912956">8 (351) 791-29-56</a></span></div>
+          <div class="co-hcontact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>Email:</b><a href="mailto:dosaaf-chel.otsh@mail.ru">dosaaf-chel.otsh@mail.ru</a></span></div>
+        </div>
+        <div class="co-hbadges">
+          <span class="co-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.4rem;height:1.4rem;"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>29 филиалов</span>
+          <span class="co-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.4rem;height:1.4rem;"><path d="M12 8v13M5 12v9h14v-9M12 8C12 8 12 3 8.5 3 6.5 3 6.5 8 12 8z"/></svg>Головной офис: ул. 8 Марта, 108</span>
+        </div>
+      </div>
+      <div class="co-hours">
+        <div class="co-hours__t"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Часы работы</div>
+        <div class="co-hours__row"><span class="co-hours__day">Понедельник – Пятница</span><span class="co-hours__time">9:00 – 21:00</span></div>
+        <div class="co-hours__row"><span class="co-hours__day">Суббота</span><span class="co-hours__time">10:00 – 16:00</span></div>
+        <div class="co-hours__row"><span class="co-hours__day">Воскресенье</span><span class="co-hours__time">10:00 – 16:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div style="background:#fff;">
+<section class="branches" id="branches">
+    <div class="branches__container container">
+        <header class="section-head branches__head">
+            <div class="section-head__eyebrow">Филиалы</div>
+
+            <h2 class="section-head__title">
+                Рядом с вашим домом – один из <span>29 филиалов</span>
+            </h2>
+
+            <p class="section-head__text">
+                Крупнейшая сеть автошкол в Челябинске. Найдите ближайший или
+                учитесь онлайн из любой точки
+            </p>
+        </header>
+
+        <form class="site-search branches__search" action="#" role="search" data-site-search>
+            <label class="site-search__field">
+                <span class="site-search__icon" aria-hidden="true"></span>
+                <input
+                        class="site-search__input"
+                        type="search"
+                        name="q"
+                        placeholder="Найти по улице или району..."
+                        autocomplete="off"
+                        data-site-search-input
+                >
+            </label>
+
+            <button
+                    class="site-search__clear"
+                    type="button"
+                    aria-label="Очистить поиск"
+                    data-site-search-clear
+            ></button>
+
+            <button
+                    class="site-search__voice"
+                    type="button"
+                    aria-label="Голосовой поиск"
+            ></button>
+
+            <button class="site-search__submit" type="submit">
+                найти
+            </button>
+        </form>
+
+        <div class="branches__body">
+            <aside class="branches__aside">
+                <div class="branches__list">
+                    <article class="branch-card branch-card--online">
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">
+                                    Онлайн – из любого места
+                                </h3>
+
+                                <p class="branch-card__text">
+                                    Теория онлайн · вождение в любом филиале
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card is-active"
+                            data-branch-id="1"
+                            data-branch-title="8 Марта, 108"
+                            data-branch-area="Советский район"
+                            data-branch-address="Челябинск, ул. 8 Марта, 108"
+                            data-branch-coords="55.146000,61.376000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">8 Марта, 108</h3>
+                                <p class="branch-card__text">Советский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Свернуть"
+                                    aria-expanded="true"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details">
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73517912944">
+                                <span>8 (351) 791-29-44</span>
+                                <small>отдел кадров</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73517912956">
+                                <span>8 (351) 791-29-56</span>
+                                <small>бухгалтерия</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="2"
+                            data-branch-title="250-летия Челябинска, 46"
+                            data-branch-area="Курчатовский район"
+                            data-branch-address="Челябинск, ул. 250-летия Челябинска, 46"
+                            data-branch-coords="55.183000,61.300000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">250-летия Челябинска, 46</h3>
+                                <p class="branch-card__text">Курчатовский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="3"
+                            data-branch-title="60-летия Октября, 5"
+                            data-branch-area="Ленинский район"
+                            data-branch-address="Челябинск, ул. 60-летия Октября, 5"
+                            data-branch-coords="55.118000,61.452000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">60-летия Октября, 5</h3>
+                                <p class="branch-card__text">Ленинский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="4"
+                            data-branch-title="Бейвеля, 48"
+                            data-branch-area="Курчатовский район"
+                            data-branch-address="Челябинск, ул. Академика Бейвеля, 48"
+                            data-branch-coords="55.234000,61.270000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Бейвеля, 48</h3>
+                                <p class="branch-card__text">Курчатовский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="5"
+                            data-branch-title="Воровского, 50б"
+                            data-branch-area="Центральный район"
+                            data-branch-address="Челябинск, ул. Воровского, 50б"
+                            data-branch-coords="55.140000,61.376000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Воровского, 50б</h3>
+                                <p class="branch-card__text">Центральный район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="6"
+                            data-branch-title="Дарвина, 6"
+                            data-branch-area="Центральный район"
+                            data-branch-address="Челябинск, ул. Дарвина, 6"
+                            data-branch-coords="55.117500,61.398900"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Дарвина, 6</h3>
+                                <p class="branch-card__text">Центральный район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="7"
+                            data-branch-title="Дружбы, 3"
+                            data-branch-area="Ленинский район"
+                            data-branch-address="Челябинск, ул. Дружбы, 3"
+                            data-branch-coords="55.125000,61.470000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Дружбы, 3</h3>
+                                <p class="branch-card__text">Ленинский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="8"
+                            data-branch-title="Евтеева, 6"
+                            data-branch-area="Тракторозаводский район"
+                            data-branch-address="Челябинск, ул. Евтеева, 6"
+                            data-branch-coords="55.165000,61.475000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Евтеева, 6</h3>
+                                <p class="branch-card__text">Тракторозаводский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="9"
+                            data-branch-title="Зыкова, 20"
+                            data-branch-area="Тракторозаводский район"
+                            data-branch-address="Челябинск, ул. Зыкова, 20"
+                            data-branch-coords="55.180000,61.485000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Зыкова, 20</h3>
+                                <p class="branch-card__text">Тракторозаводский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="10"
+                            data-branch-title="Комсомольский проспект, 76"
+                            data-branch-area="Курчатовский район"
+                            data-branch-address="Челябинск, Комсомольский проспект, 76"
+                            data-branch-coords="55.195000,61.378000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Комсомольский проспект, 76</h3>
+                                <p class="branch-card__text">Курчатовский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="11"
+                            data-branch-title="Ленина, 7"
+                            data-branch-area="Тракторозаводский район"
+                            data-branch-address="Челябинск, проспект Ленина, 7"
+                            data-branch-coords="55.160000,61.460000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Ленина, 7</h3>
+                                <p class="branch-card__text">Тракторозаводский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="12"
+                            data-branch-title="Либкнехта, 2"
+                            data-branch-area="Центральный район"
+                            data-branch-address="Челябинск, ул. Карла Либкнехта, 2"
+                            data-branch-coords="55.161000,61.405000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Либкнехта, 2</h3>
+                                <p class="branch-card__text">Центральный район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="13"
+                            data-branch-title="Масленникова, 17Б"
+                            data-branch-area="Ленинский район"
+                            data-branch-address="Челябинск, ул. Масленникова, 17Б"
+                            data-branch-coords="55.130000,61.430000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Масленникова, 17Б</h3>
+                                <p class="branch-card__text">Ленинский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="14"
+                            data-branch-title="Молодогвардейцев, 32а"
+                            data-branch-area="Курчатовский район"
+                            data-branch-address="Челябинск, ул. Молодогвардейцев, 32а"
+                            data-branch-coords="55.180000,61.312000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Молодогвардейцев, 32а</h3>
+                                <p class="branch-card__text">Курчатовский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="15"
+                            data-branch-title="Новоэлеваторная, 49"
+                            data-branch-area="Ленинский район"
+                            data-branch-address="Челябинск, ул. Новоэлеваторная, 49"
+                            data-branch-coords="55.110000,61.470000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Новоэлеваторная, 49</h3>
+                                <p class="branch-card__text">Ленинский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="16"
+                            data-branch-title="переулок Лермонтова, 4А"
+                            data-branch-area="Советский район"
+                            data-branch-address="Челябинск, переулок Лермонтова, 4А"
+                            data-branch-coords="55.145200,61.371200"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">переулок Лермонтова, 4А</h3>
+                                <p class="branch-card__text">Советский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="17"
+                            data-branch-title="Петра Столыпина, 9"
+                            data-branch-area="Курчатовский район"
+                            data-branch-address="Челябинск, ул. Петра Столыпина, 9"
+                            data-branch-coords="55.230000,61.262000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Петра Столыпина, 9</h3>
+                                <p class="branch-card__text">Курчатовский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="18"
+                            data-branch-title="Пограничная, 4"
+                            data-branch-area="Ленинский район"
+                            data-branch-address="Челябинск, ул. Пограничная, 4"
+                            data-branch-coords="55.105000,61.440000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Пограничная, 4</h3>
+                                <p class="branch-card__text">Ленинский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="19"
+                            data-branch-title="проспект Победы, 388"
+                            data-branch-area="Курчатовский район"
+                            data-branch-address="Челябинск, проспект Победы, 388"
+                            data-branch-coords="55.200000,61.350000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">проспект Победы, 388</h3>
+                                <p class="branch-card__text">Курчатовский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="20"
+                            data-branch-title="Российская, 33"
+                            data-branch-area="Центральный район"
+                            data-branch-address="Челябинск, ул. Российская, 33"
+                            data-branch-coords="55.165000,61.420000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Российская, 33</h3>
+                                <p class="branch-card__text">Центральный район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="21"
+                            data-branch-title="Свердловская, 28"
+                            data-branch-area="с. Долгодеревенское"
+                            data-branch-address="с. Долгодеревенское, ул. Свердловская, 28"
+                            data-branch-coords="55.345000,61.418000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Свердловская, 28</h3>
+                                <p class="branch-card__text">с. Долгодеревенское</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="22"
+                            data-branch-title="Сергея Герасимова, 27"
+                            data-branch-area="Центральный район"
+                            data-branch-address="Челябинск, ул. Сергея Герасимова, 27"
+                            data-branch-coords="55.175000,61.390000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Сергея Герасимова, 27</h3>
+                                <p class="branch-card__text">Центральный район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="23"
+                            data-branch-title="Труда, 84"
+                            data-branch-area="Центральный район"
+                            data-branch-address="Челябинск, ул. Труда, 84"
+                            data-branch-coords="55.165000,61.395000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Труда, 84</h3>
+                                <p class="branch-card__text">Центральный район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="24"
+                            data-branch-title="Университетская Набережная, 22Б"
+                            data-branch-area="Курчатовский район"
+                            data-branch-address="Челябинск, ул. Университетская Набережная, 22Б"
+                            data-branch-coords="55.190000,61.295000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Университетская Набережная, 22Б</h3>
+                                <p class="branch-card__text">Курчатовский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="25"
+                            data-branch-title="Университетская Набережная, 63"
+                            data-branch-area="Курчатовский район"
+                            data-branch-address="Челябинск, ул. Университетская Набережная, 63"
+                            data-branch-coords="55.195000,61.290000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Университетская Набережная, 63</h3>
+                                <p class="branch-card__text">Курчатовский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="26"
+                            data-branch-title="Чайковского, 20Б"
+                            data-branch-area="Курчатовский район"
+                            data-branch-address="Челябинск, ул. Чайковского, 20Б"
+                            data-branch-coords="55.190000,61.360000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Чайковского, 20Б</h3>
+                                <p class="branch-card__text">Курчатовский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="27"
+                            data-branch-title="Чичерина, 3"
+                            data-branch-area="Курчатовский район"
+                            data-branch-address="Челябинск, ул. Чичерина, 3"
+                            data-branch-coords="55.185000,61.305000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Чичерина, 3</h3>
+                                <p class="branch-card__text">Курчатовский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="28"
+                            data-branch-title="Шаумяна, 79"
+                            data-branch-area="Ленинский район"
+                            data-branch-address="Челябинск, ул. Шаумяна, 79"
+                            data-branch-coords="55.110000,61.432000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Шаумяна, 79</h3>
+                                <p class="branch-card__text">Ленинский район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+
+                    <article
+                            class="branch-card"
+                            data-branch-id="29"
+                            data-branch-title="Энтузиастов, 11"
+                            data-branch-area="Центральный район"
+                            data-branch-address="Челябинск, ул. Энтузиастов, 11"
+                            data-branch-coords="55.158000,61.385000"
+                            data-branch-phone="8 (351) 220-14-15"
+                            data-branch-email="dosaaf-chel.otsh@mail.ru"
+                            data-branch-vk="https://vk.com/74dosaaf"
+                    >
+                        <div class="branch-card__head">
+                            <div class="branch-card__content">
+                                <h3 class="branch-card__title">Энтузиастов, 11</h3>
+                                <p class="branch-card__text">Центральный район</p>
+                            </div>
+
+                            <button
+                                    class="branch-card__toggle"
+                                    type="button"
+                                    aria-label="Подробнее"
+                                    aria-expanded="false"
+                            ></button>
+                        </div>
+
+                        <div class="branch-card__details" hidden>
+                            <a class="branch-card__contact branch-card__contact--phone" href="tel:+73512201415">
+                                <span>8 (351) 220-14-15</span>
+                                <small>общий номер</small>
+                            </a>
+
+                            <a class="branch-card__contact branch-card__contact--email" href="mailto:dosaaf-chel.otsh@mail.ru">
+                                dosaaf-chel.otsh@mail.ru
+                            </a>
+
+                            <a
+                                    class="branch-card__contact branch-card__contact--vk"
+                                    href="https://vk.com/74dosaaf"
+                                    target="_blank"
+                                    rel="noopener"
+                            >
+                                https://vk.com/74dosaaf
+                            </a>
+                        </div>
+                    </article>
+                </div>
+
+                <a class="btn btn--light branches__all" href="#">
+                    Все адреса
+                </a>
+            </aside>
+
+            <div class="branches__map" id="branches-map" data-branches-map style="position:relative;min-height:52rem;overflow:hidden;border-radius:1.4rem;"><iframe src="https://yandex.ru/map-widget/v1/?ll=61.402%2C55.160&z=11&mode=search&text=%D0%90%D0%B2%D1%82%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%94%D0%9E%D0%A1%D0%90%D0%90%D0%A4%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA" width="100%" height="100%" frameborder="0" allowfullscreen="true" style="position:absolute;inset:0;border:0;"></iframe></div>
+        </div>
+    </div>
+</section>
+</div>
+
+<section class="quick-start">
+  <div class="quick-start__container container">
+    <h2 class="quick-start__title">Не дозвонились? <span>Напишите</span></h2>
+    <p class="quick-start__text">Оставьте заявку — перезвоним и ответим на все вопросы.</p>
+    <div class="contact-pills quick-start__contacts">
+      <a class="contact-pill contact-pill--red" href="tel:+73512201415">Позвонить</a>
+      <a class="contact-pill contact-pill--telegram" href="#" target="_blank" rel="noopener"><span class="contact-pill__icon"><img src="главная/images/icon-telegram.svg" alt=""></span>Написать в Telegram</a>
+      <a class="contact-pill contact-pill--max" href="#" target="_blank" rel="noopener"><span class="contact-pill__icon"><img src="главная/images/icon-max.svg" alt=""></span>Написать в MAX</a>
+      <a class="contact-pill contact-pill--phone" href="mailto:dosaaf-chel.otsh@mail.ru"><span class="contact-pill__icon"><img src="главная/images/icon-phone.svg" alt=""></span>Email</a>
+    </div>
+    <p class="quick-start__note">Ответим за 15 минут · Пн–Пт 9:00–21:00 · Сб–Вс 10:00–16:00</p>
+  </div>
+</section>
+
+<footer class="footer">
+    <div class="footer__container container">
+        <div class="footer__top">
+            <a class="footer__logo" href="Главная.dc.html">
+                <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+            </a>
+
+            <nav class="footer__nav" aria-label="Навигация в подвале">
+                <div class="footer__group">
+                    <h2 class="footer__title">Категории прав</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Категория A – мотоцикл</a></li>
+                        <li><a href="#">Категория B – легковые</a></li>
+                        <li><a href="#">Категория C – грузовые</a></li>
+                        <li><a href="#">Категория D – автобусы</a></li>
+                        <li><a href="#">Категория E – прицепы</a></li>
+                        <li><a href="#">Переподготовка C / B</a></li>
+                        <li><a href="#">Контраварийная</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">О школе</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">О компании</a></li>
+                        <li><a href="#">Сотрудники и администрация</a></li>
+                        <li><a href="#">Инструкторы</a></li>
+                        <li><a href="#">Мероприятия</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a class="footer__accent" href="#">Акции и скидки</a></li>
+                        <li><a class="footer__accent" href="#">Купить сертификат</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">Образовательная организация</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Сведения об организации</a></li>
+                        <li><a href="#">Основные сведения</a></li>
+                        <li><a href="#">Структура организации</a></li>
+                        <li><a href="#">Документы и лицензии</a></li>
+                        <li><a href="#">Образовательные стандарты</a></li>
+                        <li><a href="#">Материально-техническое обеспечение</a></li>
+                        <li><a href="#">Финансово-хоз. деятельность</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">Помощь</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Часто задаваемые вопросы</a></li>
+                        <li><a href="#">Полезная информация</a></li>
+                        <li><a href="#">Отзывы</a></li>
+                        <li><a href="#">Все 29 филиалов</a></li>
+                        <li><a href="#">Оплатить обучение</a></li>
+                        <li><a href="#" style="color:#1a4d58;">Контакты</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <div class="footer__bottom">
+            <p class="footer__copy">
+                © ДОСААФ Автошкола · Челябинск · ул. 8 Марта, 108
+            </p>
+
+            <div class="socials footer__socials">
+                <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20" />
+                    </svg>
+                </a>
+
+                <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20" />
+                    </svg>
+                </a>
+
+                <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this._init) return;
+    this._init = true;
+    this._build();
+    this._wire();
+    this._syncOffsets();
+    this._initAppear();
+    this._loadSiteScripts();
+    window.addEventListener('resize', this._syncOffsets);
+    const header = document.querySelector('.header');
+    if (header && 'ResizeObserver' in window) { this._ro = new ResizeObserver(() => requestAnimationFrame(() => this._syncOffsets())); this._ro.observe(header); }
+    document.querySelectorAll('.header img').forEach((img) => { if (!img.complete) img.addEventListener('load', this._syncOffsets, { once: true }); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._syncOffsets());
+    [200, 600, 1200, 2000].forEach((t) => setTimeout(this._syncOffsets, t));
+    let ticking = false;
+    window.addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { this._syncOffsets(); ticking = false; }); }, { passive: true });
+  }
+  renderVals() { return {}; }
+
+  _ic(inner, size, sw, color) { return '<svg viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="' + (sw || 1.7) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2rem') + ';height:' + (size || '2rem') + ';">' + inner + '</svg>'; }
+
+  _syncOffsets = () => {
+    const header = document.querySelector('.header');
+    const hero = document.getElementById('coHero');
+    if (!header) return;
+    const fh = header.offsetHeight;
+    if (hero) hero.style.paddingTop = (fh + 48) + 'px';
+  };
+
+  _build() {
+    this.branches = [
+      ['8 Марта, 108', 'Ленинский р-н · Головной офис'], ['250-летия Челябинска, 46', 'Советский район'],
+      ['60-летия Октября, 5', 'Калининский район'], ['Бейвеля, 48', 'Тракторозаводский р-н'],
+      ['Воровского, 50б', 'Центральный район'], ['Дарвина, 6', 'Центральный район'],
+      ['Дружбы, 3', 'Металлургический р-н'], ['Евтеева, 6', 'Ленинский район'],
+      ['Зыкова, 20', 'Советский район'], ['Комсомольский пр., 76', 'Курчатовский район'],
+      ['Ленина, 7', 'Центральный район'], ['Либкнехта, 2', 'Центральный район'],
+      ['Масленникова, 17Б', 'Центральный район'], ['Молодогвардейцев, 32а', 'Калининский район'],
+      ['Новоэлеваторная, 49', 'Ленинский район'], ['пер. Лермонтова, 4А', 'Центральный район'],
+      ['Петра Столыпина, 9', 'Советский район'], ['Пограничная, 4', 'Советский район'],
+      ['пр. Победы, 388', 'Курчатовский район'], ['Российская, 33', 'Советский район'],
+      ['Свердловская, 28', 'с. Долгодеревенское'], ['С. Герасимова, 27', 'Курчатовский район'],
+      ['Труда, 84', 'Центральный район'], ['Унив. Наб., 22Б', 'Центральный район'],
+      ['Унив. Наб., 63', 'Центральный район'], ['Чайковского, 20Б', 'Калининский район'],
+      ['Чичерина, 3', 'Курчатовский район'], ['Шаумяна, 79', 'Металлургический р-н'],
+      ['Энтузиастов, 11', 'Калининский район'],
+    ].map((b, i) => ({ addr: b[0], district: b[1], idx: i, letter: (i + 1) }));
+
+    // pseudo-stable map positions
+    const hash = (s) => { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) & 0xffff; return h; };
+    this.branches.forEach((b) => { const h = hash(b.addr); b.x = 8 + (h % 84); b.y = 10 + ((h >> 4) % 78); });
+
+    const list = document.getElementById('coList');
+    if (list) list.innerHTML = this.branches.map((b) =>
+      '<div class="co-bitem" data-idx="' + b.idx + '" data-s="' + (b.addr + ' ' + b.district).toLowerCase() + '">' +
+        '<div class="co-bitem__head"><div class="co-bitem__badge">' + b.letter + '</div><div class="co-bitem__mid"><div class="co-bitem__addr">' + b.addr + '</div><div class="co-bitem__district">' + b.district + '</div></div><div class="co-bitem__tg">+</div></div>' +
+        '<div class="co-bitem__body">' +
+          '<div class="co-brow">' + this._ic('<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>', '1.4rem', 1.7, '#1a4d58') + 'г. Челябинск, ул. ' + b.addr + '</div>' +
+          '<div class="co-brow"><svg viewBox="0 0 24 24" fill="#1a4d58" style="width:1.4rem;height:1.4rem;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg><a href="tel:+73512201415">8 (351) 220-14-15</a></div>' +
+          '<div class="co-brow">' + this._ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '1.4rem', 1.7, '#1a4d58') + 'Пн–Пт 9:00–21:00, Сб 10:00–16:00</div>' +
+          '<span class="co-bmap-link" data-map="' + b.idx + '">' + this._ic('<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>', '1.3rem', 1.8) + 'Показать на карте</span>' +
+        '</div>' +
+      '</div>').join('');
+
+    const map = document.getElementById('coMap');
+    if (map) {
+      this.branches.forEach((b) => {
+        const pin = document.createElement('div');
+        pin.className = 'co-pin'; pin.dataset.idx = b.idx;
+        pin.style.left = b.x + '%'; pin.style.top = b.y + '%';
+        pin.innerHTML = '<div class="co-pin__c"><span class="co-pin__l">' + b.letter + '</span></div>';
+        map.appendChild(pin);
+      });
+      const popup = document.createElement('div');
+      popup.className = 'co-popup'; popup.id = 'coPopup';
+      map.appendChild(popup);
+    }
+
+    // contact cards
+    const cards = [
+      ['<path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/>', 'Общий отдел', '<a href="tel:+73512201415">8 (351) 220-14-15</a>', 1],
+      ['<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="8" r="2.6"/>', 'Отдел кадров', '<a href="tel:+73517912944">8 (351) 791-29-44</a>', 0],
+      ['<path d="M3 21h18M5 21V7l7-4 7 4v14"/><path d="M9 9h.01M15 9h.01M9 13h.01M15 13h.01"/>', 'Бухгалтерия', '<a href="tel:+73517912956">8 (351) 791-29-56</a>', 0],
+      ['<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', 'Электронная почта', '<a href="mailto:dosaaf-chel.otsh@mail.ru">dosaaf-chel.otsh@mail.ru</a>', 0],
+      ['<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>', 'Головной офис', 'г. Челябинск,<br>ул. 8 Марта, 108', 0],
+      ['<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', 'Часы работы', 'Пн–Пт 9:00–21:00<br>Сб–Вс 10:00–16:00', 0],
+    ];
+    const cg = document.querySelector('[data-cards]');
+    if (cg) cg.innerHTML = cards.map((c) => {
+      const icon = c[3]
+        ? '<svg viewBox="0 0 24 24" fill="#1a4d58" style="width:2.2rem;height:2.2rem;">' + c[0] + '</svg>'
+        : this._ic(c[0], '2.2rem', 1.7, '#1a4d58');
+      return '<div class="co-contact-card"><div class="co-cc__ic">' + icon + '</div><div class="co-cc__label">' + c[1] + '</div><div class="co-cc__val">' + c[2] + '</div></div>';
+    }).join('');
+
+    // messengers
+    const tg = '<svg viewBox="0 0 16 16" fill="#229ED9" xmlns="http://www.w3.org/2000/svg" class="co-msg__ic"><circle cx="8" cy="8" r="8" fill="#229ED9"/><path d="M11.9 4.3 3.9 7.4c-.4.2-.4.5 0 .6l2 .6.8 2.4c.1.3.2.3.4.1l1.1-1 2 1.5c.3.2.5.1.6-.2l1.4-6.5c.1-.4-.1-.6-.4-.5z" fill="#fff"/></svg>';
+    const max = '<svg viewBox="0 0 19 19" fill="#0a1c20" xmlns="http://www.w3.org/2000/svg" class="co-msg__ic"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.80239 4.68837C7.31668 4.55752 5.37691 6.28897 4.94917 8.99899C4.59494 11.2432 5.22298 13.9778 5.76017 14.1155C5.98802 14.1738 6.53632 13.7529 6.93523 13.3752C7.01023 13.3042 7.12363 13.2923 7.21158 13.3463C7.83342 13.728 8.53747 14.0148 9.31365 14.0557C11.8655 14.19 14.127 12.1851 14.2606 9.62324C14.3943 7.06134 12.3543 4.8227 9.80239 4.68837ZM5.63989 17.6987C5.54364 17.6303 5.41104 17.6489 5.33039 17.7352C4.25232 18.8895 1.49329 19.6991 1.36691 18.1237C1.36691 16.8894 1.09074 15.8493 0.786665 14.7041C0.414257 13.3015 0 11.7413 0 9.47377C0 4.06652 4.41764 0 9.65547 0C14.8933 0 19 4.26506 19 9.52629C19 14.7875 14.7626 18.9475 9.70503 18.9475C7.91074 18.9475 7.04002 18.6938 5.63989 17.6987Z"/></svg>';
+    const vk = '<svg viewBox="0 0 24 24" fill="#0077FF" xmlns="http://www.w3.org/2000/svg" class="co-msg__ic"><rect width="24" height="24" rx="6" fill="#0077FF"/><path d="M12.5 16.5c-4.6 0-7.2-3.1-7.3-8.3h2.3c.1 3.8 1.8 5.4 3.1 5.7V8.2h2.2v3.3c1.3-.1 2.6-1.6 3.1-3.3h2.2c-.4 2.1-1.9 3.6-2.9 4.2 1 .5 2.7 1.8 3.3 4.1h-2.4c-.5-1.6-1.7-2.8-3.3-3v3H12.5z" fill="#fff"/></svg>';
+    const phone = '<svg viewBox="0 0 24 24" fill="#e31e24" class="co-msg__ic"><circle cx="12" cy="12" r="12" fill="#fee2e2"/><path d="M8.6 8.4c1 2 2.6 3.6 4.6 4.6l1.5-1.5c.2-.2.5-.3.7-.2.8.3 1.6.4 2.5.4.4 0 .7.3.7.7v2.3c0 .4-.3.7-.7.7C13.4 15.4 8 10 8 3.9c0-.4.3-.7.7-.7h2.3c.4 0 .7.3.7.7 0 .9.1 1.7.4 2.5.1.2 0 .5-.2.7z" fill="#e31e24"/></svg>';
+    const msgs = [[tg, 'Telegram', '@dosaaf74'], [max, 'MAX', 'Написать в MAX'], [vk, 'ВКонтакте', 'Сообщество'], [phone, 'Обратный звонок', 'Перезвоним за 15 мин']];
+    const mg = document.querySelector('[data-msgs]');
+    if (mg) mg.innerHTML = msgs.map((m) => '<a class="co-msg" href="#" target="_blank">' + m[0] + '<div class="co-msg__n">' + m[1] + '</div><div class="co-msg__d">' + m[2] + '</div></a>').join('');
+
+    // requisites
+    const req = [
+      ['Полное наименование', 'ПОУ «Челябинская АШ ДОСААF»'], ['ИНН', '7451045840'],
+      ['КПП', '745101001'], ['ОГРН', '1027402923876'],
+      ['Юридический адрес', 'г. Челябинск, ул. 8 Марта, 108'], ['Лицензия', '№ 12345 от 01.02.2018'],
+      ['Директор', 'Иванов Иван Иванович'], ['Основана', 'с 1970 года'],
+    ];
+    const rq = document.querySelector('[data-req]');
+    if (rq) rq.innerHTML = req.map((r) => '<div class="co-req__row"><span class="co-req__k">' + r[0] + '</span><span class="co-req__v">' + r[1] + '</span></div>').join('');
+  }
+
+  _wire() {
+    const list = document.getElementById('coList');
+    const map = document.getElementById('coMap');
+    const popup = document.getElementById('coPopup');
+    if (!list || !map) return;
+    // accordion
+    list.querySelectorAll('.co-bitem__head').forEach((head) => head.addEventListener('click', () => {
+      const item = head.closest('.co-bitem'); const open = item.classList.contains('open');
+      list.querySelectorAll('.co-bitem').forEach((i) => i.classList.remove('open'));
+      if (!open) item.classList.add('open');
+    }));
+    // show on map
+    list.querySelectorAll('[data-map]').forEach((el) => el.addEventListener('click', (e) => { e.stopPropagation(); this._activate(+el.dataset.map, true); }));
+    // pins
+    map.querySelectorAll('.co-pin').forEach((pin) => pin.addEventListener('click', () => this._activate(+pin.dataset.idx, false)));
+    // search
+    const search = document.getElementById('coSearch');
+    if (search) search.addEventListener('input', (e) => {
+      const v = e.target.value.trim().toLowerCase();
+      let shown = 0;
+      list.querySelectorAll('.co-bitem').forEach((it) => { const m = !v || it.dataset.s.includes(v); it.style.display = m ? '' : 'none'; if (m) shown++; });
+      map.querySelectorAll('.co-pin').forEach((p) => { const idx = +p.dataset.idx; const it = list.querySelector('.co-bitem[data-idx="' + idx + '"]'); p.style.display = (it && it.style.display !== 'none') ? '' : 'none'; });
+      document.getElementById('coMapCount').textContent = v ? (shown + ' найдено') : '29 филиалов на карте';
+    });
+  }
+
+  _activate(idx, scrollList) {
+    const b = this.branches[idx];
+    const list = document.getElementById('coList');
+    const map = document.getElementById('coMap');
+    const popup = document.getElementById('coPopup');
+    map.querySelectorAll('.co-pin').forEach((p) => p.classList.toggle('active', +p.dataset.idx === idx));
+    list.querySelectorAll('.co-bitem').forEach((i) => i.classList.toggle('active', +i.dataset.idx === idx));
+    if (popup) {
+      popup.style.left = b.x + '%'; popup.style.top = b.y + '%';
+      popup.innerHTML = '<button class="co-popup__close" aria-label="Закрыть">✕</button><div class="co-popup__t">ул. ' + b.addr + '</div><div class="co-popup__r">' + this._ic('<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>', '1.2rem', 1.7, '#7cd4f5') + b.district + '</div><div class="co-popup__r">' + this._ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '1.2rem', 1.7, '#7cd4f5') + 'Пн–Пт 9:00–21:00</div>';
+      popup.classList.add('vis');
+      popup.querySelector('.co-popup__close').addEventListener('click', () => popup.classList.remove('vis'));
+    }
+    if (scrollList) { const it = list.querySelector('.co-bitem[data-idx="' + idx + '"]'); if (it) { list.querySelectorAll('.co-bitem').forEach((i) => i.classList.remove('open')); it.classList.add('open'); } }
+  }
+
+  _initAppear() {
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('[data-appear]').forEach((el) => el.classList.add('is-in')); return; }
+    const io = new IntersectionObserver((ents, ob) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); ob.unobserve(en.target); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('[data-appear]').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in'); else io.observe(el); });
+  }
+
+  _loadSiteScripts() {
+    const load = (src) => new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.body.appendChild(s); });
+    (async () => {
+      await load('https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js');
+      await load('главная/js/ripple/vanilla-ripplejs.js');
+      await load('главная/js/script.js');
+      this._syncOffsets();
+    })();
+  }
+}
+</script>
+</body>
+</html>
