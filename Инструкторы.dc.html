@@ -23,7 +23,9 @@
   .in-crumbs a { color: rgba(255,255,255,.6); } .in-crumbs a:hover { color: #fff; }
   .in-crumbs__sep { opacity: .5; } .in-crumbs__cur { color: rgba(255,255,255,.9); font-weight: 500; }
 
-  .in-hero { background: linear-gradient(115deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.88) 45%, rgba(26,77,88,.7) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 4.4rem 0; position: relative; overflow: hidden; }
+  .in-hero { background-color: #0a1c20; isolation: isolate; padding: 4.4rem 0; position: relative; overflow: hidden; }
+  .in-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(115deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.88) 45%, rgba(26,77,88,.7) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
+  @media (min-width: 1921px) { .in-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .in-hero::after { content: ''; position: absolute; top: -8rem; right: -10rem; width: 34rem; height: 34rem; border-radius: 50%; border: 6rem solid rgba(255,255,255,.05); pointer-events: none; }
   .in-hero__label { font-size: 1.2rem; font-weight: 600; color: #f59e0b; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem; }
   .in-hero__title { font-family: "Roboto",sans-serif; font-size: 3.6rem; font-weight: 700; color: #fff; letter-spacing: -.03em; line-height: 1.1; }
@@ -34,11 +36,21 @@
 
   /* filter panel */
   .in-filter { background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid #e7e9ee; position: sticky; z-index: 8; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
+  @media (max-width: 767px) {
+    .in-filter { position: sticky; }
+    .in-filter .container { position: relative; }
+    .in-filter .container::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 4rem; pointer-events: none; background: linear-gradient(90deg, rgba(255,255,255,0), #fff 78%); z-index: 2; }
+  }
   .in-filter__in { padding: 3.2rem 0 1rem; display: flex; flex-direction: row; align-items: center; gap: 1.4rem; overflow-x: auto; scrollbar-width: none; }
   .in-filter__in::-webkit-scrollbar { display: none; }
   .in-row { display: flex; align-items: center; gap: .7rem; flex-shrink: 0; }
   .in-row + .in-row { padding-left: 1.4rem; border-left: 1px solid #e7e9ee; }
   .in-row__lbl { font-size: 1.1rem; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .07em; white-space: nowrap; flex-shrink: 0; }
+  @media (max-width: 767px) {
+    .in-filter__in { margin: 0 -1.6rem; padding-left: 1.6rem; padding-right: 1.6rem; scroll-padding: 1.6rem; -webkit-overflow-scrolling: touch; }
+    .in-filter__in::after { content: ''; flex: 0 0 .2rem; }
+    .in-row + .in-row { padding-left: 1.2rem; }
+  }
   .in-pill { display: inline-flex; align-items: center; gap: .55rem; padding: .7rem 1.4rem; border-radius: 10rem; font-size: 1.3rem; font-weight: 500; border: 1.5px solid #e7e9ee; background: #fff; color: #4a5568; cursor: pointer; white-space: nowrap; transition: .15s; flex-shrink: 0; font-family: inherit; position: relative; overflow: hidden; }
   .in-pill:hover { border-color: #1a4d58; color: #1a4d58; background: #f0f6f7; }
   .in-pill.on { background: #1a4d58; border-color: #1a4d58; color: #fff; }
@@ -98,6 +110,7 @@
   @media (prefers-reduced-motion: reduce) { [data-appear], .in-card { opacity: 1 !important; transform: none !important; translate: 0 0 !important; } }
 </style>
 <script src="custom-select.js"></script>
+<script src="read-more.js"></script>
 </helmet>
 
 <div class="cwrap">
@@ -291,14 +304,14 @@
       <div class="in-row" data-group="cat">
         <span class="in-row__lbl">Категория</span>
         <button class="in-pill on" data-val="all">Все <span class="in-cnt">78</span></button>
-        <button class="in-pill" data-val="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M5 11l1.5-4A2 2 0 0 1 8.4 5.8h7.2A2 2 0 0 1 17.5 7L19 11"/><path d="M3 11h18v5H3z"/><circle cx="7.5" cy="16.5" r="1.4"/><circle cx="16.5" cy="16.5" r="1.4"/></svg>Кат. B <span class="in-cnt">70</span></button>
-        <button class="in-pill" data-val="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M2 5h12v10H2z"/><path d="M14 8h3.5L21 11.5V15h-7z"/><circle cx="6" cy="17" r="1.4"/><circle cx="17" cy="17" r="1.4"/></svg>Кат. C <span class="in-cnt">8</span></button>
+        <button class="in-pill" data-val="b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M5 11l1.5-4A2 2 0 0 1 8.4 5.8h7.2A2 2 0 0 1 17.5 7L19 11"/><path d="M3 11h18v5H3z"/><circle cx="7.5" cy="16.5" r="1.4"/><circle cx="16.5" cy="16.5" r="1.4"/></svg>Кат. B <span class="in-cnt">70</span></button>
+        <button class="in-pill" data-val="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M2 5h12v10H2z"/><path d="M14 8h3.5L21 11.5V15h-7z"/><circle cx="6" cy="17" r="1.4"/><circle cx="17" cy="17" r="1.4"/></svg>Кат. C <span class="in-cnt">8</span></button>
       </div>
       <div class="in-row" data-group="gear">
         <span class="in-row__lbl">Коробка</span>
         <button class="in-pill on" data-val="all">Любая</button>
-        <button class="in-pill" data-val="mech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Механика</button>
-        <button class="in-pill" data-val="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Автомат</button>
+        <button class="in-pill" data-val="mech"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>Механика</button>
+        <button class="in-pill" data-val="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>Автомат</button>
       </div>
       <div class="in-row" data-group="gender">
         <span class="in-row__lbl">Инструктор</span>
@@ -545,21 +558,24 @@ class Component extends DCLogic {
   }
 
   _starsHtml(r) {
-    const full = Math.floor(r + 0.001);
-    const half = (r - full) >= 0.25 && (r - full) < 0.85;
-    const upFull = (r - full) >= 0.85 ? full + 1 : full;
-    let s = '★'.repeat(upFull);
-    if (half) s += '½';
-    return '<span class="in-card__stars">' + s + ' <b>' + r.toFixed(1) + '</b></span>';
+    const star = '<svg viewBox="0 0 24 24" style="width:1.3rem;height:1.3rem;display:block;flex:none;"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 8.9l6.8-.6z" fill="currentColor"/></svg>';
+    const pct = Math.max(0, Math.min(100, (r / 5) * 100));
+    const row = (color) => '<span style="display:flex;gap:.2rem;width:max-content;color:' + color + ';">' + star.repeat(5) + '</span>';
+    return '<span class="in-card__stars" style="display:inline-flex;align-items:center;gap:.6rem;">' +
+      '<span style="position:relative;display:inline-block;line-height:0;">' +
+        row('#d7dee2') +
+        '<span style="position:absolute;left:0;top:0;height:100%;width:' + pct + '%;overflow:hidden;">' + row('#f59e0b') + '</span>' +
+      '</span>' +
+      '<b>' + r.toFixed(1) + '</b></span>';
   }
 
   _cardHtml(d) {
-    const carIc = '<svg viewBox="0 0 24 24" fill="none" stroke="#1a4d58" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:1.4rem;height:1.4rem;"><path d="M5 11l1.5-4A2 2 0 0 1 8.4 5.8h7.2A2 2 0 0 1 17.5 7L19 11"/><path d="M3 11h18v5H3z"/><circle cx="7.5" cy="16.5" r="1.4"/><circle cx="16.5" cy="16.5" r="1.4"/></svg>';
-    const femIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem;"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M9 18h6"/></svg>';
+    const carIc = '<svg viewBox="0 0 24 24" fill="none" stroke="#1a4d58" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.4rem;height:1.4rem;"><path d="M5 11l1.5-4A2 2 0 0 1 8.4 5.8h7.2A2 2 0 0 1 17.5 7L19 11"/><path d="M3 11h18v5H3z"/><circle cx="7.5" cy="16.5" r="1.4"/><circle cx="16.5" cy="16.5" r="1.4"/></svg>';
+    const femIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem;"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M9 18h6"/></svg>';
     let badges = '';
-    if (d.gender === 'female') badges += this._chip('#fce7f3', '#9d174d', 'Женщина', femIc);
-    badges += d.cat === 'c' ? this._chip('#fee2e2', '#991b1b', 'Кат. C') : this._chip('#e2f1f3', '#1a4d58', 'Кат. B');
-    badges += d.gear === 'auto' ? this._chip('#dcfce7', '#065f46', 'АКПП') : this._chip('#eef2f4', '#475569', 'МКПП');
+    if (d.gender === 'female') badges += this._chip('#e0eaec', '#0a1c20', 'Женщина', femIc);
+    badges += d.cat === 'c' ? this._chip('#fbe5e2', '#c0392e', 'Кат. C') : this._chip('#e2f1f3', '#1a4d58', 'Кат. B');
+    badges += d.gear === 'auto' ? this._chip('#fdefda', '#c2710c', 'АКПП') : this._chip('#e0eaec', '#0a1c20', 'МКПП');
     const gearWord = d.gear === 'auto' ? 'автомат' : 'механика';
     const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;margin-left:.15em;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>';
     const nm = d.name.replace(/'/g, '\\u0027');
@@ -597,7 +613,7 @@ class Component extends DCLogic {
     const grid = document.getElementById('inGrid');
     if (!grid) return;
     if (!list.length) {
-      grid.innerHTML = '<div class="in-empty vis"><div class="in-empty__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:5.6rem;height:5.6rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div class="in-empty__t">Никого не нашлось</div><div class="in-empty__s">Попробуйте изменить фильтры или сбросить их.</div><button class="btn btn--primary" id="inEmptyReset" style="display:inline-flex;">Сбросить фильтры</button></div>';
+      grid.innerHTML = '<div class="in-empty vis"><div class="in-empty__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:5.6rem;height:5.6rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div class="in-empty__t">Никого не нашлось</div><div class="in-empty__s">Попробуйте изменить фильтры или сбросить их.</div><button class="btn btn--primary" id="inEmptyReset" style="display:inline-flex;">Сбросить фильтры</button></div>';
       const er = document.getElementById('inEmptyReset');
       if (er) er.addEventListener('click', () => this._reset());
     } else {
@@ -626,7 +642,7 @@ class Component extends DCLogic {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { cards.forEach((c) => c.classList.add('in-view')); return; }
     if (!first) {
       // quick cascade on re-filter
-      cards.forEach((c, i) => { c.style.transitionDelay = Math.min(i * 30, 300) + 'ms'; requestAnimationFrame(() => c.classList.add('in-view')); });
+      cards.forEach((c, i) => { c.style.transitionDelay = Math.min(i * 30, 300) + 'ms'; requestAnimationFrame(() => c.classList.add('in-view')); c.addEventListener('transitionend', () => { c.style.transitionDelay = ''; }, { once: true }); });
       return;
     }
     if (this._io) this._io.disconnect();
@@ -638,13 +654,14 @@ class Component extends DCLogic {
           const rowStart = idx - (idx % 4);
           c.style.transitionDelay = ((idx - rowStart) * 120) + 'ms';
           c.classList.add('in-view');
+          c.addEventListener('transitionend', () => { c.style.transitionDelay = ''; }, { once: true });
           this._io.unobserve(c);
         }
       });
     }, { threshold: 0.05, rootMargin: '0px 0px -6% 0px' });
     cards.forEach((c) => {
       const r = c.getBoundingClientRect();
-      if (r.top < window.innerHeight && r.bottom > 0) { const idx = cards.indexOf(c); c.style.transitionDelay = ((idx % 4) * 120) + 'ms'; c.classList.add('in-view'); }
+      if (r.top < window.innerHeight && r.bottom > 0) { const idx = cards.indexOf(c); c.style.transitionDelay = ((idx % 4) * 120) + 'ms'; c.classList.add('in-view'); c.addEventListener('transitionend', () => { c.style.transitionDelay = ''; }, { once: true }); }
       else this._io.observe(c);
     });
   }

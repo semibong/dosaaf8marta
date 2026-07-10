@@ -23,7 +23,9 @@
   .ak-crumbs__sep { opacity: .5; } .ak-crumbs__cur { color: #fff; font-weight: 500; }
 
   /* hero */
-  .ak-hero { background: linear-gradient(120deg, rgba(127,16,16,.94) 0%, rgba(200,30,20,.86) 52%, rgba(227,30,36,.72) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 4.4rem 0; position: relative; overflow: hidden; }
+  .ak-hero { background-color: #4a0d0d; isolation: isolate; padding: 4.4rem 0; position: relative; overflow: hidden; }
+  .ak-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(120deg, rgba(127,16,16,.94) 0%, rgba(200,30,20,.86) 52%, rgba(227,30,36,.72) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
+  @media (min-width: 1921px) { .ak-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .ak-hero::after { content: ''; position: absolute; bottom: -8rem; left: -8rem; width: 34rem; height: 34rem; border-radius: 50%; border: 6rem solid rgba(255,255,255,.05); pointer-events: none; }
   .ak-hero__spark { position: absolute; right: -3rem; top: -4rem; color: rgba(255,255,255,.07); pointer-events: none; }
   .ak-hero__in { position: relative; z-index: 1; }
@@ -40,6 +42,9 @@
   .ak-filter { background: rgba(255,255,255,.96); backdrop-filter: blur(6px); border-bottom: 1px solid #e7e9ee; position: sticky; z-index: 8; box-shadow: 0 2px 8px rgba(0,0,0,.05); }
   .ak-filter__in { display: flex; align-items: center; gap: .7rem; padding: 3.2rem 0 1.1rem; overflow-x: auto; scrollbar-width: none; }
   .ak-filter__in::-webkit-scrollbar { display: none; }
+  @media (max-width: 767px) {
+    .ak-filter__in { padding-left: 1.6rem; }
+  }
   .ak-pill { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.4rem; border-radius: 10rem; font-size: 1.3rem; font-weight: 500; border: 1.5px solid #e7e9ee; background: #fff; color: #4a5568; cursor: pointer; white-space: nowrap; transition: .15s; flex-shrink: 0; font-family: inherit; position: relative; overflow: hidden; }
   .ak-pill:hover { border-color: #e31e24; color: #e31e24; background: #fff5f5; }
   .ak-pill.on { background: #e31e24; border-color: #e31e24; color: #fff; }
@@ -52,9 +57,11 @@
   .ak-grid { display: flex; flex-direction: column; gap: 1.6rem; }
 
   /* promo card */
-  .ak-card { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; overflow: hidden; display: grid; grid-template-columns: 28rem 1fr; transition: box-shadow .18s, transform .18s, border-color .18s; }
+  .ak-card { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; overflow: hidden; display: grid; grid-template-columns: 28rem 1fr; transition: box-shadow .35s ease, border-color .35s ease; }
   .ak-card:hover { box-shadow: 0 8px 28px rgba(10,28,32,.13); }
-  .ak-card--hot { border-color: #f5a3a3; border-width: 1.5px; }
+  .ak-card--hot { border-color: #f5a3a3; border-width: 1.5px; position: relative; }
+  .ak-card--hot::after { content: ''; position: absolute; top: -5rem; right: -5rem; width: 15rem; height: 15rem; border-radius: 50%; border: 3.2rem solid rgba(200,30,20,.055); pointer-events: none; z-index: 0; }
+  .ak-card--hot .ak-card__body { position: relative; z-index: 1; }
   .ak-card__img { overflow: hidden; background: #eef1f3; position: relative; }
   .ak-card__img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s; }
   .ak-card__img img { transition: none; }
@@ -62,16 +69,16 @@
   .ak-card__badges { display: flex; gap: .6rem; flex-wrap: wrap; margin-bottom: 1rem; }
   .ak-badge { display: inline-flex; align-items: center; gap: .4rem; font-size: 1.1rem; font-weight: 700; padding: .35rem 1rem; border-radius: 10rem; }
   .ak-badge svg { flex-shrink: 0; }
-  .ak-b-hot { background: #fee2e2; color: #991b1b; } .ak-b-summer { background: #fef3c7; color: #92400e; }
-  .ak-b-new { background: #d1fae5; color: #065f46; } .ak-b-corp { background: #ede9fe; color: #5b21b6; }
-  .ak-b-partner { background: #e2f1f3; color: #1a5c72; }
+  .ak-b-hot { background: #fee2e2; color: #e31e24; } .ak-b-summer { background: #e2f1f3; color: #1a4d58; }
+  .ak-b-new { background: #e2f1f3; color: #1a4d58; } .ak-b-corp { background: #e2f1f3; color: #1a4d58; }
+  .ak-b-partner { background: #eef2f4; color: #475569; }
   .ak-card__title { font-family: "Roboto",sans-serif; font-size: 1.8rem; font-weight: 700; color: #0a1c20; letter-spacing: -.02em; line-height: 1.25; margin-bottom: .6rem; }
   .ak-card__disc { font-family: "Roboto",sans-serif; font-size: 2.8rem; font-weight: 800; color: #e31e24; letter-spacing: -.03em; line-height: 1; margin-bottom: .9rem; }
   .ak-card__desc { font-size: 1.35rem; color: #4a5568; line-height: 1.65; margin-bottom: 1.4rem; }
   .ak-card__cond { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; }
   .ak-cond { display: inline-flex; align-items: center; gap: .45rem; font-size: 1.15rem; padding: .35rem .9rem; border-radius: .8rem; line-height: 1.4; background: #f7f8fa; color: #718096; }
   .ak-cond svg { flex-shrink: 0; }
-  .ak-cond--req { background: #fef3c7; color: #92400e; } .ak-cond--limit { background: #e2f1f3; color: #1a5c72; } .ak-cond--ok { background: #d1fae5; color: #065f46; }
+  .ak-cond--req { background: #eef2f4; color: #475569; } .ak-cond--limit { background: #e2f1f3; color: #1a4d58; } .ak-cond--ok { background: #e2f1f3; color: #1a4d58; }
   .ak-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; border-top: 1px solid #eef1f3; padding-top: 1.4rem; margin-top: auto; }
   .ak-card__until { font-size: 1.2rem; color: #718096; } .ak-card__until strong { color: #0a1c20; }
   .ak-timer { display: flex; align-items: center; gap: .5rem; font-size: 1.2rem; color: #e31e24; font-weight: 600; margin-top: .5rem; }
@@ -95,6 +102,9 @@
   .ak-cbox__s { font-size: 1.25rem; color: #718096; line-height: 1.5; }
   .ak-sec { margin-top: 2.8rem; }
   .ak-card-plain { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; padding: 2.2rem 2.4rem; }
+  .ak-card-plain--decor { position: relative; overflow: hidden; }
+  .ak-card-plain--decor::after { content: ''; position: absolute; top: -6rem; right: -6rem; width: 18rem; height: 18rem; border-radius: 50%; border: 3.6rem solid rgba(26,77,88,.02); pointer-events: none; z-index: 0; }
+  .ak-card-plain--decor > * { position: relative; z-index: 1; }
   .ak-eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.1rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #e31e24; margin-bottom: .8rem; }
   .ak-eyebrow::before { content: ''; width: 2.2rem; height: 2px; background: #e31e24; border-radius: 2px; }
   .ak-sectitle { font-family: "Roboto",sans-serif; font-size: 2rem; font-weight: 700; color: #0a1c20; letter-spacing: -.02em; margin-bottom: 1.6rem; }
@@ -131,11 +141,12 @@
   @media (max-width: 1024px) { .ak-layout { grid-template-columns: 1fr; } .ak-side { display: none; } }
   @media (max-width: 767px) { .ak-hero__title { font-size: 2.7rem; } .ak-card { grid-template-columns: 1fr; } .ak-card__img { height: 20rem; } .ak-cond-grid { grid-template-columns: 1fr; } }
 
-  [data-appear] { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  [data-appear] { opacity: 0; transform: translateY(22px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1), box-shadow .35s ease; }
   [data-appear].is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1 !important; transform: none !important; } }
 </style>
 <script src="custom-select.js"></script>
+<script src="read-more.js"></script>
 </helmet>
 
 <div class="cwrap">
@@ -337,7 +348,7 @@
     <main class="ak-main">
       <div class="ak-grid" id="akGrid"></div>
       <div class="ak-empty" id="akEmpty">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#cbd5d8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:5.4rem;height:5.4rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#cbd5d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:5.4rem;height:5.4rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <div class="ak-empty__t">По этому фильтру акций нет</div>
         <div class="ak-empty__s">Попробуйте выбрать другую категорию или посмотреть все акции.</div>
         <button class="ak-btn ak-btn--red" id="akEmptyReset" style="display:inline-flex;">Показать все акции</button>
@@ -346,7 +357,7 @@
       <div class="ak-sec" data-appear>
         <div class="ak-eyebrow">Важно знать</div>
         <h2 class="ak-sectitle">Общие условия акций</h2>
-        <div class="ak-card-plain">
+        <div class="ak-card-plain ak-card-plain--decor">
           <div class="ak-cond-grid" data-conditions></div>
         </div>
       </div>
@@ -368,13 +379,13 @@
       </div>
       <div class="ak-sb">
         <div class="ak-sb__t">Другие категории</div>
-        <a href="Услуги и цены.dc.html" class="ak-sb__link"><span class="ak-sb__ic">B</span>Легковые<span class="ak-sb__price">от 50 000 ₽</span></a>
-        <a href="Услуги и цены.dc.html" class="ak-sb__link"><span class="ak-sb__ic" style="background:#fef3c7;color:#92400e;">A</span>Мотоцикл<span class="ak-sb__price">35 000 ₽</span></a>
-        <a href="Услуги и цены.dc.html" class="ak-sb__link"><span class="ak-sb__ic" style="background:#fee2e2;color:#991b1b;">C</span>Грузовые<span class="ak-sb__price">от 56 000 ₽</span></a>
-        <a href="Услуги и цены.dc.html" class="ak-sb__link"><span class="ak-sb__ic" style="background:#d1fae5;color:#065f46;">D</span>Автобусы<span class="ak-sb__price">от 35 000 ₽</span></a>
+        <a href="Услуги и цены.dc.html" class="ak-sb__link"><span class="ak-sb__ic" style="background:transparent;color:#1a4d58;padding:0;"><img src="главная/images/cat-b-icon.png" alt="Категория B" style="width:100%;height:100%;object-fit:contain;display:block;"></span>Легковые<span class="ak-sb__price">от 50 000 ₽</span></a>
+        <a href="Услуги и цены.dc.html" class="ak-sb__link"><span class="ak-sb__ic" style="background:transparent;color:#c2710c;padding:0;"><img src="главная/images/cat-a-icon.png" alt="Категория A" style="width:100%;height:100%;object-fit:contain;display:block;"></span>Мотоцикл<span class="ak-sb__price">35 000 ₽</span></a>
+        <a href="Услуги и цены.dc.html" class="ak-sb__link"><span class="ak-sb__ic" style="background:transparent;color:#c0392e;padding:0;"><img src="главная/images/cat-c-icon.png" alt="Категория C" style="width:100%;height:100%;object-fit:contain;display:block;"></span>Грузовые<span class="ak-sb__price">от 56 000 ₽</span></a>
+        <a href="Услуги и цены.dc.html" class="ak-sb__link"><span class="ak-sb__ic" style="background:transparent;color:#0a1c20;padding:0;"><img src="главная/images/cat-d-icon.png" alt="Категория D" style="width:100%;height:100%;object-fit:contain;display:block;"></span>Автобусы<span class="ak-sb__price">от 35 000 ₽</span></a>
       </div>
       <div class="ak-cert">
-        <div class="ak-cert__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:3.4rem;height:3.4rem;"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8C12 8 12 3 8.5 3 6.5 3 6.5 8 12 8zM12 8c0 0 0-5 3.5-5C17.5 3 17.5 8 12 8z"/></svg></div>
+        <div class="ak-cert__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:3.4rem;height:3.4rem;"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8C12 8 12 3 8.5 3 6.5 3 6.5 8 12 8zM12 8c0 0 0-5 3.5-5C17.5 3 17.5 8 12 8z"/></svg></div>
         <div class="ak-cert__t">Подарочный сертификат</div>
         <div class="ak-cert__s">Подарите обучение на права – на любую сумму и категорию.</div>
         <a href="Купить сертификат.dc.html">Оформить сертификат</a>
@@ -531,7 +542,7 @@ class Component extends DCLogic {
   }
   renderVals() { return {}; }
 
-  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.7) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '1.4rem') + ';height:' + (size || '1.4rem') + ';">' + inner + '</svg>'; }
+  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.5) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '1.4rem') + ';height:' + (size || '1.4rem') + ';">' + inner + '</svg>'; }
 
   _syncOffsets = () => {
     const header = document.querySelector('.header');
@@ -614,10 +625,10 @@ class Component extends DCLogic {
     ];
     // conditions
     this.conditions = [
-      { c: '#065f46', bg: '#d1fae5', ic: 'check', t: 'Скидки суммируются с рассрочкой', s: 'Получите скидку и при этом оплачивайте частями' },
-      { c: '#92400e', bg: '#fef3c7', ic: 'doc', t: 'Нужно предъявить документ', s: 'Справка об учёбе, студенческий или пропуск ЧМК' },
+      { c: '#1a4d58', bg: '#e2f1f3', ic: 'check', t: 'Скидки суммируются с рассрочкой', s: 'Получите скидку и при этом оплачивайте частями' },
+      { c: '#475569', bg: '#eef2f4', ic: 'doc', t: 'Нужно предъявить документ', s: 'Справка об учёбе, студенческий или пропуск ЧМК' },
       { c: '#1a4d58', bg: '#e2f1f3', ic: 'card', t: 'Скидка при заключении договора', s: 'Применяется в день подписания договора' },
-      { c: '#991b1b', bg: '#fee2e2', ic: 'ban', t: 'Акции не суммируются между собой', s: 'Только одна акция на один договор' },
+      { c: '#475569', bg: '#eef2f4', ic: 'ban', t: 'Акции не суммируются между собой', s: 'Только одна акция на один договор' },
     ];
     this.faq = [
       { q: 'Можно ли применить сразу две акции?', a: 'Нет – акции не суммируются между собой. На один договор можно применить только одну акцию. Но акция суммируется с беспроцентной рассрочкой и с подарочным сертификатом.' },
@@ -635,7 +646,7 @@ class Component extends DCLogic {
     }).join('');
     // render conditions
     const cg = document.querySelector('[data-conditions]');
-    if (cg) cg.innerHTML = this.conditions.map((c) => '<div class="ak-cbox"><div class="ak-cbox__ic" style="background:' + c.bg + ';color:' + c.c + ';">' + this._ic(P[c.ic], '2rem') + '</div><div><div class="ak-cbox__t">' + c.t + '</div><div class="ak-cbox__s">' + c.s + '</div></div></div>').join('');
+    if (cg) cg.innerHTML = this.conditions.map((c) => '<div class="ak-cbox"><div><div class="ak-cbox__t">' + c.t + '</div><div class="ak-cbox__s">' + c.s + '</div></div></div>').join('');
     // render faq
     const fq = document.querySelector('[data-faq]');
     if (fq) fq.innerHTML = this.faq.map((f) => '<div class="ak-faq__item"><button class="ak-faq__q">' + f.q + '<span class="ak-faq__ic">+</span></button><div class="ak-faq__a">' + f.a + '</div></div>').join('');

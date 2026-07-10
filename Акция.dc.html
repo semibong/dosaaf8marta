@@ -23,7 +23,9 @@
   .pr-crumbs__sep { opacity: .5; } .pr-crumbs__cur { color: #fff; font-weight: 500; }
 
   /* hero */
-  .pr-hero { background: linear-gradient(120deg, rgba(127,16,16,.95) 0%, rgba(185,28,28,.88) 42%, rgba(220,38,38,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 3.4rem 0 0; position: relative; overflow: hidden; }
+  .pr-hero { background-color: #4a0d0d; isolation: isolate; padding: 3.4rem 0 0; position: relative; overflow: hidden; }
+  .pr-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(120deg, rgba(127,16,16,.95) 0%, rgba(185,28,28,.88) 42%, rgba(220,38,38,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
+  @media (min-width: 1921px) { .pr-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .pr-hero::after { content: ''; position: absolute; right: -8rem; top: -6rem; color: rgba(255,255,255,.07); pointer-events: none; }
   .pr-hero__in { display: grid; grid-template-columns: 1fr 38rem; gap: 3.6rem; align-items: end; position: relative; z-index: 1; }
   .pr-back { display: inline-flex; align-items: center; gap: .5rem; color: rgba(255,255,255,.7); font-size: 1.25rem; margin-bottom: 1.4rem; transition: color .15s; }
@@ -50,6 +52,9 @@
   .pr-layout { display: grid; grid-template-columns: 1fr 33rem; gap: 2.8rem; padding: 3rem 0 5.6rem; align-items: start; }
   .pr-main { min-width: 0; }
   .pr-card { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; padding: 2.2rem 2.4rem; margin-bottom: 1.6rem; }
+  .pr-card--decor { position: relative; overflow: hidden; }
+  .pr-card--decor::after { content: ''; position: absolute; top: -6rem; right: -6rem; width: 18rem; height: 18rem; border-radius: 50%; border: 3.6rem solid rgba(227,30,36,.045); pointer-events: none; z-index: 0; }
+  .pr-card--decor > * { position: relative; z-index: 1; }
   .pr-card:last-child { margin-bottom: 0; }
   .pr-eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.1rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #e31e24; margin-bottom: .8rem; }
   .pr-eyebrow::before { content: ''; width: 2.2rem; height: 2px; background: #e31e24; border-radius: 2px; }
@@ -76,13 +81,13 @@
   /* includes */
   .pr-inc-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; }
   .pr-inc { display: flex; gap: 1rem; align-items: flex-start; background: #f7f8fa; border: 1px solid #e7e9ee; border-radius: 1rem; padding: 1.2rem 1.4rem; }
-  .pr-inc__ck { width: 2rem; height: 2rem; border-radius: 50%; background: #d1fae5; color: #065f46; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: .1rem; }
+  .pr-inc__ck { width: 2rem; height: 2rem; border-radius: 50%; background: #e2f1f3; color: #1a4d58; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: .1rem; }
   .pr-inc__tx { font-size: 1.3rem; color: #4a5568; line-height: 1.5; } .pr-inc__tx strong { color: #0a1c20; font-weight: 600; }
 
   /* conditions */
-  .pr-cond { display: flex; gap: 1.1rem; align-items: flex-start; padding: 1.3rem 0; border-bottom: 1px solid #eef1f3; }
+  .pr-cond { display: flex; gap: 1.3rem; align-items: flex-start; padding: 1.3rem 0; border-bottom: 1px solid #eef1f3; }
   .pr-cond:last-child { border-bottom: none; }
-  .pr-cond__ic { width: 3.4rem; height: 3.4rem; border-radius: .9rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pr-cond__dot { width: .9rem; height: .9rem; border-radius: 50%; flex-shrink: 0; margin-top: .55rem; box-shadow: 0 0 0 .35rem rgba(26,77,88,.09); }
   .pr-cond__t { font-size: 1.35rem; color: #4a5568; line-height: 1.55; } .pr-cond__t strong { color: #0a1c20; font-weight: 600; }
 
   /* faq */
@@ -139,6 +144,7 @@
   @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1 !important; transform: none !important; } }
 </style>
 <script src="custom-select.js"></script>
+<script src="read-more.js"></script>
 </helmet>
 
 <div class="cwrap">
@@ -324,9 +330,9 @@
         <div class="pr-hero__note">на ускоренный курс категории B · июнь – август</div>
         <div class="pr-hero__badges">
           <span class="pr-hbadge pr-hbadge--hot"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.3rem;height:1.3rem;"><path d="M12 3c1 3-1.5 4-1.5 6.5A2.5 2.5 0 0 0 12 12a2.5 2.5 0 0 0 2-4c2 1.5 3 3.5 3 6a5 5 0 0 1-10 0c0-3 2-4.5 5-11z"/></svg>Горячая акция</span>
-          <span class="pr-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>1,5 месяца</span>
-          <span class="pr-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Июнь – август 2026</span>
-          <span class="pr-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>29 филиалов</span>
+          <span class="pr-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>1,5 месяца</span>
+          <span class="pr-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Июнь – август 2026</span>
+          <span class="pr-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>29 филиалов</span>
         </div>
         <div class="pr-count">
           <span class="pr-count__lbl">До конца акции:</span>
@@ -348,13 +354,15 @@
   <div class="pr-layout">
     <main class="pr-main">
 
-      <div class="pr-card" data-appear>
+      <div class="pr-card pr-card--decor" data-appear>
         <div class="pr-eyebrow">Стоимость</div>
-        <h2 class="pr-title">Цена со скидкой</h2>
+        <div style="display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-bottom:1.4rem;">
+          <h2 class="pr-title" style="margin-bottom:0;">Цена со скидкой</h2>
+          <div class="pr-price__save" style="margin-bottom:0;"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.2rem;height:1.2rem;"><path d="M12 3c1 3-1.5 4-1.5 6.5A2.5 2.5 0 0 0 12 12a2.5 2.5 0 0 0 2-4c2 1.5 3 3.5 3 6a5 5 0 0 1-10 0c0-3 2-4.5 5-11z"/></svg>Экономия 2 000 ₽</div>
+        </div>
         <div class="pr-price">
           <div><div class="pr-price__old-l">Обычная цена</div><div class="pr-price__old">66 000 ₽</div></div>
           <div>
-            <div class="pr-price__save"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.2rem;height:1.2rem;"><path d="M12 3c1 3-1.5 4-1.5 6.5A2.5 2.5 0 0 0 12 12a2.5 2.5 0 0 0 2-4c2 1.5 3 3.5 3 6a5 5 0 0 1-10 0c0-3 2-4.5 5-11z"/></svg>Экономия 2 000 ₽</div>
             <div class="pr-price__new">64 000 ₽</div>
             <div class="pr-price__sub">Ускоренный курс · 1,5 месяца · рассрочка от 5 000 ₽/мес</div>
           </div>
@@ -379,7 +387,7 @@
         <div class="pr-inc-grid" data-inc></div>
       </div>
 
-      <div class="pr-card" data-appear>
+      <div class="pr-card pr-card--decor" data-appear>
         <div class="pr-eyebrow">Условия</div>
         <h2 class="pr-title">Условия акции</h2>
         <div data-conds></div>
@@ -580,7 +588,7 @@ class Component extends DCLogic {
   }
   renderVals() { return {}; }
 
-  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.7) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2rem') + ';height:' + (size || '2rem') + ';">' + inner + '</svg>'; }
+  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.5) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2rem') + ';height:' + (size || '2rem') + ';">' + inner + '</svg>'; }
 
   _syncOffsets = () => {
     const header = document.querySelector('.header');
@@ -616,7 +624,7 @@ class Component extends DCLogic {
     ];
     const fg = document.querySelector('[data-fmts]');
     if (fg) {
-      fg.innerHTML = fmts.map((f, i) => '<div class="pr-fmt' + (i === 0 ? ' on' : '') + '"><div class="pr-fmt__ic">' + this._ic(P[f[0]], '2rem') + '</div><div><div class="pr-fmt__n">' + f[1] + '</div><div class="pr-fmt__t">' + f[2] + '</div></div></div>').join('');
+      fg.innerHTML = fmts.map((f, i) => '<div class="pr-fmt' + (i === 0 ? ' on' : '') + '"><div><div class="pr-fmt__n">' + f[1] + '</div><div class="pr-fmt__t">' + f[2] + '</div></div></div>').join('');
       fg.querySelectorAll('.pr-fmt').forEach((el) => el.addEventListener('click', () => { fg.querySelectorAll('.pr-fmt').forEach((x) => x.classList.remove('on')); el.classList.add('on'); }));
     }
     // includes
@@ -632,14 +640,14 @@ class Component extends DCLogic {
     if (ig) ig.innerHTML = inc.map((x) => '<div class="pr-inc"><div class="pr-inc__ck">' + this._ic(P.check, '1.1rem', 3) + '</div><div class="pr-inc__tx"><strong>' + x[0] + '</strong>' + x[1] + '</div></div>').join('');
     // conditions
     const conds = [
-      ['#92400e', '#fef3c7', 'cal', '<strong>Сроки:</strong> акция действует на записи в группы июня, июля и августа 2026 года.'],
-      ['#991b1b', '#fee2e2', 'bolt', '<strong>Только ускоренный формат:</strong> срок обучения 1,5 месяца. На стандартный курс (2,5 мес.) скидка не распространяется.'],
-      ['#065f46', '#d1fae5', 'money', '<strong>Скидка 2 000 ₽</strong> применяется при заключении договора. Итоговая цена – 64 000 ₽.'],
+      ['#1a4d58', '#e2f1f3', 'cal', '<strong>Сроки:</strong> акция действует на записи в группы июня, июля и августа 2026 года.'],
+      ['#1a4d58', '#e2f1f3', 'bolt', '<strong>Только ускоренный формат:</strong> срок обучения 1,5 месяца. На стандартный курс (2,5 мес.) скидка не распространяется.'],
+      ['#1a4d58', '#e2f1f3', 'money', '<strong>Скидка 2 000 ₽</strong> применяется при заключении договора. Итоговая цена – 64 000 ₽.'],
       ['#1a4d58', '#e2f1f3', 'doc', '<strong>Документы не нужны:</strong> акция действует для всех без ограничений – просто упомяните её при записи.'],
       ['#475569', '#eef2f4', 'ban', '<strong>Не суммируется</strong> с другими акциями. На один договор – одна акция. С рассрочкой сочетается.'],
     ];
     const cg = document.querySelector('[data-conds]');
-    if (cg) cg.innerHTML = conds.map((c) => '<div class="pr-cond"><div class="pr-cond__ic" style="background:' + c[1] + ';color:' + c[0] + ';">' + this._ic(P[c[2]], '1.8rem') + '</div><div class="pr-cond__t">' + c[3] + '</div></div>').join('');
+    if (cg) cg.innerHTML = conds.map((c) => '<div class="pr-cond"><span class="pr-cond__dot" style="background:' + c[0] + ';box-shadow:0 0 0 .35rem ' + c[1] + ';"></span><div class="pr-cond__t">' + c[3] + '</div></div>').join('');
     // faq
     const faq = [
       ['Нужно ли что-то специально делать, чтобы получить скидку?', 'Нет. Просто запишитесь на ускоренный курс июня, июля или августа – скидка 2 000 ₽ применяется автоматически при заключении договора. Упомяните акцию менеджеру.'],
@@ -652,9 +660,9 @@ class Component extends DCLogic {
 
     // other promos
     const other = [
-      { img: 'https://dosaaf8marta.ru/upload/resize_cache/iblock/8af/4ejjg3nsmzcfdm0livsoi62fv6zui8mt/293_253_2/Skidka-dlya-shkolnikov-na-avtoshkolu.png', bg: '#d1fae5', col: '#065f46', badge: 'Школьникам', t: 'Скидка школьникам', d: '−2 000 ₽' },
-      { img: 'https://dosaaf8marta.ru/upload/resize_cache/iblock/904/2urvvg50c1v5v2mhlaay19oqs3c1s4yt/293_253_2/Voditel-s-pravami-i-reklamoy.png', bg: '#d1fae5', col: '#065f46', badge: 'Вдвоём', t: 'Вместе дешевле!', d: '−2 000 ₽ каждому' },
-      { img: 'https://dosaaf8marta.ru/upload/resize_cache/iblock/073/293_253_2/1.jpg.png', bg: '#ede9fe', col: '#5b21b6', badge: 'Корпоративная', t: 'Сотрудникам ЧМК', d: '−2 000 ₽ / 10%' },
+      { img: 'https://dosaaf8marta.ru/upload/resize_cache/iblock/8af/4ejjg3nsmzcfdm0livsoi62fv6zui8mt/293_253_2/Skidka-dlya-shkolnikov-na-avtoshkolu.png', bg: '#e2f1f3', col: '#1a4d58', badge: 'Школьникам', t: 'Скидка школьникам', d: '−2 000 ₽' },
+      { img: 'https://dosaaf8marta.ru/upload/resize_cache/iblock/904/2urvvg50c1v5v2mhlaay19oqs3c1s4yt/293_253_2/Voditel-s-pravami-i-reklamoy.png', bg: '#e2f1f3', col: '#1a4d58', badge: 'Вдвоём', t: 'Вместе дешевле!', d: '−2 000 ₽ каждому' },
+      { img: 'https://dosaaf8marta.ru/upload/resize_cache/iblock/073/293_253_2/1.jpg.png', bg: '#e2f1f3', col: '#1a4d58', badge: 'Корпоративная', t: 'Сотрудникам ЧМК', d: '−2 000 ₽ / 10%' },
     ];
     const og = document.querySelector('[data-other]');
     if (og) og.innerHTML = other.map((o) => '<a href="Акции.dc.html" class="pr-op"><div class="pr-op__img"><img src="' + o.img + '" alt="' + o.t + '" loading="lazy"></div><div class="pr-op__body"><span class="pr-op__badge" style="background:' + o.bg + ';color:' + o.col + ';">' + o.badge + '</span><div class="pr-op__t">' + o.t + '</div><div class="pr-op__d">' + o.d + '</div></div></a>').join('');

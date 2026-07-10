@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="главная/css/reset.css">
+<link rel="stylesheet" href="главная/css/style.css">
+<script src="custom-select.js"></script>
+<script src="read-more.js"></script>
+<style>
+  html, body { background: #fff; }
+  a { text-decoration: none; }
+  .oc-about p a, .oc-note a { text-decoration: underline; text-underline-offset: .2rem; }
+
+  /* HERO */
+  .oc-hero { position: relative; background-color: #0a1c20; isolation: isolate; overflow: hidden; }
+  .oc-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(115deg, rgba(10,28,32,.95) 0%, rgba(15,49,56,.9) 46%, rgba(26,77,88,.72) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
+  @media (min-width: 1921px) { .oc-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
+  .oc-hero::after { content: ''; position: absolute; top: -10rem; right: -12rem; width: 40rem; height: 40rem; border-radius: 50%; border: 7rem solid rgba(255,255,255,.05); pointer-events: none; }
+  .oc-hero__in { position: relative; z-index: 1; padding: 2rem 0 0; display: grid; grid-template-columns: 1fr 42rem; gap: 4rem; align-items: end; }
+  .oc-crumbs { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; font-size: 1.25rem; color: rgba(255,255,255,.6); margin-bottom: 2rem; }
+  .oc-crumbs a { color: rgba(255,255,255,.6); } .oc-crumbs a:hover { color: #fff; }
+  .oc-crumbs__sep { opacity: .5; } .oc-crumbs__cur { color: rgba(255,255,255,.9); font-weight: 500; }
+  .oc-hero__eyebrow { font-size: 1.3rem; font-weight: 600; color: #f59e0b; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1.4rem; }
+  .oc-hero__title { font-family: "Roboto",sans-serif; font-size: 4.6rem; font-weight: 800; color: #fff; letter-spacing: -.03em; line-height: 1.06; margin-bottom: 1.6rem; }
+  .oc-hero__title b { color: #f59e0b; }
+  .oc-hero__text { font-size: 1.6rem; color: rgba(255,255,255,.8); line-height: 1.65; margin-bottom: 2.6rem; max-width: 54rem; }
+  .oc-hero__text strong { color: #fff; }
+  .oc-hero__btns { display: flex; gap: 1.2rem; flex-wrap: wrap; padding-bottom: 4.4rem; }
+  .oc-hero__btns .btn--light { border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.08); color: #fff; }
+  .oc-hero__btns .btn--light:hover { border-color: rgba(255,255,255,.6); background: rgba(255,255,255,.16); }
+  .oc-hero__img { position: relative; align-self: end; }
+  .oc-hero__img img { display: block; width: 100%; border-radius: 1.8rem 1.8rem 0 0; aspect-ratio: 4/3.4; object-fit: cover; object-position: center top; box-shadow: 0 -10px 40px rgba(0,0,0,.35); }
+  .oc-hero__badges { position: absolute; bottom: 1.6rem; left: 1.6rem; right: 1.6rem; display: flex; gap: 1rem; }
+  .oc-hero__badge { flex: 1; background: rgba(10,28,32,.82); border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(8px); border-radius: 1.1rem; padding: 1rem 1.2rem; text-align: center; }
+  .oc-hero__bnum { font-family: "Roboto",sans-serif; font-size: 1.7rem; font-weight: 800; color: #fff; letter-spacing: -.02em; line-height: 1; display: inline-flex; align-items: center; gap: .3rem; }
+  .oc-hero__blabel { font-size: 1.1rem; color: rgba(255,255,255,.65); margin-top: .3rem; }
+
+  /* STATS BAR */
+  .oc-stats { background: #fff; border-bottom: 1px solid #e7e9ee; }
+  .oc-stats__in { display: grid; grid-template-columns: repeat(5,1fr); border-left: 1px solid #eef1f3; }
+  .oc-stat { padding: 2.2rem 2rem; border-right: 1px solid #eef1f3; text-align: center; }
+  .oc-stat__num { font-family: "Roboto",sans-serif; font-size: 2.6rem; font-weight: 800; color: #0a1c20; letter-spacing: -.03em; line-height: 1; }
+  .oc-stat--red .oc-stat__num { color: #e31e24; }
+  .oc-stat__label { font-size: 1.2rem; color: #718096; margin-top: .6rem; line-height: 1.4; }
+  .oc-stat__sub { font-size: 1.1rem; color: #a0aab2; margin-top: .3rem; }
+
+  /* ratings bar */
+  .oc-ratings { background: #f4f6f8; border-bottom: 1px solid #e7e9ee; }
+  .oc-ratings__in { display: flex; align-items: center; gap: 2rem; padding: 2rem 0; flex-wrap: wrap; }
+  .oc-rb { display: flex; align-items: center; gap: 1.2rem; background: #fff; border: 1px solid #e7e9ee; border-radius: 1.4rem; padding: 1.2rem 1.8rem; transition: box-shadow .3s ease, border-color .3s ease; }
+  .oc-rb:hover { box-shadow: 0 .6rem 2rem -.6rem rgba(10,28,32,.16); border-color: #cfe4e7; }
+  .oc-rb__logo { width: 4.2rem; height: 4.2rem; border-radius: 1rem; display: flex; align-items: center; justify-content: center; font-family: "Roboto",sans-serif; font-weight: 800; font-size: 1.4rem; flex-shrink: 0; }
+  .oc-rb__logo--img { background: transparent; padding: 0; }
+  .oc-rb__logo--img img { width: 100%; height: 100%; object-fit: contain; }
+  .oc-rb__num { font-family: "Roboto",sans-serif; font-size: 2rem; font-weight: 800; color: #0a1c20; letter-spacing: -.03em; line-height: 1; }
+  .oc-rb__stars { color: #f59e0b; font-size: 1.3rem; letter-spacing: 1px; margin-top: .2rem; }
+  .oc-rb__label { font-size: 1.15rem; color: #718096; margin-top: .2rem; }
+  .oc-ratings__note { margin-left: auto; font-size: 1.3rem; color: #718096; } .oc-ratings__note a { color: #1a4d58; font-weight: 600; }
+  @media (max-width: 767px) { .oc-ratings__note { margin-left: 0; } }
+
+  /* section */
+  .oc-sec { padding: 6rem 0; }
+  .oc-sec--soft { background: #f4f6f8; }
+  .oc-sec--ring { position: relative; overflow: hidden; }
+  .oc-sec--ring::before { content: ''; position: absolute; top: -12rem; right: -12rem; width: 40rem; height: 40rem; border-radius: 50%; border: 7rem solid rgba(26,77,88,.05); pointer-events: none; }
+  .oc-sec--ring > .container { position: relative; z-index: 1; }
+  .oc-eyebrow { display: inline-flex; align-items: center; gap: .7rem; font-size: 1.15rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: #1a4d58; margin-bottom: .9rem; }
+  .oc-eyebrow::before { content: ''; width: 2.4rem; height: 2px; background: #e31e24; border-radius: 2px; }
+  .oc-title { font-family: "Roboto",sans-serif; font-size: 3rem; font-weight: 800; color: #0a1c20; letter-spacing: -.03em; line-height: 1.12; margin-bottom: 1.2rem; }
+
+  /* about */
+  .oc-about-grid { display: grid; grid-template-columns: 1fr 42rem; gap: 4.4rem; align-items: center; }
+  .oc-about p { font-size: 1.45rem; color: #4a5568; line-height: 1.75; margin-bottom: 1.2rem; } .oc-about p strong { color: #0a1c20; font-weight: 600; }
+  .oc-about__btns { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 2rem; }
+  .oc-about__photo { position: relative; border-radius: 1.8rem; overflow: hidden; }
+  .oc-about__photo img { display: block; width: 100%; aspect-ratio: 4/3.2; object-fit: cover; }
+  .oc-about__badge { position: absolute; right: 1.6rem; bottom: 1.6rem; background: linear-gradient(135deg,#f00,#b30909); color: #fff; border-radius: 1.2rem; padding: 1rem 1.6rem; box-shadow: 0 8px 24px rgba(179,9,9,.4); }
+  .oc-about__year { font-family: "Roboto",sans-serif; font-size: 2.4rem; font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+  .oc-about__badge-t { font-size: 1.15rem; opacity: .9; margin-top: .2rem; }
+
+  /* subpages */
+  .oc-subs { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.6rem; }
+  .oc-sub { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; padding: 2rem 2.2rem; overflow: hidden; transition: box-shadow .3s ease, border-color .3s ease; }
+  .oc-sub::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg,#1a4d58,#2a7d8c); transform: scaleX(0); transform-origin: left; transition: transform .35s ease; }
+  .oc-sub::after { content: none; }
+  .oc-sub__wm { position: absolute; top: 1.2rem; right: -5.6rem; color: #edf5f6; pointer-events: none; z-index: 0; transition: color .35s ease, transform .8s cubic-bezier(.16,1,.3,1); }
+  .oc-sub:hover .oc-sub__wm { color: #e2f1f3; transform: translateX(-3rem); }
+  .oc-sub:hover { box-shadow: 0 1.2rem 3.2rem -1rem rgba(10,28,32,.18); border-color: #cfe4e7; }
+  .oc-sub:hover::before { transform: scaleX(1); }
+  .oc-sub__ic { position: relative; z-index: 1; width: 5rem; height: 5rem; border-radius: 1.4rem; background: linear-gradient(140deg,#e8f4f6,#d3e9ec); color: #1a4d58; display: flex; align-items: center; justify-content: center; margin-bottom: 1.4rem; transition: transform .3s ease; }
+  .oc-sub:hover .oc-sub__ic { transform: scale(1.08) rotate(-4deg); }
+  .oc-sub__t { position: relative; z-index: 1; font-family: "Roboto",sans-serif; font-size: 1.6rem; font-weight: 700; color: #0a1c20; letter-spacing: -.02em; margin-bottom: .5rem; }
+  .oc-sub__d { position: relative; z-index: 1; font-size: 1.3rem; color: #718096; line-height: 1.5; flex: 1; margin-bottom: 1.2rem; text-shadow: 0 0 .6rem #fff, 0 0 .6rem #fff; }
+  .oc-sub__arr { position: relative; z-index: 1; font-size: 1.3rem; color: #1a4d58; font-weight: 600; display: inline-flex; align-items: center; gap: .4rem; }
+
+  /* history + advantages */
+  .oc-hist-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .oc-tl { position: relative; padding-left: 3.2rem; }
+  .oc-tl::before { content: ''; position: absolute; left: 1rem; top: .6rem; bottom: .6rem; width: 2px; background: #e0e6ea; }
+  .oc-tli { position: relative; margin-bottom: 2.4rem; } .oc-tli:last-child { margin-bottom: 0; }
+  .oc-tld { position: absolute; left: -2.75rem; top: .3rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: #fff; border: 3px solid #1a4d58; }
+  .oc-tli--red .oc-tld { border-color: #e31e24; }
+  .oc-tly { font-family: "Roboto",sans-serif; font-size: 1.5rem; font-weight: 800; color: #0a1c20; letter-spacing: -.02em; margin-bottom: .4rem; }
+  .oc-tli--red .oc-tly { color: #e31e24; }
+  .oc-tlt { font-size: 1.35rem; color: #4a5568; line-height: 1.6; }
+  .oc-adv { display: flex; flex-direction: column; gap: 1.6rem; }
+  .oc-advr { display: flex; gap: 1.4rem; align-items: flex-start; }
+  .oc-advr__ic { width: .9rem; height: .9rem; border-radius: 50%; flex-shrink: 0; margin-top: .6rem; background: #1a4d58; }
+  .oc-advr__t { font-size: 1.55rem; font-weight: 600; color: #0a1c20; margin-bottom: .3rem; }
+  .oc-advr__d { font-size: 1.3rem; color: #718096; line-height: 1.6; }
+
+  /* reviews */
+  .oc-reviews { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
+
+  /* team */
+  .oc-team { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
+  .oc-tc.oc-tc { transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1), box-shadow .5s cubic-bezier(.16,1,.3,1), border-color .5s cubic-bezier(.16,1,.3,1); }
+  .oc-tc { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.8rem; overflow: hidden; }
+  .oc-tc__img > svg { transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .oc-tc:hover .oc-tc__img > svg { transform: scale(1.08); }
+  .oc-tc:hover { box-shadow: 0 1rem 3rem -1rem rgba(10,28,32,.16); border-color: #1a4d58; }
+  .oc-tc__img { height: 22rem; background: linear-gradient(135deg,#1a4d58,#0a1c20); display: flex; align-items: center; justify-content: center; color: #fff; }
+  .oc-tc__body { padding: 1.8rem 2rem 2rem; }
+  .oc-tc__name { font-family: "Roboto",sans-serif; font-size: 1.6rem; font-weight: 700; color: #0a1c20; letter-spacing: -.02em; margin-bottom: .3rem; }
+  .oc-tc__post { font-size: 1.3rem; color: #1a4d58; font-weight: 500; margin-bottom: 1.2rem; line-height: 1.4; }
+  .oc-tc__c { font-size: 1.3rem; color: #4a5568; display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
+  .oc-tc__c svg { color: #1a4d58; flex-shrink: 0; } .oc-tc__c a { color: #1a4d58; }
+  .oc-tc__rec { font-size: 1.2rem; margin-top: .9rem; background: #e2f1f3; color: #1a4d58; padding: .7rem 1rem; border-radius: .8rem; line-height: 1.4; display: flex; align-items: center; gap: .5rem; }
+
+  /* courses */
+  .oc-courses { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.6rem; }
+  .oc-cc { position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; padding: 2rem; overflow: hidden; transition: box-shadow .3s ease, border-color .3s ease; }
+  .oc-cc::after { content: ''; position: absolute; right: -4rem; bottom: -4rem; width: 12rem; height: 12rem; border-radius: 50%; border: 2.4rem solid rgba(226,241,243,.5); pointer-events: none; }
+  .oc-cc:hover { box-shadow: 0 1rem 3rem -1rem rgba(10,28,32,.2); border-color: #1a4d58; }
+  .oc-cc__cat { width: 4.2rem; height: 4.2rem; margin-bottom: 1.2rem; }
+  .oc-cc__cat svg { display: block; width: 100%; height: 100%; }
+  .oc-cc__name { position: relative; z-index: 1; font-family: "Roboto",sans-serif; font-size: 1.55rem; font-weight: 700; color: #0a1c20; letter-spacing: -.02em; margin-bottom: .5rem; }
+  .oc-cc__d { position: relative; z-index: 1; font-size: 1.25rem; color: #718096; line-height: 1.55; flex: 1; margin-bottom: 1.2rem; }
+  .oc-cc__price { position: relative; z-index: 1; font-family: "Roboto",sans-serif; font-size: 1.9rem; font-weight: 800; color: #0a1c20; letter-spacing: -.02em; margin-bottom: .8rem; }
+  .oc-cc__link { position: relative; z-index: 1; font-size: 1.3rem; color: #1a4d58; font-weight: 600; }
+
+  /* dosaaf russia */
+  .oc-dr { background: linear-gradient(135deg,#0a1c20,#1a4d58); border-radius: 2.4rem; padding: 3.6rem 4rem; display: flex; gap: 3rem; align-items: center; position: relative; overflow: hidden; }
+  .oc-dr::after { content: ''; position: absolute; right: -6rem; top: -6rem; width: 24rem; height: 24rem; border-radius: 50%; border: 5rem solid rgba(245,158,11,.06); pointer-events: none; }
+  .oc-dr__head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; position: relative; z-index: 1; }
+  .oc-dr__logo { border-radius: 1.2rem; background: rgba(255,255,255,.08); display: flex; align-items: center; justify-content: center; color: #f59e0b; flex-shrink: 0; }
+  .oc-dr__logo--sm { display: none; width: 4rem; height: 4rem; }
+  .oc-dr__logo--big { width: 12rem; height: 12rem; border-radius: 2rem; position: relative; z-index: 1; }
+  .oc-dr__t { font-family: "Roboto",sans-serif; font-size: 2.2rem; font-weight: 700; color: #fff; letter-spacing: -.02em; margin-bottom: 0; position: relative; z-index: 1; }
+  .oc-dr__x { font-size: 1.4rem; color: rgba(255,255,255,.72); line-height: 1.7; margin-bottom: 1.8rem; position: relative; z-index: 1; }
+  .oc-dr__stats { display: flex; gap: 3.2rem; flex-wrap: wrap; position: relative; z-index: 1; }
+  .oc-dr__num { font-family: "Roboto",sans-serif; font-size: 2.4rem; font-weight: 800; color: #f59e0b; letter-spacing: -.02em; line-height: 1; }
+  .oc-dr__l { font-size: 1.2rem; color: rgba(255,255,255,.6); margin-top: .4rem; }
+  .oc-dr__logo--old { width: 9rem; height: 9rem; }
+  /* branches */
+  .oc-br-search { position: relative; margin-bottom: 1.6rem; max-width: 52rem; }
+  .oc-br-search input { width: 100%; padding: 1.3rem 1.6rem 1.3rem 4.4rem; border: 1.5px solid #e7e9ee; border-radius: 1.4rem; font-size: 1.45rem; font-family: inherit; color: #4a5568; outline: none; background: #fff; }
+  .oc-br-search input:focus { border-color: #1a4d58; }
+  .oc-br-search svg { position: absolute; left: 1.5rem; top: 50%; transform: translateY(-50%); }
+  .oc-br-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+  .oc-br { background: #fff; border: 1px solid #e7e9ee; border-radius: 1rem; padding: 1.2rem 1.4rem; transition: border-color .18s, box-shadow .18s; }
+  .oc-br:hover { border-color: #1a4d58; box-shadow: 0 .4rem 1.4rem rgba(0,0,0,.06); }
+  .oc-br--online { background: #e2f1f3; border-color: #b6dbe0; }
+  .oc-br__a { font-size: 1.3rem; font-weight: 600; color: #0a1c20; margin-bottom: .2rem; }
+  .oc-br__d { font-size: 1.2rem; color: #718096; }
+  /* licenses */
+  .oc-lic { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.4rem; margin-top: 1.6rem; align-items: stretch; }
+  .oc-licc { display: flex; gap: 1.2rem; align-items: stretch; background: #fff; border: 1px solid #e7e9ee; border-radius: 1.4rem; padding: 1.6rem 1.8rem; transition: border-color .18s, box-shadow .18s; }
+  .oc-licc:hover { border-color: #1a4d58; box-shadow: 0 .6rem 2rem -.6rem rgba(10,28,32,.16); }
+  .oc-licc > div:last-child { display: flex; flex-direction: column; }
+  .oc-licc__l { font-size: 1.25rem; font-weight: 600; color: #1a4d58; margin-top: auto; display: inline-flex; align-items: center; gap: .4rem; }
+  .oc-licc__ic { width: 4rem; height: 4rem; border-radius: 1.1rem; background: #e2f1f3; color: #1a4d58; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .oc-licc__t { font-size: 1.4rem; font-weight: 600; color: #0a1c20; margin-bottom: .3rem; line-height: 1.35; }
+  .oc-licc__s { font-size: 1.2rem; color: #718096; line-height: 1.5; margin-bottom: .6rem; }
+  .oc-licc__l { font-size: 1.25rem; font-weight: 600; color: #1a4d58; }
+  /* partners */
+  .oc-partners { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.6rem; }
+  .oc-partner { display: flex; align-items: center; justify-content: center; text-align: center; height: 100%; min-height: 11rem; background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; padding: 2rem; transition: border-color .18s, box-shadow .18s; }
+  .oc-partner:hover { border-color: #1a4d58; box-shadow: 0 .6rem 2rem -.6rem rgba(10,28,32,.16); }
+  .oc-partner__t { font-family: "Roboto",sans-serif; font-size: 1.6rem; font-weight: 700; color: #0a1c20; letter-spacing: -.02em; }
+  .oc-partner__s { font-size: 1.15rem; color: #718096; font-weight: 400; margin-top: .3rem; }
+  @media (max-width: 1024px) { .oc-br-grid, .oc-partners { grid-template-columns: repeat(2,1fr); } .oc-lic { grid-template-columns: 1fr; } }
+  @media (max-width: 767px) { .oc-br-grid { grid-template-columns: 1fr; } .oc-partners { grid-template-columns: 1fr 1fr; } }
+
+  @media (max-width: 1024px) {
+    .oc-hero__in, .oc-about-grid, .oc-hist-grid { grid-template-columns: 1fr; gap: 2.8rem; }
+    .oc-hero__img { display: none; }
+    .oc-subs, .oc-team, .oc-reviews { grid-template-columns: 1fr 1fr; }
+    .oc-courses { grid-template-columns: 1fr 1fr; }
+    .oc-stats__in { grid-template-columns: repeat(3,1fr); }
+    .oc-dr { flex-direction: column; align-items: flex-start; }
+    .oc-dr__stats { gap: 2rem; }
+    .oc-dr__num { font-size: 2rem; }
+  }
+  @media (max-width: 767px) {
+    .oc-partners { grid-auto-rows: 1fr; }
+    .oc-docs { text-align: center !important; }
+    .oc-dr { padding: 2.4rem 2.8rem; gap: 2.4rem; }
+    .oc-dr__head { margin-bottom: .6rem; }
+    .oc-dr__logo--sm { display: flex; }
+    .oc-dr__logo--big { display: none; }
+    .oc-dr__t { font-size: 1.9rem; }
+    .oc-dr__stats { flex-wrap: nowrap; gap: 1.4rem; }
+    .oc-dr__stats > div { text-align: center; }
+    .oc-dr__l { text-wrap: balance; }
+    .oc-dr__num { font-size: 1.8rem; }
+    .oc-dr__l { font-size: 1.05rem; }
+    .oc-dr__x { font-size: 1.35rem; line-height: 1.6; margin-bottom: 1.4rem; }
+    .oc-hero__title { font-size: 3.2rem; }
+    .oc-title { font-size: 2.4rem; }
+    .oc-subs, .oc-team, .oc-reviews, .oc-courses { grid-template-columns: 1fr; }
+    .oc-stats__in { grid-template-columns: repeat(2,1fr); }
+    .oc-hero__btns { padding-bottom: 3rem; }
+  }
+
+  [data-appear] { opacity: 0; transform: translateY(24px); transition: opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1); }
+  [data-appear].is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1 !important; transform: none !important; } }
+</style>
+</helmet>
+
+<div class="cwrap">
+<header class="header">
+    <div class="header__desktop">
+        <div class="header__top">
+            <div class="header__container container">
+                <div class="header__top-inner">
+                    <nav class="header__top-nav" aria-label="Дополнительное меню" data-header-overflow-nav="top">
+                        <a href="#" style="color:#1a4d58;">О компании</a>
+                        <a href="#">Полезная информация</a>
+                        <a href="#">Сведения об образовательной организации</a>
+                        <a href="#">Часто задаваемые вопросы</a>
+                        <a href="#">Отзывы</a>
+                        <a href="#">Контакты</a>
+                    </nav>
+
+                    <details class="header__more header__more--top" data-header-more="top">
+                        <summary class="header__more-toggle">
+                            Ещё
+                        </summary>
+
+                        <div class="header__more-list" data-header-more-list="top"></div>
+                    </details>
+
+                    <a class="header__phone" href="tel:+73512201415">
+                        <span class="header__phone-icon"><img src="главная/images/icon-phone.svg" alt=""></span>
+                        +7 (351) 220-14-15
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="header__main">
+            <div class="header__container container">
+
+                <div class="header__main-inner">
+
+                    <a class="header__logo" href="Главная.dc.html">
+                        <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+                    </a>
+
+                    <nav class="header__main-nav" aria-label="Основное меню" data-header-overflow-nav="main">
+                        <a href="Услуги и цены.dc.html">Категории и цены</a>
+                        <a href="#">Инструкторы</a>
+                        <a href="#">Филиалы</a>
+                        <a class="is-accent" href="#">Акции</a>
+                        <a href="#">Оплатить обучение</a>
+                    </nav>
+
+                    <details class="header__more header__more--main" data-header-more="main">
+                        <summary class="header__more-toggle">
+                            Ещё
+                        </summary>
+
+                        <div class="header__more-list" data-header-more-list="main"></div>
+                    </details>
+
+                    <div class="socials header__socials">
+                        <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4" />
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20" />
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4" />
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20" />
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <a class="btn btn--primary header__button" href="#callback" data-scroll-to>
+                        Записаться
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div class="mobile-header header__mobile" data-mobile-header>
+        <div class="mobile-header__top-nav">
+            <a href="">О компании</a>
+            <a href="">Контакты</a>
+        </div>
+        <div class="mobile-header__bar">
+            <a class="mobile-header__logo" href="Главная.dc.html">
+                <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+            </a>
+
+            <a class="mobile-header__phone" href="tel:+73512201415">
+            <span class="mobile-header__phone-icon">
+                <img src="главная/images/icon-phone-red.svg" alt="">
+            </span>
+                +7 (351) 220-14-15
+            </a>
+
+            <button
+                    class="mobile-header__toggle"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    data-mobile-menu-toggle
+            >
+                <span></span>
+            </button>
+        </div>
+
+        <div class="mobile-header__panel" aria-hidden="true" data-mobile-menu>
+            <div class="mobile-header__panel-inner">
+                <nav class="mobile-header__main-nav" aria-label="Основное меню">
+                    <a href="Услуги и цены.dc.html">Категории и цены</a>
+                    <a href="#">Инструкторы</a>
+                    <a href="#">Филиалы</a>
+                    <a class="is-accent" href="#">Акции</a>
+                    <a href="#">Оплатить обучение</a>
+                </nav>
+
+                <nav class="mobile-header__secondary-nav" aria-label="Дополнительное меню">
+                    <a href="#" style="color:#1a4d58;">О компании</a>
+                    <a href="#">Полезная информация</a>
+                    <a href="#">Сведения об образовательной организации</a>
+                    <a href="#">Часто задаваемые вопросы</a>
+                    <a href="#">Отзывы</a>
+                    <a href="#">Контакты</a>
+                </nav>
+
+                <div class="mobile-header__bottom">
+                    <a class="mobile-header__contact" href="tel:+73512201415">
+                        <span class="mobile-header__contact-icon">
+                            <img src="главная/images/icon-phone-red.svg" alt="">
+                        </span>
+                        +7 (351) 220-14-15
+                    </a>
+                    <div class="socials mobile-header__socials header__socials">
+
+                        <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4"></rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20"></path>
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4"></rect>
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20"></path>
+                            </svg>
+                        </a>
+
+                        <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="oc-hero" id="ocHero">
+  <div class="container">
+    <div style="position:relative;z-index:1;">
+      <nav class="oc-crumbs" aria-label="Хлебные крошки">
+        <a href="Главная.dc.html">Главная</a><span class="oc-crumbs__sep">›</span>
+        <span class="oc-crumbs__cur">О компании</span>
+      </nav>
+    </div>
+    <div class="oc-hero__in">
+      <div>
+        <div class="oc-hero__eyebrow">Автошкола ДОСААФ · Челябинск</div>
+        <h1 class="oc-hero__title">Крупнейшая автошкола <b>Челябинска</b></h1>
+        <p class="oc-hero__text">С 1970 года мы обучаем водителей всех категорий. За это время из наших стен вышло более <strong>1,5 миллиона</strong> выпускников — уверенных, грамотных водителей.</p>
+        <div class="oc-hero__btns">
+          <a class="btn btn--primary" href="#callback" data-scroll-to>Записаться</a>
+          <a class="btn btn--light" href="Услуги и цены.dc.html">Категории и цены</a>
+        </div>
+      </div>
+      <div class="oc-hero__img">
+        <img src="https://dosaaf8marta.ru/upload/iblock/76a/0zj3sx848grbnwh5vee6o6l8c1bfmbfh/D5R0rUWvf_g.jpg" alt="Автошкола ДОСААФ Челябинск — обучение вождению" loading="eager">
+        <div class="oc-hero__badges">
+          <div class="oc-hero__badge"><div class="oc-hero__bnum">с 1970</div><div class="oc-hero__blabel">год основания</div></div>
+          <div class="oc-hero__badge"><div class="oc-hero__bnum">5.0 <svg viewBox="0 0 24 24" fill="#f59e0b" style="width:1.5rem;height:1.5rem;"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 8.9l6.8-.6z"/></svg></div><div class="oc-hero__blabel">рейтинг 2ГИС</div></div>
+          <div class="oc-hero__badge"><div class="oc-hero__bnum">4.9 <svg viewBox="0 0 24 24" fill="#f59e0b" style="width:1.5rem;height:1.5rem;"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 8.9l6.8-.6z"/></svg></div><div class="oc-hero__blabel">рейтинг Яндекс</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="oc-stats">
+  <div class="container">
+    <div class="oc-stats__in">
+      <div class="oc-stat"><div class="oc-stat__num" data-count="1,5" data-suffix=" млн">1,5 млн</div><div class="oc-stat__label">выпускников с 1970 г.</div></div>
+      <div class="oc-stat"><div class="oc-stat__num" data-count="29">29</div><div class="oc-stat__label">филиалов в Челябинске</div></div>
+      <div class="oc-stat"><div class="oc-stat__num" data-count="92" data-suffix="%">92%</div><div class="oc-stat__label">сдают с 1–2 раза</div></div>
+      <div class="oc-stat oc-stat--red"><div class="oc-stat__num">5.0 / 4.9</div><div class="oc-stat__label">рейтинг 2ГИС / Яндекс</div><div class="oc-stat__sub">900+ отзывов</div></div>
+      <div class="oc-stat"><div class="oc-stat__num" data-count="55" data-suffix=" лет">55 лет</div><div class="oc-stat__label">на рынке образования</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- О НАС -->
+<section class="oc-sec">
+  <div class="container">
+    <div class="oc-about-grid">
+      <div class="oc-about" data-appear>
+        <div class="oc-eyebrow">О нас</div>
+        <h2 class="oc-title">55 лет опыта — это не просто цифра</h2>
+        <p>ПОУ «Челябинская ОТШ ДОСААФ России» — часть общероссийской сети учебных учреждений ДОСААФ, насчитывающей сотни автомобильных и технических школ по всей стране. <strong>ДОСААФ России ежегодно выпускает около 600 тысяч специалистов</strong> — четверть всех подготовленных водителей в стране.</p>
+        <p>Наша школа основана в <strong>1970 году</strong>. За это время мы подготовили более <strong>1,5 миллиона водителей</strong> всех категорий — от мотоциклистов до водителей большегрузных автопоездов.</p>
+        <p>Мы не гонимся за количеством — мы следим за качеством. <strong>92% наших выпускников сдают экзамен в ГИБДД с первого или второго раза.</strong> Рейтинг 5.0 на 2ГИС и 4.9 на Яндексе — это голоса реальных учеников.</p>
+        <div class="oc-about__btns">
+          <a class="btn btn--primary" href="#callback" data-scroll-to>Записаться на курс</a>
+          <a class="btn btn--light" href="Отзывы.dc.html">Читать отзывы</a>
+        </div>
+      </div>
+      <div class="oc-about__photo" data-appear>
+        <img src="https://dosaaf8marta.ru/upload/iblock/c3e/drp1vtvioyblmjvnb3we7iuwkguxg915/782057_novost_1_0264.jpg" alt="Автошкола ДОСААФ — учебный класс Челябинск" loading="lazy">
+        <div class="oc-about__badge"><div class="oc-about__year">1970</div><div class="oc-about__badge-t">год основания</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ПОДРАЗДЕЛЫ -->
+<section class="oc-sec oc-sec--soft oc-sec--ring" style="padding:4.4rem 0;">
+  <div class="container">
+    <div class="oc-subs" data-subs></div>
+  </div>
+</section>
+
+<!-- ИСТОРИЯ + ПРЕИМУЩЕСТВА -->
+<section class="oc-sec">
+  <div class="container">
+    <div class="oc-hist-grid">
+      <div data-appear>
+        <div class="oc-eyebrow">История</div>
+        <h2 class="oc-title">Путь длиной в 55 лет</h2>
+        <p style="font-size:1.4rem;color:#4a5568;line-height:1.7;margin-bottom:2.4rem;">От небольшой технической школы — до крупнейшей сети автошкол Челябинска.</p>
+        <div class="oc-tl" data-timeline></div>
+      </div>
+      <div data-appear>
+        <div class="oc-eyebrow">Преимущества</div>
+        <h2 class="oc-title">Почему выбирают ДОСААФ</h2>
+        <div class="oc-adv" data-adv></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ОТЗЫВЫ -->
+<section class="oc-sec oc-sec--soft oc-sec--ring">
+  <div class="container">
+    <div data-appear>
+      <div class="oc-eyebrow">Отзывы</div>
+      <h2 class="oc-title" style="margin-bottom:.5rem;">Что говорят выпускники</h2>
+      <p style="font-size:1.4rem;color:#718096;">Реальные отзывы с 2ГИС и Яндекс Карт</p>
+    </div>
+    <div class="reviews oc-reviews" style="padding:0;" data-reviews></div>
+    <div style="text-align:center;margin-top:2.4rem;"><a class="btn btn--light" href="Отзывы.dc.html">Все отзывы</a></div>
+  </div>
+</section>
+
+<!-- РУКОВОДСТВО -->
+<section class="oc-sec">
+  <div class="container">
+    <div data-appear>
+      <div class="oc-eyebrow">Команда</div>
+      <h2 class="oc-title">Руководство школы</h2>
+    </div>
+    <div class="oc-team" data-team></div>
+  </div>
+</section>
+
+<!-- КУРСЫ -->
+<section class="oc-sec oc-sec--soft oc-sec--ring">
+  <div class="container">
+    <div data-appear>
+      <div class="oc-eyebrow">Обучение</div>
+      <h2 class="oc-title">Выберите подходящий курс</h2>
+    </div>
+    <div class="oc-courses" data-courses style="margin-top:3rem;"></div>
+    <div style="text-align:center;margin-top:2rem;"><a class="btn btn--light" href="Услуги и цены.dc.html">Все категории и цены</a></div>
+  </div>
+</section>
+
+<!-- ФИЛИАЛЫ -->
+<section class="oc-sec oc-sec--soft">
+  <div class="container">
+    <div data-appear>
+      <div class="oc-eyebrow">Филиалы</div>
+      <h2 class="oc-title">Рядом с домом — один из <span style="color:#e31e24;">29 филиалов</span></h2>
+      <p style="font-size:1.4rem;color:#718096;margin-bottom:2rem;max-width:60rem;">Крупнейшая сеть автошкол в Челябинске. Найдите ближайший или учитесь онлайн из любой точки.</p>
+    </div>
+    <div class="oc-br-search"><svg viewBox="0 0 24 24" fill="none" stroke="#a0aab2" stroke-width="2" stroke-linecap="round" style="width:1.9rem;height:1.9rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="ocBrSearch" placeholder="Найти по улице или району..." oninput="window.__ocFilterBr && window.__ocFilterBr(this.value)"></div>
+    <div class="oc-br-grid" id="ocBrGrid" data-appear></div>
+    <div style="margin-top:1.6rem;text-align:center;"><a class="btn btn--light" href="Контакты.dc.html">Все контакты и карта</a></div>
+  </div>
+</section>
+
+<!-- ДОСААФ РОССИЯ -->
+<section class="oc-sec">
+  <div class="container">
+    <div class="oc-dr" data-appear>
+      <div>
+        <div class="oc-dr__head"><span class="oc-dr__logo oc-dr__logo--sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:2.4rem;height:2.4rem;"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><div class="oc-dr__t">ДОСААФ России</div></div>
+        <div class="oc-dr__x">Мы — часть крупнейшей общероссийской организации, объединяющей сотни школ по всей стране. ДОСААФ России имеет 90-летний опыт подготовки водительских кадров.</div>
+        <div class="oc-dr__stats">
+          <div><div class="oc-dr__num">600 тыс.</div><div class="oc-dr__l">специалистов в год</div></div>
+          <div><div class="oc-dr__num">25%</div><div class="oc-dr__l">всех водителей России</div></div>
+          <div><div class="oc-dr__num">90 лет</div><div class="oc-dr__l">опыта подготовки</div></div>
+        </div>
+      </div>
+      <div class="oc-dr__logo oc-dr__logo--big"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="width:5.4rem;height:5.4rem;"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    </div>
+    <div class="oc-lic" data-lic></div>
+    <div class="oc-docs" style="margin-top:1.2rem;text-align:right;"><a href="Сведения об организации.dc.html" style="font-size:1.35rem;font-weight:600;color:#1a4d58;display:inline-flex;align-items:center;gap:.4rem;">Все документы и сведения об организации <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ПАРТНЁРЫ -->
+<section class="oc-sec oc-sec--soft oc-sec--ring">
+  <div class="container">
+    <div data-appear>
+      <div class="oc-eyebrow">Партнёры</div>
+      <h2 class="oc-title">Наши партнёры</h2>
+    </div>
+    <div class="oc-partners" data-partners style="margin-top:3rem;"></div>
+  </div>
+</section>
+
+<!-- QUICK START -->
+<section class="quick-start" id="callback">
+  <div class="quick-start__container container">
+    <h2 class="quick-start__title">Готовы <span>получить права?</span></h2>
+    <p class="quick-start__text">Напишите — подберём категорию, формат и удобный график в ближайшем филиале.</p>
+    <div class="contact-pills quick-start__contacts">
+      <a class="contact-pill contact-pill--red" href="tel:+73512201415">Позвонить</a>
+      <a class="contact-pill contact-pill--telegram" href="#" target="_blank" rel="noopener"><span class="contact-pill__icon"><img src="главная/images/icon-telegram.svg" alt=""></span>Написать в Telegram</a>
+      <a class="contact-pill contact-pill--max" href="#" target="_blank" rel="noopener"><span class="contact-pill__icon"><img src="главная/images/icon-max.svg" alt=""></span>Написать в MAX</a>
+      <a class="contact-pill contact-pill--phone" href="tel:+73512201415"><span class="contact-pill__icon"><img src="главная/images/icon-phone.svg" alt=""></span>+7 (351) 220-14-15</a>
+    </div>
+    <p class="quick-start__note">Ответим за 15 минут · Пн–Пт 9:00–21:00 · Сб–Вс 10:00–16:00</p>
+  </div>
+</section>
+
+<footer class="footer">
+    <div class="footer__container container">
+        <div class="footer__top">
+            <a class="footer__logo" href="Главная.dc.html">
+                <img src="главная/images/logo.png" alt="ДОСААФ Автошкола">
+            </a>
+
+            <nav class="footer__nav" aria-label="Навигация в подвале">
+                <div class="footer__group">
+                    <h2 class="footer__title">Категории прав</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Категория A – мотоцикл</a></li>
+                        <li><a href="#">Категория B – легковые</a></li>
+                        <li><a href="#">Категория C – грузовые</a></li>
+                        <li><a href="#">Категория D – автобусы</a></li>
+                        <li><a href="#">Категория E – прицепы</a></li>
+                        <li><a href="#">Переподготовка C / B</a></li>
+                        <li><a href="#">Контраварийная</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">О школе</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#" style="color:#1a4d58;">О компании</a></li>
+                        <li><a href="#">Сотрудники и администрация</a></li>
+                        <li><a href="#">Инструкторы</a></li>
+                        <li><a href="#">Мероприятия</a></li>
+                        <li><a href="#">Блог</a></li>
+                        <li><a class="footer__accent" href="#">Акции и скидки</a></li>
+                        <li><a class="footer__accent" href="#">Купить сертификат</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">Образовательная организация</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Сведения об организации</a></li>
+                        <li><a href="#">Основные сведения</a></li>
+                        <li><a href="#">Структура организации</a></li>
+                        <li><a href="#">Документы и лицензии</a></li>
+                        <li><a href="#">Образовательные стандарты</a></li>
+                        <li><a href="#">Материально-техническое обеспечение</a></li>
+                        <li><a href="#">Финансово-хоз. деятельность</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer__group">
+                    <h2 class="footer__title">Помощь</h2>
+
+                    <ul class="footer__list">
+                        <li><a href="#">Часто задаваемые вопросы</a></li>
+                        <li><a href="#">Полезная информация</a></li>
+                        <li><a href="#">Отзывы</a></li>
+                        <li><a href="#">Все 29 филиалов</a></li>
+                        <li><a href="#">Оплатить обучение</a></li>
+                        <li><a href="#">Контакты</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <div class="footer__bottom">
+            <p class="footer__copy">
+                © ДОСААФ Автошкола · Челябинск · ул. 8 Марта, 108
+            </p>
+
+            <div class="socials footer__socials">
+                <a class="socials__link socials__link--max" href="#" aria-label="MAX">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="21" height="21" rx="7" fill="#8A9FA4" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M14.7387 10.4546C12.7763 10.3582 11.2449 11.634 10.9072 13.6308C10.6276 15.2845 11.1234 17.2994 11.5475 17.4009C11.7274 17.4439 12.1603 17.1337 12.4752 16.8554C12.5344 16.8031 12.6239 16.7943 12.6934 16.8341C13.1843 17.1154 13.7401 17.3267 14.3529 17.3568C16.3675 17.4558 18.1529 15.9785 18.2584 14.0908C18.3639 12.2031 16.7534 10.5536 14.7387 10.4546ZM11.4525 20.0412C11.3766 19.9908 11.2719 20.0044 11.2082 20.0681C10.3571 20.9186 8.17891 21.5152 8.07914 20.3543C8.07914 19.4448 7.86111 18.6784 7.62105 17.8346C7.32704 16.8011 7 15.6515 7 13.9807C7 9.99638 10.4876 7 14.6227 7C18.7579 7 22 10.1427 22 14.0194C22 17.8961 18.6547 20.9614 14.6619 20.9614C13.2453 20.9614 12.5579 20.7744 11.4525 20.0412Z" fill="#0A1C20" />
+                    </svg>
+                </a>
+
+                <a class="socials__link socials__link--vk" href="#" aria-label="VK">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="4" y="4" width="21" height="21" rx="5" fill="#8A9FA4" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M11.6236 10.7072C11.8505 10.821 12.3797 10.7618 12.5698 11.456C12.741 12.0813 12.734 13.5767 12.6016 14.2728C12.2356 16.1976 10.6906 13.1532 10.3092 12.4845C10.1118 12.1381 9.76821 11.3483 9.61555 10.9629C9.35219 10.298 8.72079 10.4396 7.96826 10.4396C7.68517 10.4396 7.49406 10.467 7.22696 10.4664C6.80901 10.4654 6 10.3807 6 10.7875C6 11.0986 6.16843 11.4096 6.29818 11.6794L6.99729 13.1417C7.11944 13.3875 7.2315 13.6338 7.36953 13.8759L7.74936 14.5753C8.74971 16.3045 9.95161 18.3327 11.7514 19.2695C13.1156 19.9796 13.7577 19.9652 15.2535 19.9652C15.4863 19.9652 15.7788 19.8325 15.8597 19.6633C15.9584 19.457 15.9483 19.1156 15.9698 18.842C16.0225 18.1757 16.3317 17.2964 17.0791 17.84C17.4332 18.0976 17.8636 18.6977 18.1867 19.0354C18.3618 19.2184 18.5737 19.4579 18.7703 19.6018C18.871 19.6756 19.0378 19.7819 19.1419 19.8284C19.7599 20.1038 20.4697 19.965 21.235 19.9652C21.6598 19.9654 22.4002 20.0387 22.7582 19.7937C23.3259 19.4051 22.7582 18.7107 22.4365 18.2795C22.2526 18.0333 21.5434 17.2469 21.2923 17.0154C19.6485 15.5002 19.9774 15.7459 21.6805 13.3676C22.0378 12.8686 22.9988 11.5612 22.9988 10.8677C22.9988 10.5042 22.6307 10.4731 22.3553 10.4424C22.2136 10.4268 22.1742 10.4655 22.0285 10.4674C21.5757 10.4733 19.5139 10.4155 19.256 10.5086C19.0894 10.5688 18.9947 10.7482 18.927 10.9134C18.5438 11.8473 18.2826 12.4904 17.7332 13.3565C17.5108 13.7071 16.7984 14.8813 16.3526 14.8813C16.0332 14.8813 15.9181 14.2154 15.9181 13.8913C15.9181 12.9083 15.9692 12.0115 15.9692 11.0551C15.9692 10.8514 15.9272 10.638 15.8632 10.4971C15.5838 9.88137 14.0626 10.0115 13.3619 10.0115C12.8558 10.0115 12.0399 10.0663 11.7248 10.492C11.6758 10.5583 11.6327 10.5938 11.6236 10.7072Z" fill="#0A1C20" />
+                    </svg>
+                </a>
+
+                <a class="socials__link socials__link--tg" href="#" aria-label="Telegram">
+                    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M26 14.5C26 20.8513 20.8513 26 14.5 26C8.14873 26 3 20.8513 3 14.5C3 8.14873 8.14873 3 14.5 3C20.8513 3 26 8.14873 26 14.5ZM14.9121 11.4898C13.7936 11.9551 11.558 12.918 8.20555 14.3786C7.66116 14.5951 7.37599 14.8069 7.35003 15.014C7.30615 15.3639 7.74442 15.5018 8.34123 15.6894C8.42241 15.7149 8.50653 15.7414 8.59276 15.7694C9.17994 15.9603 9.96978 16.1836 10.3804 16.1925C10.7529 16.2005 11.1686 16.0469 11.6275 15.7318C14.7599 13.6174 16.3768 12.5487 16.4783 12.5256C16.5499 12.5094 16.6491 12.4889 16.7164 12.5487C16.7836 12.6085 16.777 12.7216 16.7699 12.752C16.7265 12.9371 15.0061 14.5365 14.1158 15.3642C13.8383 15.6222 13.6414 15.8053 13.6011 15.8471C13.511 15.9407 13.4191 16.0293 13.3308 16.1144C12.7853 16.6403 12.3762 17.0346 13.3535 17.6786C13.823 17.9881 14.1988 18.244 14.5737 18.4992C14.9831 18.7781 15.3915 19.0562 15.9199 19.4025C16.0545 19.4908 16.183 19.5824 16.3083 19.6717C16.7847 20.0114 17.2128 20.3165 17.7416 20.2679C18.0489 20.2396 18.3663 19.9506 18.5275 19.0889C18.9085 17.0522 19.6574 12.6394 19.8304 10.8209C19.8456 10.6616 19.8265 10.4577 19.8112 10.3682C19.7959 10.2787 19.7639 10.1512 19.6475 10.0568C19.5098 9.94498 19.2971 9.92141 19.2019 9.92308C18.7694 9.9307 18.1058 10.1615 14.9121 11.4898Z" fill="#8A9FA4" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+class Component extends DCLogic {
+  componentDidMount() {
+    if (this._init) return;
+    this._init = true;
+    this._build();
+    this._syncOffsets();
+    this._initAppear();
+    this._loadSiteScripts();
+    window.addEventListener('resize', this._syncOffsets);
+    const header = document.querySelector('.header');
+    if (header && 'ResizeObserver' in window) { this._ro = new ResizeObserver(() => requestAnimationFrame(() => this._syncOffsets())); this._ro.observe(header); }
+    document.querySelectorAll('.header img').forEach((img) => { if (!img.complete) img.addEventListener('load', this._syncOffsets, { once: true }); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this._syncOffsets());
+    [200, 600, 1200, 2000].forEach((t) => setTimeout(this._syncOffsets, t));
+  }
+  renderVals() { return {}; }
+
+  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.6) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2.2rem') + ';height:' + (size || '2.2rem') + ';">' + inner + '</svg>'; }
+
+  _syncOffsets = () => {
+    const header = document.querySelector('.header');
+    const hero = document.getElementById('ocHero');
+    if (!header) return;
+    const fh = header.offsetHeight;
+    if (hero) hero.style.paddingTop = (fh + 48) + 'px';
+  };
+
+  _build() {
+    const P = {
+      users: '<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="8" r="2.6"/><path d="M15 13.5a6 6 0 0 1 6.5 6.5"/>',
+      grad: '<path d="M22 9L12 5 2 9l10 4 10-4z"/><path d="M6 11v4c0 1.5 3 3 6 3s6-1.5 6-3v-4"/>',
+      building: '<path d="M3 21h18M5 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16M15 10h4a1 1 0 0 1 1 1v10"/><path d="M8 8h2M8 12h2M8 16h2"/>',
+      car: '<path d="M5 11l1.5-4A2 2 0 0 1 8.4 5.8h7.2A2 2 0 0 1 17.5 7L19 11"/><path d="M3 11h18v5H3z"/><circle cx="7.5" cy="16.3" r="1.3"/><circle cx="16.5" cy="16.3" r="1.3"/>',
+      doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>',
+      trophy: '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+      pin: '<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>',
+      card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+      laptop: '<rect x="4" y="5" width="16" height="11" rx="1"/><path d="M2 20h20"/>',
+      shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>',
+      track: '<ellipse cx="12" cy="12" rx="9" ry="5.5"/><ellipse cx="12" cy="12" rx="3.5" ry="1.8"/>',
+      medal: '<circle cx="12" cy="14" r="5"/><path d="M12 14l0 0M8.5 9.5L6 3h4l2 4M15.5 9.5L18 3h-4l-2 4"/>',
+      phone: '<path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/>',
+      mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+      cal: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+    };
+    // subpages
+    const subs = [
+      ['users', 'Администрация и сотрудники', 'Руководство школы и административный персонал', '#'],
+      ['grad', 'Преподавательский состав', 'Опытные преподаватели ПДД и мастера производственного обучения', '#'],
+      ['building', 'Учебные классы', 'Оснащённые аудитории и автодром для практических занятий', '#'],
+      ['car', 'Инструкторы', '78 инструкторов по вождению — выберите своего', 'Инструкторы.dc.html'],
+      ['doc', 'Сведения об организации', 'Лицензии, устав, учебные программы и нормативные документы', 'Сведения об организации.dc.html'],
+      ['trophy', 'Мероприятия', 'Соревнования, события и новости автошколы', '#'],
+    ];
+    const sg = document.querySelector('[data-subs]');
+    if (sg) sg.innerHTML = subs.map((s) => '<a class="oc-sub" href="' + s[3] + '"><div class="oc-sub__t">' + s[1] + '</div><div class="oc-sub__d">' + s[2] + '</div><span class="oc-sub__arr">Перейти ' + this._arrow() + '</span></a>').join('');
+
+    // timeline
+    const tl = [
+      ['1970', 'Основание Челябинской объединённой технической школы ДОСААФ. Первые учебные группы водителей категории B.', true],
+      ['1980–90-е', 'Расширение программ. Открытие подготовки водителей категорий C и D. Собственный автодром.', false],
+      ['2000-е', 'Реорганизация в ПОУ «Челябинская ОТШ ДОСААФ России». Государственная лицензия на образовательную деятельность.', false],
+      ['2016', 'Лицензия № Л035-01235-74/00374580. Запуск программ переподготовки между категориями.', false],
+      ['2020-е', 'Онлайн-обучение теории. Программа для участников СВО. Расширение до 29 филиалов.', false],
+      ['Сегодня', '29 точек, 78 инструкторов, рейтинг 5.0 на 2ГИС, заключение ГИБДД до 2029 г. Более 1,5 млн выпускников.', true],
+    ];
+    const tg = document.querySelector('[data-timeline]');
+    if (tg) tg.innerHTML = tl.map((t) => '<div class="oc-tli' + (t[2] ? ' oc-tli--red' : '') + '"><div class="oc-tld"></div><div class="oc-tly">' + t[0] + '</div><div class="oc-tlt">' + t[1] + '</div></div>').join('');
+
+    // advantages
+    const adv = [
+      ['shield', '#e2f1f3', '#1a4d58', 'Государственное учреждение', 'Лицензия Минобр, заключение ГИБДД до 2029 года. Свидетельство государственного образца.'],
+      ['track', '#fdefda', '#c2710c', 'Собственный автодром', 'Большой закрытый автодром в Курчатовском районе для отработки маневров без стресса.'],
+      ['pin', '#fbe5e2', '#c0392e', '29 точек рядом с домом', 'Учебные классы во всех районах Челябинска. Не нужно ехать на другой конец города.'],
+      ['card', '#e0eaec', '#0a1c20', 'Рассрочка без процентов', 'Первоначальный взнос от 5 000 ₽, остаток — в рассрочку на весь период обучения.'],
+      ['laptop', '#e2f1f3', '#1a4d58', 'Онлайн-обучение теории', 'Живые занятия с преподавателем дистанционно — удобно для работающих.'],
+      ['medal', '#fdefda', '#c2710c', 'Программы для участников СВО', 'Адаптированные программы при поддержке фонда «Защитники Отечества».'],
+    ];
+    const ag = document.querySelector('[data-adv]');
+    if (ag) ag.innerHTML = adv.map((a) => '<div class="oc-advr"><div class="oc-advr__ic"></div><div><div class="oc-advr__t">' + a[3] + '</div><div class="oc-advr__d">' + a[4] + '</div></div></div>').join('');
+
+    // reviews
+    const reviews = [
+      ['МК', 'Мария К.', 'Вечерняя группа · кат. B · 2024', '2ГИС', 'Работаю посменно 2/2. Думала, не смогу учиться. Вечерняя группа — спасение. Инструктор подстроился под мой график, сдала с первого раза.'],
+      ['АП', 'Александр П.', 'Онлайн теория · кат. B · 2024', 'Яндекс', 'Онлайн-теория — настоящие живые занятия, не записи на ютубе. Можно задавать вопросы преподавателю. Ближайший филиал к дому нашёлся быстро.'],
+      ['ЕВ', 'Елена В.', 'Переподготовка C→B · 2024', '2ГИС', 'Муж переобучался с C на B. Всё быстро, чётко, цена не менялась в процессе обучения. Сдал экзамен в ГИБДД с первого раза. Спасибо инструктору!'],
+    ];
+    const rv = document.querySelector('[data-reviews]');
+    if (rv) rv.innerHTML = reviews.map((r) => {
+      const src = r[3] === 'Яндекс' ? 'главная/images/Yandex-logo-r.svg' : 'главная/images/2gis-logo-r.svg';
+      return '<article class="review-card" data-appear>' +
+        '<div class="review-card__top"><div class="review-card__stars" aria-label="5 из 5"><span class="review-card__stars-fill"></span></div><img class="review-card__source" src="' + src + '" alt="' + r[3] + '"></div>' +
+        '<div class="review-card__author"><div class="review-card__avatar">' + r[0] + '</div><div class="review-card__author-info"><h3 class="review-card__name">' + r[1] + '</h3><p class="review-card__meta">' + r[2] + '</p></div></div>' +
+        '<p class="review-card__text">' + r[4] + '</p></article>';
+    }).join('');
+
+    // team
+    const team = [
+      ['КА', 'Курбатов Антон Андреевич', 'Начальник', 'Пт (1-я и 3-я нед.), 14:00–16:00 · по записи'],
+      ['АА', 'Алексеев Алексей Иванович', 'Зам. начальника по учебно-производственной части', 'Чт, еженедельно, 14:00–16:00'],
+      ['ВВ', 'Ваховский Владимир Николаевич', 'Зам. начальника по учебно-методической работе', 'Вт, еженедельно, 15:00–17:00'],
+    ];
+    const tm = document.querySelector('[data-team]');
+    if (tm) tm.innerHTML = team.map((t) => '<div class="oc-tc" data-appear><div class="oc-tc__img"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="width:5.4rem;height:5.4rem;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></div><div class="oc-tc__body"><div class="oc-tc__name">' + t[1] + '</div><div class="oc-tc__post">' + t[2] + '</div><div class="oc-tc__c">' + this._ic(P.phone, '1.5rem', 0).replace('fill="none"', 'fill="#1a4d58"') + '<a href="tel:+73512201415">8 (351) 220-14-15</a></div><div class="oc-tc__c">' + this._ic(P.mail, '1.5rem') + '<a href="mailto:dosaaf-chel.otsh@mail.ru">dosaaf-chel.otsh@mail.ru</a></div><div class="oc-tc__rec">' + this._ic(P.cal, '1.4rem') + t[3] + '</div></div></div>').join('');
+
+    // courses
+    const courses = [
+      ['B', '#e2f1f3', '#1a4d58', 'Категория B Стандарт', 'Легковые автомобили. МКПП или АКПП. Вечерние, утренние, выходные группы.', '59 900 ₽', 'Категория B Стандарт.dc.html'],
+      ['B', '#fbe5e2', '#c0392e', 'Категория B ВИП', 'Индивидуальный инструктор, приоритетное расписание, расширенная практика.', '86 800 ₽', 'Услуги и цены.dc.html'],
+      ['A', '#fdefda', '#c2710c', 'Категория A', 'Мотоциклы. Собственный мотодром. Обучение с нуля за 7 недель.', '35 000 ₽', 'Услуги и цены.dc.html'],
+      ['C', '#e0eaec', '#0a1c20', 'Категория C и выше', 'Грузовые, автобусы, прицепы. Переподготовка C→B и B→C.', 'от 35 000 ₽', 'Услуги и цены.dc.html'],
+    ];
+    const catIcon = (ch, tint, ink) => { const m = { A: 'a', B: 'b', C: 'c', D: 'd', E: 'e' }; const key = m[String(ch)]; const inner = key ? '<img src="главная/images/cat-' + key + '-icon.png" alt="Категория ' + ch + '" style="width:100%;height:100%;object-fit:contain;display:block;">' : '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 9.5h11l-3.4-3.4M19 14.5H8l3.4 3.4" stroke="' + ink + '" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'; return '<div class="oc-cc__cat">' + inner + '</div>'; };
+    const cg = document.querySelector('[data-courses]');
+    if (cg) cg.innerHTML = courses.map((c) => '<a class="oc-cc" href="' + c[6] + '">' + catIcon(c[0], c[1], c[2]) + '<div class="oc-cc__name">' + c[3] + '</div><div class="oc-cc__d">' + c[4] + '</div><div class="oc-cc__price">' + c[5] + '</div><span class="oc-cc__link">Подробнее ' + this._arrow() + '</span></a>').join('');
+
+    // branches
+    const branches = [
+      ['8 Марта, 108', 'Ленинский · Главный офис'], ['250-летия Чел., 46', 'Советский район'], ['60-летия Октября, 5', 'Калининский район'], ['Бейвеля, 48', 'Тракторозаводский'],
+      ['Воровского, 50б', 'Центральный район'], ['Дарвина, 6', 'Центральный район'], ['Дружбы, 3', 'Металлургический'], ['Евтеева, 6', 'Ленинский район'],
+      ['Зыкова, 20', 'Советский район'], ['Комсом. пр., 76', 'Курчатовский район'], ['Ленина, 7', 'Центральный район'], ['Либкнехта, 2', 'Центральный район'],
+      ['Масленникова, 17Б', 'Центральный район'], ['Молодогвардейцев, 32а', 'Калининский район'], ['Новоэлеваторная, 49', 'Ленинский район'], ['пер. Лермонтова, 4А', 'Центральный район'],
+      ['Петра Столыпина, 9', 'Советский район'], ['Пограничная, 4', 'Советский район'], ['пр. Победы, 388', 'Советский район'], ['Российская, 33', 'Советский район'],
+      ['Свердловская, 28', 'с. Долгодеревенское'], ['С. Герасимова, 27', 'Курчатовский район'], ['Труда, 84', 'Центральный район'], ['Унив. Наб., 22Б', 'Центральный район'],
+      ['Унив. Наб., 63', 'Центральный район'], ['Чайковского, 20Б', 'Калининский район'], ['Чичерина, 3', 'Курчатовский район'], ['Шаумяна, 79', 'Металлургический'], ['Энтузиастов, 11', 'Калининский район'],
+    ];
+    const bg = document.getElementById('ocBrGrid');
+    if (bg) {
+      bg.innerHTML = '<div class="oc-br oc-br--online" data-s="онлайн"><div class="oc-br__a">Онлайн — из любого места</div><div class="oc-br__d">Теория онлайн · вождение в любом филиале</div></div>' +
+        branches.map((b) => '<div class="oc-br" data-s="' + (b[0] + ' ' + b[1]).toLowerCase() + '"><div class="oc-br__a">' + b[0] + '</div><div class="oc-br__d">' + b[1] + '</div></div>').join('');
+      window.__ocFilterBr = (v) => { const q = (v || '').toLowerCase().trim(); bg.querySelectorAll('.oc-br').forEach((el) => { el.style.display = (!q || el.dataset.s.includes(q)) ? '' : 'none'; }); };
+    }
+
+    // licenses
+    const P2 = { doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/>', shield2: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>', book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>' };
+    const lic = [
+      ['doc', 'Лицензия на образовательную деятельность', '№ Л035-01235-74/00374580 от 15.02.2016 · Профессиональное обучение', 'Посмотреть'],
+      ['shield2', 'Заключение ГИБДД', '№ 169 от 17.02.2026 · Действует до 14 мая 2029 г.', 'Скачать'],
+      ['book', 'Устав организации', 'ПОУ «Челябинская ОТШ ДОСААФ России» · Действующая редакция', 'Скачать'],
+    ];
+    const lg = document.querySelector('[data-lic]');
+    if (lg) lg.innerHTML = lic.map((l) => '<a class="oc-licc" href="Сведения об организации.dc.html"><div><div class="oc-licc__t">' + l[1] + '</div><div class="oc-licc__s">' + l[2] + '</div><span class="oc-licc__l">' + l[3] + ' ' + this._arrow() + '</span></div></a>').join('');
+
+    // partners
+    const partners = [
+      ['ДОСААФ 74', 'Обучение на оружие'], ['ДОСААФ ГИМС', 'Судоводители · Матросы-спасатели'],
+      ['Защитники Отечества', 'Фонд поддержки участников СВО'], ['ГИБДД Челябинска', 'Приём экзаменов'],
+    ];
+    const pg = document.querySelector('[data-partners]');
+    if (pg) pg.innerHTML = partners.map((p) => '<a class="oc-partner" href="#" target="_blank"><div><div class="oc-partner__t">' + p[0] + '</div><div class="oc-partner__s">' + p[1] + '</div></div></a>').join('');
+  }
+
+  _arrow() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem;vertical-align:-.1em;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>'; }
+
+  _initCounters() {
+    const nums = [...document.querySelectorAll('.oc-stat__num[data-count]')];
+    if (!nums.length) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const run = (el) => {
+      if (el._done) return; el._done = true;
+      const raw = el.getAttribute('data-count'); // may contain comma decimal
+      const suffix = el.getAttribute('data-suffix') || '';
+      const decimals = raw.indexOf(',') > -1 ? (raw.split(',')[1] || '').length : 0;
+      const target = parseFloat(raw.replace(',', '.'));
+      if (reduce) { el.textContent = raw + suffix; return; }
+      const dur = 1400; const t0 = performance.now();
+      const step = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const val = (target * eased).toFixed(decimals).replace('.', ',');
+        el.textContent = val + suffix;
+        if (p < 1) requestAnimationFrame(step); else el.textContent = raw + suffix;
+      };
+      requestAnimationFrame(step);
+    };
+    if (!('IntersectionObserver' in window)) { nums.forEach(run); return; }
+    const io = new IntersectionObserver((ents, ob) => ents.forEach((en) => { if (en.isIntersecting) { run(en.target); ob.unobserve(en.target); } }), { threshold: 0.5 });
+    nums.forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) run(el); else io.observe(el); });
+  }
+
+  _initAppear() {
+    this._initCounters();
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { document.querySelectorAll('[data-appear]').forEach((el) => el.classList.add('is-in')); return; }
+    const io = new IntersectionObserver((ents, ob) => ents.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); ob.unobserve(en.target); } }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('[data-appear]').forEach((el) => { const r = el.getBoundingClientRect(); if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('is-in'); else io.observe(el); });
+  }
+
+  _loadSiteScripts() {
+    const load = (src) => new Promise((res) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.body.appendChild(s); });
+    (async () => {
+      await load('https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js');
+      await load('главная/js/ripple/vanilla-ripplejs.js');
+      await load('главная/js/script.js');
+      this._syncOffsets();
+      // smooth in-page scroll for #callback
+      document.querySelectorAll('[data-scroll-to][href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+        const t = document.querySelector(a.getAttribute('href')); if (!t) return; e.preventDefault();
+        const off = document.querySelector('.header').offsetHeight + 12;
+        window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+      }));
+    })();
+  }
+}
+</script>
+</body>
+</html>

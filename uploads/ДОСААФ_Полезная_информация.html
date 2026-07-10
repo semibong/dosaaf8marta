@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Полезная информация | Автошкола ДОСААФ г. Челябинск, ул. 8 Марта</title>
+<meta name="description" content="Полезная информация, простые статьи о главном. Что включает в себя процесс обучения на права — рассказываем на нашем сайте.">
+<meta name="robots" content="index, follow">
+<meta name="yandex-verification" content="0025b1b67298ba2d">
+<link rel="canonical" href="https://dosaaf8marta.ru/poleznaya-informatsiya/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Golos Text',sans-serif;color:#1A202C;background:#F4F6FA;font-size:15px;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button{font-family:'Golos Text',sans-serif;cursor:pointer}
+:root{
+  --navy:#0F2041;--blue:#1A3566;--red:#D52B1E;
+  --white:#fff;--gray-bg:#F4F6FA;--gray-bd:#E2E8F0;
+  --text-2:#4A5568;--text-3:#718096;
+  --r:10px;--rl:14px;
+  --font-h:'Unbounded',sans-serif;--max-w:1200px;
+}
+.container{max-width:var(--max-w);margin:0 auto;padding:0 24px}
+
+/* TOPBAR */
+.topbar{background:var(--navy);padding:9px 0;font-size:12px}
+.topbar__inner{display:flex;align-items:center;justify-content:space-between}
+.topbar__links{display:flex}
+.topbar__link{color:rgba(255,255,255,.55);padding:2px 11px;border-right:1px solid rgba(255,255,255,.1);white-space:nowrap;transition:color .15s}
+.topbar__link:first-child{padding-left:0}
+.topbar__link:last-child{border-right:none}
+.topbar__link:hover{color:rgba(255,255,255,.85)}
+.topbar__link--accent{color:rgba(255,255,255,.9)!important;font-weight:500}
+.topbar__phone{color:rgba(255,255,255,.7);font-size:12.5px;font-weight:500}
+
+/* NAV */
+.nav{background:var(--white);border-bottom:1px solid var(--gray-bd);position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.nav__inner{display:flex;align-items:center;height:66px;max-width:var(--max-w);margin:0 auto;padding:0 24px;gap:4px}
+.logo-fb{display:flex;align-items:center;gap:8px;margin-right:20px;flex-shrink:0}
+.logo-fb__icon{width:38px;height:38px;background:var(--blue);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;font-family:var(--font-h);flex-shrink:0}
+.logo-fb__name{font-family:var(--font-h);font-size:13px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.2}
+.logo-fb__sub{font-size:10.5px;color:var(--text-3)}
+.nav__menu{display:flex;align-items:center;flex:1;list-style:none}
+.nav__link{display:flex;align-items:center;gap:4px;padding:0 13px;height:66px;font-size:13.5px;color:var(--text-2);font-weight:500;white-space:nowrap;transition:color .15s;border-bottom:2px solid transparent}
+.nav__link:hover{color:var(--blue)}
+.nav__link--promo{color:var(--red)!important;font-weight:600}
+.nav__actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-shrink:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:none;border-radius:var(--r);font-family:'Golos Text',sans-serif;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-primary{background:var(--red);color:white}.btn-primary:hover{background:#B82218}
+.btn-tg{background:#E3F4FF;color:#0088CC;border:1px solid #B5DCF5}
+.btn-max{background:#EDE9FE;color:#5B21B6;border:1px solid #C4B5FD}
+.btn-ghost{background:transparent;color:var(--text-2);border:1px solid var(--gray-bd)}.btn-ghost:hover{background:var(--gray-bg)}
+.btn-sm{padding:7px 14px;font-size:12.5px;border-radius:8px}
+.btn-lg{padding:14px 24px;font-size:15px}
+
+/* BREADCRUMB */
+.breadcrumb{padding:13px 0;font-size:12.5px;color:var(--text-3);background:var(--white);border-bottom:1px solid var(--gray-bd)}
+.breadcrumb__inner{display:flex;align-items:center;gap:6px}
+.breadcrumb a{color:var(--text-3)}.breadcrumb a:hover{color:var(--blue)}
+
+/* HERO */
+.page-hero{background:linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%);padding:44px 0;position:relative;overflow:hidden}
+.page-hero::after{content:'📚';position:absolute;right:40px;top:50%;transform:translateY(-50%);font-size:120px;opacity:.07;pointer-events:none;line-height:1}
+.hero-inner{position:relative;z-index:1}
+.hero-label{font-size:11.5px;font-weight:600;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px}
+h1.hero-title{font-family:var(--font-h);font-size:30px;font-weight:700;color:white;letter-spacing:-.03em;line-height:1.2;margin-bottom:10px}
+.hero-sub{font-size:15px;color:rgba(255,255,255,.75);max-width:580px;margin-bottom:22px;line-height:1.6}
+.hero-tags{display:flex;gap:8px;flex-wrap:wrap}
+.htag{display:inline-flex;align-items:center;gap:5px;padding:5px 13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:20px;font-size:12.5px;color:rgba(255,255,255,.85);cursor:pointer;transition:all .15s}
+.htag:hover,.htag.on{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.4)}
+
+/* SEARCH */
+.search-wrap{background:var(--white);padding:18px 0;border-bottom:1px solid var(--gray-bd)}
+.search-inner{position:relative;max-width:560px}
+.search-input{width:100%;padding:12px 50px 12px 18px;border:1.5px solid var(--gray-bd);border-radius:40px;font-size:15px;font-family:'Golos Text',sans-serif;outline:none;background:var(--gray-bg);transition:all .15s;color:var(--text-2)}
+.search-input:focus{border-color:var(--blue);background:white;box-shadow:0 0 0 3px rgba(26,53,102,.08)}
+.search-ico{position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:18px;pointer-events:none}
+
+/* LAYOUT */
+.page-layout{display:grid;grid-template-columns:1fr 300px;gap:28px;padding:32px 0 64px;align-items:start}
+
+/* FEATURED — первая большая карточка */
+.article-featured{display:grid;grid-template-columns:1fr 1fr;border-radius:var(--rl);overflow:hidden;border:1px solid var(--gray-bd);background:white;margin-bottom:24px;transition:box-shadow .15s}
+.article-featured:hover{box-shadow:0 6px 24px rgba(0,0,0,.1)}
+.article-featured__img{position:relative;overflow:hidden;min-height:240px}
+.article-featured__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.article-featured:hover .article-featured__img img{transform:scale(1.04)}
+.article-featured__body{padding:28px 26px;display:flex;flex-direction:column}
+.article-featured__cat{font-size:11px;font-weight:700;color:var(--blue);text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.article-featured__title{font-family:var(--font-h);font-size:18px;font-weight:700;color:var(--navy);letter-spacing:-.03em;line-height:1.3;margin-bottom:10px}
+.article-featured__desc{font-size:13.5px;color:var(--text-2);line-height:1.7;margin-bottom:20px;flex:1}
+.article-featured__link{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;background:var(--navy);color:white;border-radius:var(--r);font-size:13.5px;font-weight:600;transition:background .15s;align-self:flex-start}
+.article-featured__link:hover{background:var(--blue)}
+
+/* ГРИД КАРТОЧЕК */
+.articles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+
+/* КАРТОЧКА */
+.article-card{background:white;border:1px solid var(--gray-bd);border-radius:var(--rl);overflow:hidden;display:flex;flex-direction:column;transition:all .15s}
+.article-card:hover{box-shadow:0 6px 20px rgba(0,0,0,.09);transform:translateY(-2px)}
+.article-card__img{position:relative;overflow:hidden;height:160px;background:var(--gray-bg)}
+.article-card__img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.article-card:hover .article-card__img img{transform:scale(1.06)}
+.article-card__cat-badge{position:absolute;top:10px;left:10px;background:var(--navy);color:white;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.05em}
+.article-card__body{padding:16px;display:flex;flex-direction:column;flex:1}
+.article-card__title{font-family:var(--font-h);font-size:13px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.35;margin-bottom:7px}
+.article-card__desc{font-size:12.5px;color:var(--text-3);line-height:1.6;flex:1;margin-bottom:12px}
+.article-card__footer{display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid var(--gray-bd)}
+.article-card__read{font-size:12.5px;font-weight:600;color:var(--blue);display:flex;align-items:center;gap:4px}
+.article-card__read:hover{color:var(--navy)}
+.article-card__time{font-size:11.5px;color:var(--text-3)}
+
+/* ПУСТОЕ */
+.no-results{display:none;text-align:center;padding:48px 20px;background:white;border:1px solid var(--gray-bd);border-radius:var(--rl)}
+.no-results.vis{display:block}
+
+/* SIDEBAR */
+.sidebar{display:flex;flex-direction:column;gap:14px;position:sticky;top:82px}
+.sb-block{background:white;border:1px solid var(--gray-bd);border-radius:var(--rl);overflow:hidden}
+.sb-title{font-size:11px;font-weight:700;color:var(--text-3);text-transform:uppercase;letter-spacing:.07em;padding:13px 18px 10px;border-bottom:1px solid var(--gray-bd)}
+.sb-link{display:flex;align-items:center;gap:9px;padding:9px 18px;font-size:13px;color:var(--text-2);transition:background .12s;border-bottom:1px solid var(--gray-bd)}
+.sb-link:last-child{border-bottom:none}
+.sb-link:hover{background:var(--gray-bg);color:var(--blue)}
+.sb-link__ic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;background:#EBF4FF;color:#1A5DB0}
+.sb-link__price{font-size:12px;color:var(--blue);font-weight:600;margin-left:auto}
+
+.sb-cta{background:var(--navy);border-radius:var(--rl);padding:18px;text-align:center}
+.sb-cta__title{font-family:var(--font-h);font-size:13.5px;font-weight:700;color:white;letter-spacing:-.02em;margin-bottom:5px}
+.sb-cta__sub{font-size:12px;color:rgba(255,255,255,.65);margin-bottom:14px;line-height:1.5}
+.sb-btn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px;border:none;border-radius:var(--r);font-family:'Golos Text',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;margin-bottom:7px;transition:background .15s}
+.sb-btn--red{background:var(--red);color:white}.sb-btn--red:hover{background:#B82218}
+.sb-btn--tg{background:#2AABEE;color:white}.sb-btn--tg:hover{background:#1D96D8}
+.sb-note{font-size:11px;color:rgba(255,255,255,.4);line-height:1.5}
+
+/* ПОПУЛЯРНЫЕ ТЕМЫ (sidebar) */
+.pop-tags{display:flex;flex-wrap:wrap;gap:6px;padding:14px 16px}
+.pop-tag{padding:5px 12px;background:var(--gray-bg);border:1px solid var(--gray-bd);border-radius:20px;font-size:12px;color:var(--text-2);cursor:pointer;transition:all .13s}
+.pop-tag:hover{background:#EBF4FF;border-color:#B5DCF5;color:var(--blue)}
+
+/* CTA SECTION */
+.cta-section{background:var(--navy);padding:52px 0;text-align:center}
+.cta-section__title{font-family:var(--font-h);font-size:24px;font-weight:700;color:white;letter-spacing:-.03em;margin-bottom:6px}
+.cta-section__sub{font-size:15px;color:rgba(255,255,255,.65);margin-bottom:26px}
+.cta-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+.cta-note{font-size:12px;color:rgba(255,255,255,.35)}
+.ha-btn{display:inline-flex;align-items:center;gap:7px;padding:12px 20px;border-radius:var(--r);font-size:14px;font-weight:600;cursor:pointer;border:none;font-family:'Golos Text',sans-serif}
+.ha-tg{background:#2AABEE;color:white}
+.ha-ghost{background:rgba(255,255,255,.12);color:white;border:1px solid rgba(255,255,255,.25)}
+
+/* FOOTER */
+.footer{background:#07162E;padding:48px 0 0}
+.footer__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-bottom:36px}
+.footer__col-title{font-family:var(--font-h);font-size:11px;font-weight:700;color:rgba(255,255,255,.9);letter-spacing:.06em;text-transform:uppercase;margin-bottom:14px}
+.footer__link{display:block;font-size:13px;color:rgba(255,255,255,.45);padding:3px 0;transition:color .15s}
+.footer__link:hover{color:rgba(255,255,255,.85)}
+.footer__link--accent{color:var(--red)!important;font-weight:500}
+.footer__hr{border:none;border-top:1px solid rgba(255,255,255,.07)}
+.footer__bottom{padding:16px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.footer__copy{font-size:12px;color:rgba(255,255,255,.28)}
+.footer__social{display:flex;gap:8px}
+.soc-btn{padding:5px 12px;border-radius:7px;font-size:12px;font-weight:500}
+.soc-tg{background:rgba(42,171,238,.18);color:#7CD4F5}
+.soc-max{background:rgba(109,40,217,.2);color:#C4B5FD}
+.soc-vk{background:rgba(27,95,181,.2);color:#93C5FD}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;align-items:center;justify-content:center;padding:16px}
+.modal{background:white;border-radius:20px;padding:32px;max-width:440px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal__head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}
+.modal__title{font-family:var(--font-h);font-size:18px;font-weight:700;color:var(--navy);letter-spacing:-.02em}
+.modal__close{background:var(--gray-bg);border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center}
+.form-group{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.form-group label{font-size:11px;font-weight:600;color:var(--text-3);text-transform:uppercase;letter-spacing:.05em}
+.form-group input,.form-group select{padding:11px 14px;border:1.5px solid var(--gray-bd);border-radius:var(--r);font-size:14px;font-family:'Golos Text',sans-serif;color:var(--text-2);outline:none;background:white}
+
+@media(max-width:1024px){.page-layout{grid-template-columns:1fr}.sidebar{display:none}.articles-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.topbar,.nav__menu{display:none}.articles-grid{grid-template-columns:1fr}.article-featured{grid-template-columns:1fr}.article-featured__img{min-height:180px}.footer__grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar__inner">
+      <div class="topbar__links">
+        <a href="https://dosaaf8marta.ru/o-kompanii/" class="topbar__link">О компании</a>
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/" class="topbar__link topbar__link--accent">Полезная информация</a>
+        <a href="https://dosaaf8marta.ru/o-kompanii/svedeniya-ob-organizatsii/" class="topbar__link">Сведения об образовательной организации</a>
+        <a href="https://dosaaf8marta.ru/chasto-zadavaemye-voprosy/" class="topbar__link">FAQ</a>
+        <a href="https://dosaaf8marta.ru/otzyvy/" class="topbar__link">Отзывы</a>
+        <a href="https://dosaaf8marta.ru/kontakty/" class="topbar__link">Контакты</a>
+      </div>
+      <div class="topbar__phone">+7 (351) 220-14-15</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav__inner">
+    <a href="https://dosaaf8marta.ru/" class="logo-fb">
+      <div class="logo-fb__icon">Д</div>
+      <div><div class="logo-fb__name">ДОСААФ</div><div class="logo-fb__sub">Автошкола · с 1970</div></div>
+    </a>
+    <ul class="nav__menu">
+      <li><a href="https://dosaaf8marta.ru/uslugi-i-tseny/" class="nav__link">Категории и цены</a></li>
+      <li><a href="https://dosaaf8marta.ru/instruktory/" class="nav__link">Инструкторы</a></li>
+      <li><a href="https://dosaaf8marta.ru/kontakty/" class="nav__link">Филиалы</a></li>
+      <li><a href="https://dosaaf8marta.ru/aktsii-i-skidki/" class="nav__link nav__link--promo">🔥 Акции</a></li>
+      <li><a href="https://dosaaf8marta.ru/oplatit-obuchenie/" class="nav__link">Оплатить обучение</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a href="https://t.me/dosaaf74" class="btn btn-tg btn-sm" target="_blank">✈ Telegram</a>
+      <a href="https://max.ru/u/f9LHodD0cOLbl8hoAz4R6lAmN9KGFn-xzBgLM3mV3Tf2AMhsnN-seR5U75w" class="btn btn-max btn-sm" target="_blank">◆ MAX</a>
+      <a href="https://dosaaf8marta.ru/kupit-sertifikat/" class="btn btn-ghost btn-sm" style="color:#C2410C;border-color:#FED7AA;background:#FFF7ED">🎁 Сертификат</a>
+      <button class="btn btn-primary btn-sm" onclick="openModal()">Записаться</button>
+    </div>
+  </div>
+</nav>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <div class="container">
+    <div class="breadcrumb__inner">
+      <a href="https://dosaaf8marta.ru/">Главная</a>
+      <span style="opacity:.4">›</span>
+      <span style="color:var(--text-2);font-weight:500">Полезная информация</span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-label">Блог автошколы</div>
+      <h1 class="hero-title">Полезная информация</h1>
+      <p class="hero-sub">Простые статьи о главном — как поступить в автошколу, как сдать экзамен, что нужно знать о правах и ПДД.</p>
+      <div class="hero-tags">
+        <span class="htag on" onclick="filterCat('all',this)">Все статьи</span>
+        <span class="htag" onclick="filterCat('zapis',this)">📋 Запись и документы</span>
+        <span class="htag" onclick="filterCat('obuchenie',this)">🎓 Обучение</span>
+        <span class="htag" onclick="filterCat('ekzamen',this)">📝 Экзамен и права</span>
+        <span class="htag" onclick="filterCat('kategorii',this)">🚗 Категории</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH -->
+<div class="search-wrap">
+  <div class="container">
+    <div class="search-inner">
+      <input class="search-input" id="artSearch" placeholder="Поиск по статьям..." oninput="searchArticles(this.value)">
+      <span class="search-ico">🔍</span>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+  <div class="page-layout">
+    <main>
+
+      <!-- FEATURED -->
+      <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/poryadok-vydachi-i-tipy-avtomobilnykh-nomerov-v-2018-godu5796655/" class="article-featured" data-cat="zapis" data-text="что нужно для начала обучения в автошколе документы прописка взнос">
+        <div class="article-featured__img">
+          <img src="https://dosaaf8marta.ru/upload/iblock/6f8/Dizayn-bez-nazvaniya-_24_.png" alt="Что нужно для начала обучения в автошколе" loading="lazy">
+        </div>
+        <div class="article-featured__body">
+          <div class="article-featured__cat">📋 Запись и документы <span style="background:#ECFDF5;color:#065F46;padding:2px 8px;border-radius:5px;font-size:10px;font-weight:700">ТОП</span></div>
+          <div class="article-featured__title">Что нужно для начала обучения в автошколе</div>
+          <div class="article-featured__desc">Вы решились поступить в автошколу? В голове куча вопросов: какие нужны документы? Нужна ли челябинская прописка? Сколько первоначальный взнос? Всё расскажем в этой статье.</div>
+          <span class="article-featured__link">Читать статью →</span>
+        </div>
+      </a>
+
+      <!-- ГРИД -->
+      <div class="articles-grid" id="articlesGrid">
+
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/kak-oplatit-obuchenie/" class="article-card" data-cat="zapis" data-text="как оплатить обучение способы оплаты">
+          <div class="article-card__img">
+            <img src="https://dosaaf8marta.ru/upload/resize_cache/iblock/9c9/293_253_2/91176_f055dbda8e4611c1c6530054732e312d974ba187.jpg" alt="Как оплатить обучение" loading="lazy">
+            <span class="article-card__cat-badge">Оплата</span>
+          </div>
+          <div class="article-card__body">
+            <div class="article-card__title">Как оплатить обучение</div>
+            <div class="article-card__desc">Все варианты оплаты — картой онлайн, по СБП, наличными или сертификатом.</div>
+            <div class="article-card__footer">
+              <span class="article-card__read">Читать →</span>
+              <span class="article-card__time">3 мин</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/programma-podgotovki-voditeley/" class="article-card" data-cat="obuchenie" data-text="программа подготовки водителей приказ министерства просвещения часы">
+          <div class="article-card__img">
+            <img src="https://dosaaf8marta.ru/upload/resize_cache/iblock/6ca/1ud68to16s43s8ak78mhlfqsmbf1nd1c/293_253_2/bRAa3ddGN0.jpg" alt="Программа подготовки водителей" loading="lazy">
+            <span class="article-card__cat-badge">Обучение</span>
+          </div>
+          <div class="article-card__body">
+            <div class="article-card__title">Программа подготовки водителей</div>
+            <div class="article-card__desc">Что входит в программу обучения по Приказу Минпросвещения РФ № 808 от 2021 года.</div>
+            <div class="article-card__footer">
+              <span class="article-card__read">Читать →</span>
+              <span class="article-card__time">5 мин</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/uslugi-avtoshkoly/" class="article-card" data-cat="obuchenie" data-text="услуги автошколы что входит полезные нужные">
+          <div class="article-card__img">
+            <img src="https://dosaaf8marta.ru/upload/resize_cache/iblock/c3e/drp1vtvioyblmjvnb3we7iuwkguxg915/293_253_2/782057_novost_1_0264.jpg" alt="Услуги автошколы" loading="lazy">
+            <span class="article-card__cat-badge">Обучение</span>
+          </div>
+          <div class="article-card__body">
+            <div class="article-card__title">Услуги автошколы</div>
+            <div class="article-card__desc">Какие услуги автошколы полезны и нужны — разбираем подробно.</div>
+            <div class="article-card__footer">
+              <span class="article-card__read">Читать →</span>
+              <span class="article-card__time">4 мин</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/7-sovetov/" class="article-card" data-cat="ekzamen" data-text="7 советов сдачи экзамена на права гибдд практика теория">
+          <div class="article-card__img">
+            <img src="https://dosaaf8marta.ru/upload/resize_cache/iblock/142/8a69ctx4ovuypjxm8n26d2gl8oltq31e/293_253_2/pdd_prava.jpeg" alt="7 советов для сдачи экзамена" loading="lazy">
+            <span class="article-card__cat-badge">Экзамен</span>
+          </div>
+          <div class="article-card__body">
+            <div class="article-card__title">7 советов для сдачи экзамена на права</div>
+            <div class="article-card__desc">С помощью этих советов удастся успешно сдать экзамен и обрести статус водителя.</div>
+            <div class="article-card__footer">
+              <span class="article-card__read">Читать →</span>
+              <span class="article-card__time">5 мин</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/osobennosti/" class="article-card" data-cat="ekzamen" data-text="российские водительские удостоверения за границей европа международные права">
+          <div class="article-card__img">
+            <img src="https://dosaaf8marta.ru/upload/resize_cache/iblock/d33/742ke2iogln1htr49tfj3r4ysl84qk13/293_253_2/vy_granica.png" alt="Права за границей" loading="lazy">
+            <span class="article-card__cat-badge">Права</span>
+          </div>
+          <div class="article-card__body">
+            <div class="article-card__title">Российские права за границей</div>
+            <div class="article-card__desc">Особенности действия российских водительских удостоверений за рубежом и как получить права в Европе.</div>
+            <div class="article-card__footer">
+              <span class="article-card__read">Читать →</span>
+              <span class="article-card__time">6 мин</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/prakticheskie-zanyatiya-v-avtoshkole/" class="article-card" data-cat="obuchenie" data-text="практические занятия автошкола вождение навыки">
+          <div class="article-card__img">
+            <img src="https://dosaaf8marta.ru/upload/resize_cache/iblock/76a/0zj3sx848grbnwh5vee6o6l8c1bfmbfh/293_253_2/D5R0rUWvf_g.jpg" alt="Практические занятия" loading="lazy">
+            <span class="article-card__cat-badge">Обучение</span>
+          </div>
+          <div class="article-card__body">
+            <div class="article-card__title">Практические занятия в автошколе</div>
+            <div class="article-card__desc">Как организуется обучение вождению и какие навыки нужно приобрести для успешной сдачи экзаменов.</div>
+            <div class="article-card__footer">
+              <span class="article-card__read">Читать →</span>
+              <span class="article-card__time">5 мин</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/kak-pravilno-vybrat-avtoshkolu-dlya-obucheniya/" class="article-card" data-cat="zapis" data-text="как выбрать автошколу обучение лицензия критерии">
+          <div class="article-card__img">
+            <img src="https://dosaaf8marta.ru/upload/resize_cache/iblock/df5/6l7lvad2k1z4r891ruawn3pjp7n02u1y/293_253_2/719368119b4a917a1fed3808313d33b3.jpeg" alt="Как выбрать автошколу" loading="lazy">
+            <span class="article-card__cat-badge">Советы</span>
+          </div>
+          <div class="article-card__body">
+            <div class="article-card__title">Как правильно выбрать автошколу</div>
+            <div class="article-card__desc">Почему умение водить важно для каждого и как правильно выбрать автошколу для обучения.</div>
+            <div class="article-card__footer">
+              <span class="article-card__read">Читать →</span>
+              <span class="article-card__time">4 мин</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/vidy-kategoriy/" class="article-card" data-cat="kategorii" data-text="виды категории прав управление транспортным средством а б в с d e">
+          <div class="article-card__img">
+            <img src="https://dosaaf8marta.ru/upload/resize_cache/iblock/815/tpda4k9se10lxspp8pa8ce545tl9cyy7/293_253_2/dba11d5e.jpg" alt="Виды категорий прав" loading="lazy">
+            <span class="article-card__cat-badge">Категории</span>
+          </div>
+          <div class="article-card__body">
+            <div class="article-card__title">Виды категорий прав</div>
+            <div class="article-card__desc">Все виды категорий водительских прав на управление транспортным средством — подробный разбор.</div>
+            <div class="article-card__footer">
+              <span class="article-card__read">Читать →</span>
+              <span class="article-card__time">7 мин</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/teoreticheskie-zanyatiya-v-avtoshkole/" class="article-card" data-cat="obuchenie" data-text="теоретические занятия автошкола пдд теория экзамен подготовка">
+          <div class="article-card__img">
+            <img src="https://dosaaf8marta.ru/upload/resize_cache/iblock/8d4/k78brh0u7nx66mvk6oo827o73zc4kztg/293_253_2/eEoE8gPinUY.jpg" alt="Теоретические занятия" loading="lazy">
+            <span class="article-card__cat-badge">Обучение</span>
+          </div>
+          <div class="article-card__body">
+            <div class="article-card__title">Теоретические занятия в автошколе</div>
+            <div class="article-card__desc">Как организуется теория и что нужно, чтобы хорошо подготовиться к экзаменам по ПДД.</div>
+            <div class="article-card__footer">
+              <span class="article-card__read">Читать →</span>
+              <span class="article-card__time">5 мин</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- ПУСТОЕ -->
+      <div class="no-results" id="noResults">
+        <div style="font-size:48px;margin-bottom:12px">🔍</div>
+        <div style="font-family:var(--font-h);font-size:18px;font-weight:700;color:var(--navy);margin-bottom:6px">Ничего не найдено</div>
+        <div style="font-size:14px;color:var(--text-3)">Попробуйте другой запрос</div>
+      </div>
+
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+      <div class="sb-cta">
+        <div class="sb-cta__title">Готовы начать?</div>
+        <div class="sb-cta__sub">Запишитесь на курс — ответим за 15 минут</div>
+        <button class="sb-btn sb-btn--red" onclick="openModal()">Записаться →</button>
+        <a href="https://t.me/dosaaf74" target="_blank" class="sb-btn sb-btn--tg">✈ Telegram</a>
+        <div class="sb-note">Пн–Пт 9:00–21:00 · Сб 10:00–16:00</div>
+      </div>
+
+      <div class="sb-block">
+        <div class="sb-title">Популярные темы</div>
+        <div class="pop-tags">
+          <span class="pop-tag" onclick="searchArticles('экзамен');document.getElementById('artSearch').value='экзамен'">Экзамен в ГИБДД</span>
+          <span class="pop-tag" onclick="searchArticles('документы');document.getElementById('artSearch').value='документы'">Документы</span>
+          <span class="pop-tag" onclick="searchArticles('оплата');document.getElementById('artSearch').value='оплата'">Оплата</span>
+          <span class="pop-tag" onclick="searchArticles('категори');document.getElementById('artSearch').value='категори'">Категории</span>
+          <span class="pop-tag" onclick="searchArticles('практик');document.getElementById('artSearch').value='практик'">Практика</span>
+          <span class="pop-tag" onclick="searchArticles('теори');document.getElementById('artSearch').value='теори'">Теория</span>
+          <span class="pop-tag" onclick="searchArticles('права');document.getElementById('artSearch').value='права'">Права</span>
+        </div>
+      </div>
+
+      <div class="sb-block">
+        <div class="sb-title">Категории и цены</div>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-b-standart/" class="sb-link">
+          <span class="sb-link__ic">B</span>B Стандарт<span class="sb-link__price">59 900 ₽</span>
+        </a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-b-uskorenno/" class="sb-link">
+          <span class="sb-link__ic">B</span>B Ускоренно<span class="sb-link__price">64 000 ₽</span>
+        </a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-b-vip/" class="sb-link">
+          <span class="sb-link__ic">B</span>B ВИП<span class="sb-link__price">86 800 ₽</span>
+        </a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-a/" class="sb-link">
+          <span class="sb-link__ic" style="background:#FEF3C7;color:#92400E">A</span>Категория A<span class="sb-link__price">35 000 ₽</span>
+        </a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/" class="sb-link" style="color:var(--blue);font-weight:500">
+          Все категории →
+        </a>
+      </div>
+
+      <div class="sb-block">
+        <div class="sb-title">Полезные ссылки</div>
+        <a href="https://dosaaf8marta.ru/chasto-zadavaemye-voprosy/" class="sb-link">❓ Частые вопросы</a>
+        <a href="https://dosaaf8marta.ru/otzyvy/" class="sb-link">⭐ Отзывы учеников</a>
+        <a href="https://dosaaf8marta.ru/aktsii-i-skidki/" class="sb-link">🔥 Акции и скидки</a>
+        <a href="https://dosaaf8marta.ru/oplatit-obuchenie/" class="sb-link">💳 Оплатить обучение</a>
+        <a href="https://dosaaf8marta.ru/kontakty/" class="sb-link">📍 Все 29 филиалов</a>
+      </div>
+
+    </aside>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-section__title">Готовы получить права?</div>
+    <div class="cta-section__sub">29 филиалов по Челябинску · Запишитесь онлайн за 1 минуту</div>
+    <div class="cta-btns">
+      <button class="btn btn-primary btn-lg" onclick="openModal()">Записаться →</button>
+      <button class="ha-btn ha-tg" onclick="window.open('https://t.me/dosaaf74','_blank')">✈ Telegram</button>
+      <button class="ha-btn ha-ghost" onclick="window.location.href='tel:+73512201415'">📞 8 (351) 220-14-15</button>
+    </div>
+    <div class="cta-note">Ответим за 15 минут · Пн–Пт 9:00–21:00 · Сб 10:00–16:00</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__col-title">Категории прав</div>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-a/" class="footer__link">Категория A — мотоцикл</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/podgotovka-voditeley-kategorii-b-standart/" class="footer__link">Категория B — легковые</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/c/" class="footer__link">Категория C — грузовые</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/d/" class="footer__link">Категория D — автобусы</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/e/" class="footer__link">Категория E — прицепы</a>
+        <a href="https://dosaaf8marta.ru/uslugi-i-tseny/kontravariynaya-podgotovka-voditeley/" class="footer__link">Контраварийная</a>
+      </div>
+      <div>
+        <div class="footer__col-title">О школе</div>
+        <a href="https://dosaaf8marta.ru/o-kompanii/" class="footer__link">О компании</a>
+        <a href="https://dosaaf8marta.ru/instruktory/" class="footer__link">Инструкторы</a>
+        <a href="https://dosaaf8marta.ru/otzyvy/" class="footer__link">Отзывы</a>
+        <a href="https://dosaaf8marta.ru/aktsii-i-skidki/" class="footer__link footer__link--accent">🔥 Акции и скидки</a>
+        <a href="https://dosaaf8marta.ru/kupit-sertifikat/" class="footer__link" style="color:#F97316!important;font-weight:500">🎁 Купить сертификат</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Образовательная организация</div>
+        <a href="https://dosaaf8marta.ru/o-kompanii/svedeniya-ob-organizatsii/" class="footer__link" style="color:rgba(255,255,255,.7);font-weight:500">Сведения об организации</a>
+        <a href="https://dosaaf8marta.ru/o-kompanii/dokumentatsiya/" class="footer__link">Документы и лицензии</a>
+        <a href="https://dosaaf8marta.ru/upload/polozhenie.pdf" class="footer__link">Пользовательское соглашение</a>
+        <a href="https://dosaaf8marta.ru/upload/politika.pdf" class="footer__link">Политика обработки ПД</a>
+      </div>
+      <div>
+        <div class="footer__col-title">Помощь</div>
+        <a href="https://dosaaf8marta.ru/chasto-zadavaemye-voprosy/" class="footer__link">Частые вопросы</a>
+        <a href="https://dosaaf8marta.ru/poleznaya-informatsiya/" class="footer__link" style="color:rgba(255,255,255,.75);font-weight:500">Полезная информация</a>
+        <a href="https://dosaaf8marta.ru/otzyvy/" class="footer__link">Отзывы</a>
+        <a href="https://dosaaf8marta.ru/kontakty/" class="footer__link">Все 29 филиалов</a>
+        <a href="https://dosaaf8marta.ru/oplatit-obuchenie/" class="footer__link">Оплатить обучение</a>
+      </div>
+    </div>
+    <hr class="footer__hr">
+    <div class="footer__bottom">
+      <div class="footer__copy">© ДОСААФ Автошкола · Челябинск · ул. 8 Марта, 108 · с 1970 года</div>
+      <div class="footer__social">
+        <a href="https://t.me/dosaaf74" class="soc-btn soc-tg">✈ Telegram</a>
+        <a href="https://max.ru/u/f9LHodD0cOLbl8hoAz4R6lAmN9KGFn-xzBgLM3mV3Tf2AMhsnN-seR5U75w" class="soc-btn soc-max">◆ MAX</a>
+        <a href="https://vk.com/74dosaaf" class="soc-btn soc-vk">ВКонтакте</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal">
+    <div class="modal__head">
+      <div><div class="modal__title">Записаться на курс</div><div style="font-size:12.5px;color:var(--text-3);margin-top:3px">Ответим за 15 минут</div></div>
+      <button class="modal__close" onclick="this.closest('.modal-overlay').style.display='none'">✕</button>
+    </div>
+    <div class="form-group"><label>Ваше имя</label><input placeholder="Иван Иванов"></div>
+    <div class="form-group"><label>Телефон</label><input type="tel" placeholder="+7 (___) ___-__-__"></div>
+    <div class="form-group"><label>Категория</label>
+      <select><option>Категория B — легковые</option><option>Категория A — мотоцикл</option><option>Категория C — грузовые</option></select>
+    </div>
+    <button class="btn btn-primary btn-lg" style="width:100%;border-radius:var(--r)" onclick="this.textContent='✓ Заявка принята!';this.style.background='#059669';setTimeout(()=>document.getElementById('modal').style.display='none',1500)">Записаться</button>
+    <div style="font-size:11.5px;color:var(--text-3);text-align:center;margin-top:8px">Нажимая, вы соглашаетесь на <a href="https://dosaaf8marta.ru/upload/polozhenie.pdf" style="color:var(--blue)">обработку персональных данных</a></div>
+  </div>
+</div>
+
+<script>
+const featured = document.querySelector('.article-featured');
+const cards = document.querySelectorAll('#articlesGrid .article-card');
+
+function filterCat(cat, btn) {
+  document.querySelectorAll('.htag').forEach(t => t.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('artSearch').value = '';
+
+  // featured
+  if (cat === 'all' || featured.dataset.cat === cat) {
+    featured.style.display = '';
+  } else {
+    featured.style.display = 'none';
+  }
+
+  let vis = 0;
+  cards.forEach(c => {
+    const show = cat === 'all' || c.dataset.cat === cat;
+    c.style.display = show ? '' : 'none';
+    if (show) vis++;
+  });
+  document.getElementById('noResults').classList.toggle('vis', vis === 0 && featured.style.display === 'none');
+}
+
+function searchArticles(q) {
+  q = q.toLowerCase().trim();
+  document.querySelectorAll('.htag').forEach(t => t.classList.remove('on'));
+  document.querySelector('.htag').classList.add('on');
+
+  const featText = (featured.dataset.text + ' ' + featured.textContent).toLowerCase();
+  if (!q || featText.includes(q)) {
+    featured.style.display = '';
+  } else {
+    featured.style.display = 'none';
+  }
+
+  let vis = 0;
+  cards.forEach(c => {
+    const t = (c.dataset.text + ' ' + c.textContent).toLowerCase();
+    const show = !q || t.includes(q);
+    c.style.display = show ? '' : 'none';
+    if (show) vis++;
+  });
+
+  const noFeat = featured.style.display === 'none';
+  document.getElementById('noResults').classList.toggle('vis', vis === 0 && noFeat && q !== '');
+}
+
+function openModal() { document.getElementById('modal').style.display = 'flex'; }
+</script>
+</body>
+</html>

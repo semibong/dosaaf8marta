@@ -11,7 +11,7 @@
   function closeAll() {
     if (openMenu) { openMenu.wrap.classList.remove('cs-open'); openMenu.menu.style.display = 'none'; openMenu.chev.style.transform = 'rotate(0deg)'; openMenu = null; }
   }
-  document.addEventListener('click', function (e) { if (openMenu && !openMenu.wrap.contains(e.target)) closeAll(); });
+  document.addEventListener('click', function (e) { if (openMenu && !openMenu.wrap.contains(e.target) && !openMenu.menu.contains(e.target)) closeAll(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
 
   function buildMenu(sel, menu, labelEl) {
@@ -47,7 +47,7 @@
 
     var wrap = document.createElement('div');
     wrap.className = 'cs-wrap';
-    wrap.style.cssText = 'position:relative;display:inline-block;vertical-align:middle;box-sizing:border-box;width:' + (rectW > 0 ? rectW + 'px' : 'auto') + ';max-width:100%;';
+    wrap.style.cssText = 'position:relative;display:inline-block;vertical-align:middle;box-sizing:border-box;width:auto;' + (rectW > 0 ? 'min-width:' + rectW + 'px;' : '') + 'max-width:100%;';
 
     var trigger = document.createElement('div');
     trigger.className = 'cs-trigger';
@@ -67,13 +67,13 @@
     trigger.style.paddingRight = '1.3rem';
 
     var label = document.createElement('span');
-    label.style.cssText = 'overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
+    label.style.cssText = 'white-space:nowrap;';
     var selOpt = sel.options[sel.selectedIndex];
     label.textContent = selOpt ? selOpt.textContent : '';
     if (selOpt && selOpt.value === '') label.style.color = '#a0aab2';
 
     var chev = document.createElement('span');
-    chev.innerHTML = '<svg viewBox="0 0 12 8" fill="none" style="width:1.1rem;height:1.1rem;display:block;"><path d="M1 1l5 5 5-5" stroke="#718096" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    chev.innerHTML = '<svg viewBox="0 0 12 8" fill="none" style="width:1.1rem;height:1.1rem;display:block;"><path d="M1 1l5 5 5-5" stroke="#718096" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     chev.style.cssText = 'flex-shrink:0;display:flex;align-items:center;transition:transform .2s;';
 
     var menu = document.createElement('div');
@@ -93,11 +93,19 @@
       closeAll();
       if (!isOpen) {
         buildMenu(sel, menu, label);
+        // выносим меню в body и позиционируем fixed — чтобы не обрезалось overflow
+        // и не смещалось из-за backdrop-filter/transform у родителей фильтра
+        document.body.appendChild(menu);
+        var r = trigger.getBoundingClientRect();
+        menu.style.position = 'fixed';
+        menu.style.top = (r.bottom + 2) + 'px';
+        menu.style.left = r.left + 'px';
+        menu.style.minWidth = r.width + 'px';
+        menu.style.zIndex = '2000';
         menu.style.display = 'block';
         wrap.classList.add('cs-open');
         chev.style.transform = 'rotate(180deg)';
         openMenu = { wrap: wrap, menu: menu, chev: chev };
-        var sy = menu.querySelector('div[style*="600"]');
       }
     }
     trigger.addEventListener('click', toggle);

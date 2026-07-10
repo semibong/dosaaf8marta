@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css"/>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5/dist/fancybox/fancybox.css"/>
 <style>
-  html, body { background: #f4f6f8; }
-  .cwrap { color: #1a202c; }
+  html, body { background: #f4f6f8; overflow-x: clip; }
+  .cwrap { color: #1a202c; overflow-x: clip; }
   /* breadcrumb inside hero */
   .c-crumbs { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; font-size: 1.25rem; color: rgba(255,255,255,.6); margin-bottom: 1.6rem; }
   .cwrap a { text-decoration: none; }
@@ -28,7 +28,9 @@
   .c-crumbs__sep { opacity: .5; } .c-crumbs__cur { color: rgba(255,255,255,.9); font-weight: 500; }
 
   /* hero + variant tabs */
-  .c-hero { background: linear-gradient(115deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.88) 45%, rgba(26,77,88,.7) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 3.6rem 0 0; overflow: hidden; }
+  .c-hero { background-color: #0a1c20; isolation: isolate; position: relative; padding: 3.6rem 0 0; overflow: hidden; }
+  .c-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(115deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.88) 45%, rgba(26,77,88,.7) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
+  @media (min-width: 1921px) { .c-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .c-hero__label { font-size: 1.2rem; font-weight: 600; color: #f59e0b; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem; }
   .c-hero__title { font-family: "Roboto",sans-serif; font-size: 3.4rem; font-weight: 700; color: #fff; letter-spacing: -.03em; line-height: 1.1; }
   .c-hero__desc { font-size: 1.5rem; color: rgba(255,255,255,.72); max-width: 62rem; line-height: 1.6; margin-top: 1rem; }
@@ -45,11 +47,10 @@
   .c-img { width: 100%; border-radius: 1.6rem; overflow: hidden; margin-bottom: 2rem; box-shadow: 0 6px 24px rgba(10,28,32,.12); aspect-ratio: 16/8; background: #e9edf0; }
   .c-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .c-feat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.1rem; }
-  .c-feat { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.2rem; padding: 1.5rem 1.6rem; display: flex; gap: 1.2rem; align-items: flex-start; transition: .18s; }
-  .c-feat:hover { border-color: #d7dee2; }
-  .c-feat__ic { width: 3.6rem; height: 3.6rem; border-radius: 1rem; background: #e2f1f3; color: #1a4d58; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .c-feat__t { font-size: 1.3rem; font-weight: 600; color: #0a1c20; margin-bottom: .2rem; }
-  .c-feat__v { font-size: 1.25rem; color: #4a5568; line-height: 1.4; }
+  .c-feat { position: relative; background: #fff; border: 1px solid #e7e9ee; border-radius: 1.2rem; padding: 1.4rem 1.6rem 1.5rem; padding-left: 1.9rem; }
+  .c-feat::before { content: ''; position: absolute; left: 0; top: 1.2rem; bottom: 1.2rem; width: 3px; border-radius: 0 3px 3px 0; background: #1a4d58; }
+  .c-feat__t { font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: #1a4d58; margin-bottom: .5rem; }
+  .c-feat__v { font-size: 1.45rem; font-weight: 500; color: #0a1c20; line-height: 1.4; }
 
   /* price panel */
   .c-panel { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; box-shadow: 0 8px 30px rgba(10,28,32,.12); overflow: hidden; position: sticky; }
@@ -85,7 +86,9 @@
   .c-desc p { font-size: 1.4rem; color: #4a5568; line-height: 1.75; margin-bottom: 1.2rem; } .c-desc p:last-child { margin-bottom: 0; }
 
   .c-sched-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.1rem; margin-bottom: 1.4rem; }
-  .c-sched { border: 1.5px solid #e7e9ee; border-radius: 1.2rem; padding: 1.5rem 1.6rem; cursor: pointer; transition: .15s; background: #fff; }
+  .c-sched { position: relative; overflow: hidden; border: 1.5px solid #e7e9ee; border-radius: 1.2rem; padding: 1.5rem 1.6rem; cursor: pointer; transition: .15s; background: #fff; }
+  .c-sched::before { content: ''; position: absolute; top: -3.2rem; right: -3.2rem; width: 8.5rem; height: 8.5rem; border-radius: 50%; border: 1.8rem solid rgba(26,77,88,.05); pointer-events: none; }
+  .c-sched > * { position: relative; }
   .c-sched:hover, .c-sched.is-active { border-color: #1a4d58; background: #f0f6f7; }
   .c-sched__ic { color: #1a4d58; margin-bottom: .8rem; }
   .c-sched__n { font-size: 1.4rem; font-weight: 600; color: #0a1c20; margin-bottom: .3rem; }
@@ -95,7 +98,7 @@
 
   .c-inc-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; margin-bottom: 1.6rem; }
   .c-inc { display: flex; gap: 1rem; align-items: flex-start; background: #fff; border: 1px solid #e7e9ee; border-radius: 1rem; padding: 1.3rem 1.4rem; }
-  .c-inc__ck { width: 2rem; height: 2rem; border-radius: 50%; background: #d1fae5; color: #065f46; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; flex-shrink: 0; margin-top: .1rem; }
+  .c-inc__ck { width: 2rem; height: 2rem; border-radius: 50%; background: #e2f1f3; color: #1a4d58; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 700; flex-shrink: 0; margin-top: .1rem; }
   .c-inc__tx { font-size: 1.3rem; color: #4a5568; line-height: 1.5; } .c-inc__tx strong { color: #0a1c20; font-weight: 600; }
   .c-inc-note { background: #f7f8fa; border: 1px solid #e7e9ee; border-radius: 1rem; padding: 1.3rem 1.6rem; font-size: 1.25rem; color: #4a5568; line-height: 1.65; }
   .c-inc-note strong { color: #0a1c20; }
@@ -108,22 +111,33 @@
   .c-step__t { font-size: 1.45rem; font-weight: 600; color: #0a1c20; margin-bottom: .4rem; }
   .c-step__x { font-size: 1.3rem; color: #4a5568; line-height: 1.6; }
 
-  .c-app { background: linear-gradient(135deg,#0a1c20,#1a4d58); border-radius: 1.6rem; padding: 2.4rem; display: flex; gap: 2rem; align-items: center; }
-  .c-app__ic { width: 5.4rem; height: 5.4rem; border-radius: 1.4rem; background: rgba(255,255,255,.1); color: #f59e0b; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .c-app__t { font-family: "Roboto",sans-serif; font-size: 1.7rem; font-weight: 700; color: #fff; letter-spacing: -.02em; margin-bottom: .5rem; }
-  .c-app__x { font-size: 1.3rem; color: rgba(255,255,255,.72); line-height: 1.6; }
+  .c-app { background: linear-gradient(135deg,#0a1c20,#1a4d58); border-radius: 1.6rem; padding: 2.4rem; display: grid; grid-template-columns: auto 1fr; grid-template-areas: 'ic title' 'ic desc'; column-gap: 2rem; align-items: center; }
+  .c-app__ic { grid-area: ic; width: 5.4rem; height: 5.4rem; border-radius: 1.4rem; background: rgba(255,255,255,.1); color: #f59e0b; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .c-app__t { grid-area: title; font-family: "Roboto",sans-serif; font-size: 1.7rem; font-weight: 700; color: #fff; letter-spacing: -.02em; margin-bottom: .5rem; }
+  .c-app__x { grid-area: desc; font-size: 1.3rem; color: rgba(255,255,255,.72); line-height: 1.6; }
+
+  @media (max-width: 767px) {
+    .c-app { grid-template-areas: 'ic title' 'desc desc'; column-gap: 1.2rem; align-items: center; }
+    .c-app__ic { width: 3.6rem; height: 3.6rem; border-radius: 1rem; }
+    .c-app__ic svg { width: 2rem !important; height: 2rem !important; }
+    .c-app__t { margin-bottom: 0; }
+    .c-app__x { margin-top: 1.2rem; }
+  }
 
   .c-instr-strip { display: flex; gap: 1.2rem; overflow-x: auto; padding-bottom: .5rem; scrollbar-width: none; }
   .c-instr-strip::-webkit-scrollbar { display: none; }
   .c-instr { display: block; background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; padding: 1.8rem; flex-shrink: 0; width: 17rem; text-align: center; transition: .18s; }
   .c-instr:hover { border-color: #1a4d58; }
-  .c-instr__av { width: 6.4rem; height: 6.4rem; border-radius: 50%; background: #1a4d58; color: #fff; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-family: "Roboto",sans-serif; font-size: 1.9rem; font-weight: 700; }
+  .c-instr__av { width: 9rem; height: 9rem; border-radius: 50%; background: #1a4d58; color: #fff; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-family: "Roboto",sans-serif; font-size: 2.8rem; font-weight: 700; }
   .c-instr__n { font-size: 1.35rem; font-weight: 600; color: #0a1c20; margin-bottom: .2rem; }
   .c-instr__e { font-size: 1.2rem; color: #718096; margin-bottom: .6rem; }
   .c-instr__r { font-size: 1.25rem; color: #f59e0b; letter-spacing: .5px; }
 
   .c-br-search { width: 100%; padding: 1.2rem 1.5rem; border: 1.5px solid #e7e9ee; border-radius: 1rem; font-size: 1.4rem; font-family: inherit; color: #4a5568; outline: none; background: #fff; margin-bottom: 1.4rem; }
   .c-br-search:focus { border-color: #1a4d58; }
+  .c-br-gridwrap { position: relative; }
+  .c-br-gridwrap::after { content: ''; position: absolute; left: 0; right: .4rem; bottom: 0; height: 8rem; pointer-events: none; background: linear-gradient(180deg, rgba(244,246,248,0), #f4f6f8 88%); border-radius: 0 0 1rem 1rem; transition: opacity .2s; }
+  .c-br-gridwrap.at-end::after { opacity: 0; }
   .c-br-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: .9rem; max-height: 38rem; overflow-y: auto; padding-right: .4rem; }
   .c-br { background: #fff; border: 1px solid #e7e9ee; border-radius: 1rem; padding: 1.2rem 1.4rem; cursor: pointer; transition: .15s; }
   .c-br:hover { border-color: #1a4d58; background: #f0f6f7; }
@@ -183,6 +197,7 @@
   @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1; transform: none; } }
 </style>
 <script src="custom-select.js"></script>
+<script src="read-more.js"></script>
 </helmet>
 
 <div class="cwrap">
@@ -387,7 +402,7 @@
         <div class="c-panel__cat">Подготовка водителей категории «B стандарт»</div>
         <div class="c-panel__price">59 900 ₽</div>
         <div class="c-panel__period">Срок обучения – 2,5 месяца</div>
-        <div class="c-panel__inst"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" style="width:1.6rem;height:1.6rem;flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Рассрочка от <strong>5 000 ₽</strong> в месяц · без переплат</div>
+        <div class="c-panel__inst"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5" style="width:1.6rem;height:1.6rem;flex-shrink:0;"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Рассрочка от <strong>5 000 ₽</strong> в месяц · без переплат</div>
       </div>
       <div class="c-panel__body">
         <div class="c-ng"><span class="c-ng__dot"></span>Ближайшая группа – 21 апреля · 3 места</div>
@@ -439,11 +454,9 @@
       </div>
 
       <div class="c-block c-app" data-appear>
-        <div class="c-app__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:2.8rem;height:2.8rem;"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
-        <div>
-          <div class="c-app__t">Приложение для учеников</div>
-          <div class="c-app__x">Данные об учебной группе, даты экзаменов, расписание теории, преподаватель и инструктор, сроки оплаты. Видеокурс HD по ПДД, решение билетов, общение с менеджерами. Android и iOS.</div>
-        </div>
+        <div class="c-app__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:2.8rem;height:2.8rem;"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+        <div class="c-app__t">Приложение для учеников</div>
+        <div class="c-app__x">Данные об учебной группе, даты экзаменов, расписание теории, преподаватель и инструктор, сроки оплаты. Видеокурс HD по ПДД, решение билетов, общение с менеджерами. Android и iOS.</div>
       </div>
 
       <div class="c-block" data-appear>
@@ -478,7 +491,7 @@
         <h2 class="c-sectitle">29 филиалов в Челябинске</h2>
         <p class="c-secsub">Выберите ближайшую учебную точку. Вождение – в любом удобном для вас филиале.</p>
         <input class="c-br-search" id="cBrSearch" placeholder="Поиск по улице или району..." oninput="window.__catFilterBr && window.__catFilterBr(this.value)">
-        <div class="c-br-grid" id="cBrGrid" data-appear></div>
+        <div class="c-br-gridwrap"><div class="c-br-grid" id="cBrGrid" data-appear></div></div>
         <div style="margin-top:1.4rem;text-align:center;"><a href="#" style="font-size:1.35rem;color:#1a4d58;font-weight:500;">Открыть все 29 филиалов на карте <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-.1em;margin-left:.35em;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a></div>
       </div>
 
@@ -501,20 +514,20 @@
       <div class="c-sb">
         <div class="c-sb__t">Другие форматы категории B</div>
         <div class="c-sb__nav">
-          <a class="c-sb__link is-active" href="#"><span class="c-cat" style="background:#e2f1f3;color:#1a4d58;">B</span>Стандарт · 59 900 ₽</a>
-          <a class="c-sb__link" href="#"><span class="c-cat" style="background:#e2f1f3;color:#1a4d58;">B</span>Онлайн · 59 900 ₽</a>
-          <a class="c-sb__link" href="#"><span class="c-cat" style="background:#e2f1f3;color:#1a4d58;">B</span>Ускоренно · 64 000 ₽</a>
-          <a class="c-sb__link" href="#"><span class="c-cat" style="background:#fef3c7;color:#92400e;">B</span>ВИП · 86 800 ₽</a>
-          <a class="c-sb__link" href="#"><span class="c-cat" style="background:#eef2f4;color:#475569;">↔</span>Переподготовка C→B · 44 000 ₽</a>
-          <a class="c-sb__link" href="#"><span class="c-cat" style="background:#e2f1f3;color:#1a4d58;">B</span>Долгодеревенское · 50 000 ₽</a>
+          <a class="c-sb__link is-active" href="#"><span class="c-cat" style="background:transparent;color:#1a4d58;padding:0;"><img src="главная/images/cat-b-icon.png" alt="Категория B" style="width:100%;height:100%;object-fit:contain;display:block;"></span>Стандарт · 59 900 ₽</a>
+          <a class="c-sb__link" href="#"><span class="c-cat" style="background:transparent;color:#1a4d58;padding:0;"><img src="главная/images/cat-b-icon.png" alt="Категория B" style="width:100%;height:100%;object-fit:contain;display:block;"></span>Онлайн · 59 900 ₽</a>
+          <a class="c-sb__link" href="#"><span class="c-cat" style="background:transparent;color:#1a4d58;padding:0;"><img src="главная/images/cat-b-icon.png" alt="Категория B" style="width:100%;height:100%;object-fit:contain;display:block;"></span>Ускоренно · 64 000 ₽</a>
+          <a class="c-sb__link" href="#"><span class="c-cat" style="background:transparent;color:#1a4d58;padding:0;"><img src="главная/images/cat-b-icon.png" alt="Категория B" style="width:100%;height:100%;object-fit:contain;display:block;"></span>ВИП · 86 800 ₽</a>
+          <a class="c-sb__link" href="#"><span class="c-cat" style="background:transparent;color:#1a4d58;padding:0;"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;"><path d="M5 9.5h11l-3.4-3.4M19 14.5H8l3.4 3.4" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Переподготовка C→B · 44 000 ₽</a>
+          <a class="c-sb__link" href="#"><span class="c-cat" style="background:transparent;color:#1a4d58;padding:0;"><img src="главная/images/cat-b-icon.png" alt="Категория B" style="width:100%;height:100%;object-fit:contain;display:block;"></span>Долгодеревенское · 50 000 ₽</a>
         </div>
       </div>
       <div class="c-sb">
         <div class="c-sb__t">Другие категории</div>
-        <a class="c-other" href="Услуги и цены.dc.html"><span class="c-cat" style="background:#fef3c7;color:#92400e;">A</span><span class="c-other__n">Мотоцикл</span><span class="c-other__p">35 000 ₽</span></a>
-        <a class="c-other" href="Услуги и цены.dc.html"><span class="c-cat" style="background:#fee2e2;color:#991b1b;">C</span><span class="c-other__n">Грузовые</span><span class="c-other__p">от 56 000 ₽</span></a>
-        <a class="c-other" href="Услуги и цены.dc.html"><span class="c-cat" style="background:#d1fae5;color:#065f46;">D</span><span class="c-other__n">Автобусы</span><span class="c-other__p">от 35 000 ₽</span></a>
-        <a class="c-other" href="Услуги и цены.dc.html"><span class="c-cat" style="background:#ede9fe;color:#5b21b6;">E</span><span class="c-other__n">Прицепы</span><span class="c-other__p">от 23 000 ₽</span></a>
+        <a class="c-other" href="Услуги и цены.dc.html"><span class="c-cat" style="background:transparent;color:#c2710c;padding:0;"><img src="главная/images/cat-a-icon.png" alt="Категория A" style="width:100%;height:100%;object-fit:contain;display:block;"></span><span class="c-other__n">Мотоцикл</span><span class="c-other__p">35 000 ₽</span></a>
+        <a class="c-other" href="Услуги и цены.dc.html"><span class="c-cat" style="background:transparent;color:#c0392e;padding:0;"><img src="главная/images/cat-c-icon.png" alt="Категория C" style="width:100%;height:100%;object-fit:contain;display:block;"></span><span class="c-other__n">Грузовые</span><span class="c-other__p">от 56 000 ₽</span></a>
+        <a class="c-other" href="Услуги и цены.dc.html"><span class="c-cat" style="background:transparent;color:#0a1c20;padding:0;"><img src="главная/images/cat-d-icon.png" alt="Категория D" style="width:100%;height:100%;object-fit:contain;display:block;"></span><span class="c-other__n">Автобусы</span><span class="c-other__p">от 35 000 ₽</span></a>
+        <a class="c-other" href="Услуги и цены.dc.html"><span class="c-cat" style="background:transparent;color:#c2710c;padding:0;"><img src="главная/images/cat-e-icon.png" alt="Категория E" style="width:100%;height:100%;object-fit:contain;display:block;"></span><span class="c-other__n">Прицепы</span><span class="c-other__p">от 23 000 ₽</span></a>
       </div>
       <div class="c-sb">
         <div class="c-sb__t">Найти ближайший филиал</div>
@@ -667,7 +680,7 @@ class Component extends DCLogic {
   }
 
   _ic(inner, size, color) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2rem') + ';height:' + (size || '2rem') + ';">' + inner + '</svg>';
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2rem') + ';height:' + (size || '2rem') + ';">' + inner + '</svg>';
   }
 
   _build() {
@@ -693,24 +706,24 @@ class Component extends DCLogic {
       ['grad', 'С какого возраста', 'Обучение с 16 лет, права с 18'],
       ['laptop', 'Формат теории', 'Очно или онлайн'],
     ];
-    const featColors = [['#e2f1f3','#1a4d58'],['#fef3c7','#b45309'],['#fee2e2','#b91c1c'],['#e0f2fe','#0369a1'],['#dcfce7','#15803d'],['#ede9fe','#6d28d9']];
+    const featColors = [['#e2f1f3','#1a4d58'],['#fdefda','#c2710c'],['#fbe5e2','#c0392e'],['#e0eaec','#0a1c20'],['#e2f1f3','#1a4d58'],['#fdefda','#c2710c']];
     const fg = q('.c-feat-grid');
     if (fg) fg.innerHTML = feats.map((f, i) => {
       const c = featColors[i % featColors.length];
-      return '<div class="c-feat"><div class="c-feat__ic" style="background:' + c[0] + ';color:' + c[1] + ';">' + this._ic(P[f[0]], '2rem', c[1]) + '</div><div><div class="c-feat__t">' + f[1] + '</div><div class="c-feat__v">' + f[2] + '</div></div></div>';
+      return '<div class="c-feat"><div class="c-feat__t">' + f[1] + '</div><div class="c-feat__v">' + f[2] + '</div></div>';
     }).join('');
 
     // schedule
     const sched = [
-      ['sun', 'Утренние группы', 'Начало в 9:00', '2 раза в неделю по будням', '#b45309'],
-      ['moon', 'Вечерние группы', 'Начало в 18:00–19:00', '2 раза в неделю по будням', '#6d28d9'],
-      ['clock', 'Дневные группы', 'Начало в 13:00', '2 раза в неделю по будням', '#0369a1'],
-      ['cal', 'Группы выходного дня', 'По субботам', '1 раз в неделю', '#15803d'],
+      ['sun', 'Утренние группы', 'Начало в 9:00', '2 раза в неделю по будням', '#c2710c'],
+      ['moon', 'Вечерние группы', 'Начало в 18:00–19:00', '2 раза в неделю по будням', '#1a4d58'],
+      ['clock', 'Дневные группы', 'Начало в 13:00', '2 раза в неделю по будням', '#c0392e'],
+      ['cal', 'Группы выходного дня', 'По субботам', '1 раз в неделю', '#0a1c20'],
     ];
     const sg = q('[data-sched]');
     if (sg) {
       sg.innerHTML = sched.map((s, i) =>
-        '<div class="c-sched' + (i === 0 ? ' is-active' : '') + '"><div class="c-sched__ic" style="color:' + s[4] + ';">' + this._ic(P[s[0]], '2rem', s[4]) + '</div><div class="c-sched__n">' + s[1] + '</div><div class="c-sched__t">' + s[2] + '</div><div class="c-sched__f">' + s[3] + '</div></div>').join('');
+        '<div class="c-sched' + (i === 0 ? ' is-active' : '') + '"><div class="c-sched__n">' + s[1] + '</div><div class="c-sched__t">' + s[2] + '</div><div class="c-sched__f">' + s[3] + '</div></div>').join('');
       sg.querySelectorAll('.c-sched').forEach((el) => el.addEventListener('click', () => {
         sg.querySelectorAll('.c-sched').forEach((x) => x.classList.remove('is-active'));
         el.classList.add('is-active');
@@ -790,6 +803,8 @@ class Component extends DCLogic {
       const v = (val || '').toLowerCase();
       grid.querySelectorAll('.c-br').forEach((el) => { el.style.display = (!v || el.dataset.s.includes(v)) ? '' : 'none'; });
     };
+    const brWrap = grid.closest('.c-br-gridwrap');
+    if (brWrap) { const upd = () => brWrap.classList.toggle('at-end', grid.scrollTop + grid.clientHeight >= grid.scrollHeight - 4); grid.addEventListener('scroll', upd); setTimeout(upd, 100); }
     window.__catFilterSb = (val) => {
       const v = (val || '').toLowerCase();
       sbList.querySelectorAll('.c-brs').forEach((el) => { el.style.display = (!v || el.dataset.s.includes(v)) ? '' : 'none'; });

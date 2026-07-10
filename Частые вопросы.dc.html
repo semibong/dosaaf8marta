@@ -20,7 +20,9 @@
   a { text-decoration: none; }
   .fq-a a { text-decoration: underline; text-underline-offset: .2rem; }
 
-  .fq-hero { background: linear-gradient(120deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.9) 45%, rgba(26,77,88,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 4.2rem 0; position: relative; overflow: hidden; }
+  .fq-hero { background-color: #0a1c20; isolation: isolate; padding: 4.2rem 0; position: relative; overflow: hidden; }
+  .fq-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(120deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.9) 45%, rgba(26,77,88,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
+  @media (min-width: 1921px) { .fq-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .fq-hero::after { content: ''; position: absolute; top: -8rem; right: -10rem; width: 34rem; height: 34rem; border-radius: 50%; border: 6rem solid rgba(255,255,255,.05); pointer-events: none; }
   .fq-crumbs { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; font-size: 1.25rem; color: rgba(255,255,255,.6); margin-bottom: 1.6rem; position: relative; z-index: 1; }
   .fq-crumbs a { color: rgba(255,255,255,.6); } .fq-crumbs a:hover { color: #fff; }
@@ -77,12 +79,13 @@
   .fq-ask__btn--ghost { background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.25); }
 
   @media (max-width: 1024px) { .fq-layout { grid-template-columns: 1fr; } .fq-nav { display: none; } }
-  @media (max-width: 767px) { .fq-hero__title { font-size: 2.6rem; } .fq-ask__btns { margin-left: 0; } }
+  @media (max-width: 767px) { .fq-hero__title { font-size: 2.6rem; } .fq-ask { flex-direction: column; align-items: stretch; } .fq-ask__btns { margin-left: 0; flex-direction: column; align-items: stretch; width: 100%; } .fq-ask__btn { width: 100%; justify-content: center; } }
 
   [data-appear] { opacity: 0; transform: translateY(20px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
   [data-appear].is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1 !important; transform: none !important; } }
 </style>
+<script src="read-more.js"></script>
 </helmet>
 
 <div class="cwrap">
@@ -276,7 +279,7 @@
     <main class="fq-main">
       <div id="fqGroups"></div>
       <div class="fq-empty" id="fqEmpty">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#cbd5d8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:5.4rem;height:5.4rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="#cbd5d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:5.4rem;height:5.4rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
         <div class="fq-empty__t">Ничего не найдено</div>
         <div class="fq-empty__s">Попробуйте изменить запрос или задайте вопрос напрямую.</div>
       </div>
@@ -425,7 +428,7 @@ class Component extends DCLogic {
   }
   renderVals() { return {}; }
 
-  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '1.7rem') + ';height:' + (size || '1.7rem') + ';">' + inner + '</svg>'; }
+  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.5) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '1.7rem') + ';height:' + (size || '1.7rem') + ';">' + inner + '</svg>'; }
 
   _syncOffsets = () => {
     const header = document.querySelector('.header');

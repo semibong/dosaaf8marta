@@ -970,3 +970,40 @@
   // проявятся при загрузке), остальное — по мере прокрутки.
   targets.forEach((el) => io.observe(el));
 })();
+
+// Подсветка активного пункта меню (шапка, бургер, подвал) по текущей странице
+(() => {
+  const page = decodeURIComponent((location.pathname.split('/').pop() || '')).toLowerCase();
+  const norm = (s) => (s || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const MAP = {
+    'услуги и цены.dc.html': ['категории и цены'],
+    'услуги v2.dc.html': ['категории и цены'],
+    'категория b стандарт.dc.html': ['категории и цены'],
+    'инструкторы.dc.html': ['инструкторы'],
+    'инструктор.dc.html': ['инструкторы'],
+    'акции.dc.html': ['акции'],
+    'акция.dc.html': ['акции'],
+    'оплатить обучение.dc.html': ['оплатить обучение'],
+    'купить сертификат.dc.html': ['оплатить обучение'],
+    'о компании.dc.html': ['о компании'],
+    'полезная информация.dc.html': ['полезная информация'],
+    'сведения об организации.dc.html': ['сведения об образовательной организации', 'сведения об организации', 'основные сведения'],
+    'частые вопросы.dc.html': ['часто задаваемые вопросы'],
+    'отзывы.dc.html': ['отзывы'],
+    'контакты.dc.html': ['контакты', 'филиалы'],
+  };
+  const labels = MAP[page];
+  if (!labels || !labels.length) return;
+  const sel = '.header__top-nav a, .header__main-nav a, .header__more-list a, .mobile-header__main-nav a, [data-mobile-menu] a, .footer__nav a';
+  const mark = () => {
+    document.querySelectorAll(sel).forEach((a) => {
+      if (labels.includes(norm(a.textContent))) {
+        a.classList.add('is-active');
+        a.setAttribute('aria-current', 'page');
+      }
+    });
+  };
+  mark();
+  // Пункты могут переноситься в «Ещё» при ресайзе — помечаем повторно
+  window.addEventListener('resize', () => requestAnimationFrame(mark));
+})();

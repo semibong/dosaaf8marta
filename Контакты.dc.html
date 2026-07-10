@@ -20,7 +20,16 @@
   .co-contact-card a, .co-req a { text-decoration: underline; text-underline-offset: .2rem; }
 
   /* hero */
-  .co-hero { background: linear-gradient(120deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.9) 45%, rgba(26,77,88,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 4rem 0; position: relative; overflow: hidden; }
+  @media (max-width: 767px) {
+    .branches__search .site-search__field { border-radius: 10rem; overflow: hidden; }
+    .branches__search .site-search__input { border-radius: 10rem; }
+    .branches__search.site-search { grid-template-columns: minmax(0, 1fr) auto; border-radius: 10rem; }
+    .branches__search .site-search__submit { width: auto; padding: 0 2rem; font-size: 1.4rem; }
+    .branches__search .site-search__submit::before { display: none; }
+  }
+  .co-hero { background-color: #0a1c20; isolation: isolate; padding: 4rem 0; position: relative; overflow: hidden; }
+  .co-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(120deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.9) 45%, rgba(26,77,88,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
+  @media (min-width: 1921px) { .co-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .co-hero::after { content: ''; position: absolute; top: -8rem; right: -10rem; width: 34rem; height: 34rem; border-radius: 50%; border: 6rem solid rgba(255,255,255,.05); pointer-events: none; }
   .co-crumbs { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; font-size: 1.25rem; color: rgba(255,255,255,.6); margin-bottom: 1.6rem; position: relative; z-index: 1; }
   .co-crumbs a { color: rgba(255,255,255,.6); } .co-crumbs a:hover { color: #fff; }
@@ -116,6 +125,7 @@
   [data-appear].is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1 !important; transform: none !important; } }
 </style>
+<script src="read-more.js"></script>
 </helmet>
 
 <div class="cwrap">
@@ -299,15 +309,15 @@
           <div class="co-hcontact"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.7rem;height:1.7rem;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg><span><b>Общий отдел:</b><a href="tel:+73512201415">8 (351) 220-14-15</a></span></div>
           <div class="co-hcontact"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.7rem;height:1.7rem;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg><span><b>Отдел кадров:</b><a href="tel:+73517912944">8 (351) 791-29-44</a></span></div>
           <div class="co-hcontact"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.7rem;height:1.7rem;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg><span><b>Бухгалтерия:</b><a href="tel:+73517912956">8 (351) 791-29-56</a></span></div>
-          <div class="co-hcontact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>Email:</b><a href="mailto:dosaaf-chel.otsh@mail.ru">dosaaf-chel.otsh@mail.ru</a></span></div>
+          <div class="co-hcontact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span><b>Email:</b><a href="mailto:dosaaf-chel.otsh@mail.ru">dosaaf-chel.otsh@mail.ru</a></span></div>
         </div>
         <div class="co-hbadges">
-          <span class="co-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.4rem;height:1.4rem;"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>29 филиалов</span>
-          <span class="co-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.4rem;height:1.4rem;"><path d="M12 8v13M5 12v9h14v-9M12 8C12 8 12 3 8.5 3 6.5 3 6.5 8 12 8z"/></svg>Головной офис: ул. 8 Марта, 108</span>
+          <span class="co-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.4rem;height:1.4rem;"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>29 филиалов</span>
+          <span class="co-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.4rem;height:1.4rem;"><path d="M12 8v13M5 12v9h14v-9M12 8C12 8 12 3 8.5 3 6.5 3 6.5 8 12 8z"/></svg>Головной офис: ул. 8 Марта, 108</span>
         </div>
       </div>
       <div class="co-hours">
-        <div class="co-hours__t"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Часы работы</div>
+        <div class="co-hours__t"><svg viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Часы работы</div>
         <div class="co-hours__row"><span class="co-hours__day">Понедельник – Пятница</span><span class="co-hours__time">9:00 – 21:00</span></div>
         <div class="co-hours__row"><span class="co-hours__day">Суббота</span><span class="co-hours__time">10:00 – 16:00</span></div>
         <div class="co-hours__row"><span class="co-hours__day">Воскресенье</span><span class="co-hours__time">10:00 – 16:00</span></div>
@@ -1730,7 +1740,7 @@
                 </a>
             </aside>
 
-            <div class="branches__map" id="branches-map" data-branches-map style="position:relative;min-height:52rem;overflow:hidden;border-radius:1.4rem;"><iframe src="https://yandex.ru/map-widget/v1/?ll=61.402%2C55.160&z=11&mode=search&text=%D0%90%D0%B2%D1%82%D0%BE%D1%88%D0%BA%D0%BE%D0%BB%D0%B0%20%D0%94%D0%9E%D0%A1%D0%90%D0%90%D0%A4%20%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA" width="100%" height="100%" frameborder="0" allowfullscreen="true" style="position:absolute;inset:0;border:0;"></iframe></div>
+            <div class="branches__map" id="branches-map" data-branches-map></div>
         </div>
     </div>
 </section>
@@ -1867,7 +1877,7 @@ class Component extends DCLogic {
   }
   renderVals() { return {}; }
 
-  _ic(inner, size, sw, color) { return '<svg viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="' + (sw || 1.7) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2rem') + ';height:' + (size || '2rem') + ';">' + inner + '</svg>'; }
+  _ic(inner, size, sw, color) { return '<svg viewBox="0 0 24 24" fill="none" stroke="' + (color || 'currentColor') + '" stroke-width="' + (sw || 1.5) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2rem') + ';height:' + (size || '2rem') + ';">' + inner + '</svg>'; }
 
   _syncOffsets = () => {
     const header = document.querySelector('.header');
@@ -1905,10 +1915,10 @@ class Component extends DCLogic {
       '<div class="co-bitem" data-idx="' + b.idx + '" data-s="' + (b.addr + ' ' + b.district).toLowerCase() + '">' +
         '<div class="co-bitem__head"><div class="co-bitem__badge">' + b.letter + '</div><div class="co-bitem__mid"><div class="co-bitem__addr">' + b.addr + '</div><div class="co-bitem__district">' + b.district + '</div></div><div class="co-bitem__tg">+</div></div>' +
         '<div class="co-bitem__body">' +
-          '<div class="co-brow">' + this._ic('<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>', '1.4rem', 1.7, '#1a4d58') + 'г. Челябинск, ул. ' + b.addr + '</div>' +
+          '<div class="co-brow">' + this._ic('<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>', '1.4rem', 1.5, '#1a4d58') + 'г. Челябинск, ул. ' + b.addr + '</div>' +
           '<div class="co-brow"><svg viewBox="0 0 24 24" fill="#1a4d58" style="width:1.4rem;height:1.4rem;flex-shrink:0;"><path d="M6.6 10.8c1.4 2.8 3.8 5.2 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.3 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.5 21 3 13.5 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.3 1z"/></svg><a href="tel:+73512201415">8 (351) 220-14-15</a></div>' +
-          '<div class="co-brow">' + this._ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '1.4rem', 1.7, '#1a4d58') + 'Пн–Пт 9:00–21:00, Сб 10:00–16:00</div>' +
-          '<span class="co-bmap-link" data-map="' + b.idx + '">' + this._ic('<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>', '1.3rem', 1.8) + 'Показать на карте</span>' +
+          '<div class="co-brow">' + this._ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '1.4rem', 1.5, '#1a4d58') + 'Пн–Пт 9:00–21:00, Сб 10:00–16:00</div>' +
+          '<span class="co-bmap-link" data-map="' + b.idx + '">' + this._ic('<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>', '1.3rem', 1.5) + 'Показать на карте</span>' +
         '</div>' +
       '</div>').join('');
 
@@ -1939,7 +1949,7 @@ class Component extends DCLogic {
     if (cg) cg.innerHTML = cards.map((c) => {
       const icon = c[3]
         ? '<svg viewBox="0 0 24 24" fill="#1a4d58" style="width:2.2rem;height:2.2rem;">' + c[0] + '</svg>'
-        : this._ic(c[0], '2.2rem', 1.7, '#1a4d58');
+        : this._ic(c[0], '2.2rem', 1.5, '#1a4d58');
       return '<div class="co-contact-card"><div class="co-cc__ic">' + icon + '</div><div class="co-cc__label">' + c[1] + '</div><div class="co-cc__val">' + c[2] + '</div></div>';
     }).join('');
 
@@ -1998,7 +2008,7 @@ class Component extends DCLogic {
     list.querySelectorAll('.co-bitem').forEach((i) => i.classList.toggle('active', +i.dataset.idx === idx));
     if (popup) {
       popup.style.left = b.x + '%'; popup.style.top = b.y + '%';
-      popup.innerHTML = '<button class="co-popup__close" aria-label="Закрыть">✕</button><div class="co-popup__t">ул. ' + b.addr + '</div><div class="co-popup__r">' + this._ic('<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>', '1.2rem', 1.7, '#7cd4f5') + b.district + '</div><div class="co-popup__r">' + this._ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '1.2rem', 1.7, '#7cd4f5') + 'Пн–Пт 9:00–21:00</div>';
+      popup.innerHTML = '<button class="co-popup__close" aria-label="Закрыть">✕</button><div class="co-popup__t">ул. ' + b.addr + '</div><div class="co-popup__r">' + this._ic('<path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/>', '1.2rem', 1.5, '#7cd4f5') + b.district + '</div><div class="co-popup__r">' + this._ic('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', '1.2rem', 1.5, '#7cd4f5') + 'Пн–Пт 9:00–21:00</div>';
       popup.classList.add('vis');
       popup.querySelector('.co-popup__close').addEventListener('click', () => popup.classList.remove('vis'));
     }
@@ -2016,6 +2026,7 @@ class Component extends DCLogic {
     (async () => {
       await load('https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js');
       await load('главная/js/ripple/vanilla-ripplejs.js');
+      await load('https://api-maps.yandex.ru/2.1/?lang=ru_RU');
       await load('главная/js/script.js');
       this._syncOffsets();
     })();

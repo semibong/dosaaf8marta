@@ -23,7 +23,9 @@
   .rv-crumbs a { color: rgba(255,255,255,.6); } .rv-crumbs a:hover { color: #fff; }
   .rv-crumbs__sep { opacity: .5; } .rv-crumbs__cur { color: rgba(255,255,255,.9); font-weight: 500; }
 
-  .rv-hero { background: linear-gradient(115deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.88) 45%, rgba(26,77,88,.72) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 4.2rem 0; position: relative; overflow: hidden; }
+  .rv-hero { background-color: #0a1c20; isolation: isolate; padding: 4.2rem 0; position: relative; overflow: hidden; }
+  .rv-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(115deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.88) 45%, rgba(26,77,88,.72) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
+  @media (min-width: 1921px) { .rv-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .rv-hero::after { content: ''; position: absolute; top: -8rem; right: -10rem; width: 34rem; height: 34rem; border-radius: 50%; border: 6rem solid rgba(255,255,255,.05); pointer-events: none; }
   .rv-hero__in { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; gap: 3.2rem; align-items: center; }
   .rv-hero__label { font-size: 1.2rem; font-weight: 600; color: #f59e0b; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem; }
@@ -143,14 +145,15 @@
   .rv-in:focus { border-color: #1a4d58; } textarea.rv-in { resize: none; margin-bottom: 1rem; }
   .rv-fnote { font-size: 1.15rem; color: #718096; line-height: 1.5; margin-top: .8rem; }
 
-  @media (max-width: 1024px) { .rv-hero__in { grid-template-columns: 1fr; } .rv-rcs { flex-direction: row; flex-wrap: wrap; } .rv-layout { grid-template-columns: 1fr; } .rv-side { display: none; } }
-  @media (max-width: 767px) { .rv-hero__title { font-size: 2.6rem; } .rv-fgrid { grid-template-columns: 1fr; } }
+  @media (max-width: 1024px) { .rv-hero__in { grid-template-columns: 1fr; } .rv-rcs { flex-direction: row; flex-wrap: wrap; } .rv-rc { flex: 1 1 22rem; min-width: 0; } .rv-layout { grid-template-columns: 1fr; } .rv-side { display: none; } }
+  @media (max-width: 767px) { .rv-hero__title { font-size: 2.6rem; } .rv-fgrid { grid-template-columns: 1fr; } .rv-rcs { flex-direction: column; } .rv-rc { width: 100%; flex: 1 1 auto; } }
 
   [data-appear] { opacity: 0; transform: translateY(20px); transition: opacity .6s cubic-bezier(.16,1,.3,1), transform .6s cubic-bezier(.16,1,.3,1); }
   [data-appear].is-in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1 !important; transform: none !important; } }
 </style>
 <script src="custom-select.js"></script>
+<script src="read-more.js"></script>
 </helmet>
 
 <div class="cwrap">
@@ -379,7 +382,7 @@
         </div>
       </div>
       <div class="rv-list" id="rvList"></div>
-      <div class="rv-empty" id="rvEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="#cbd5d8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="width:5.4rem;height:5.4rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><div class="rv-empty__t">Отзывов не найдено</div><div class="rv-empty__s">Попробуйте изменить фильтры или сбросить их.</div><button class="rv-pgb" id="rvEmptyReset" style="display:inline-flex;background:#1a4d58;color:#fff;border-color:#1a4d58;">Сбросить фильтры</button></div>
+      <div class="rv-empty" id="rvEmpty"><svg viewBox="0 0 24 24" fill="none" stroke="#cbd5d8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:5.4rem;height:5.4rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><div class="rv-empty__t">Отзывов не найдено</div><div class="rv-empty__s">Попробуйте изменить фильтры или сбросить их.</div><button class="rv-pgb" id="rvEmptyReset" style="display:inline-flex;background:#1a4d58;color:#fff;border-color:#1a4d58;">Сбросить фильтры</button></div>
       <div class="rv-pg" id="rvPg"></div>
 
       <div class="rv-form">
@@ -676,8 +679,8 @@ class Component extends DCLogic {
     const m = this._srcMeta(r.src);
     const stars = '★★★★★'.slice(0, r.rating) + '';
     const clamp = r.text.length > 240;
-    const instrIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
-    const shareIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
+    const instrIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.3rem;height:1.3rem;"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+    const shareIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>';
     return '<div class="rv-card" data-appear id="rev-' + r._id + '">' +
       '<button class="rv-share" data-share="' + r._id + '" title="Скопировать ссылку">' + shareIc + '</button>' +
       '<div class="rv-card__h">' +
@@ -745,9 +748,9 @@ class Component extends DCLogic {
     const pg = document.getElementById('rvPg');
     if (pages <= 1) { pg.innerHTML = ''; return; }
     const st = this.state;
-    let html = '<button class="rv-pgb" data-pg="prev"' + (st.page === 1 ? ' disabled' : '') + '>←</button>';
+    let html = '<button class="rv-pgb" data-pg="prev"' + (st.page === 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.6rem;height:1.6rem;"><path d="M19 12H6"/><path d="M12 5l-7 7 7 7"/></svg></button>';
     for (let i = 1; i <= pages; i++) html += '<button class="rv-pgb' + (i === st.page ? ' on' : '') + '" data-pg="' + i + '">' + i + '</button>';
-    html += '<button class="rv-pgb" data-pg="next"' + (st.page === pages ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1em;height:1em;display:inline-block;vertical-align:-.1em;margin-left:.3em;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></button>';
+    html += '<button class="rv-pgb" data-pg="next"' + (st.page === pages ? ' disabled' : '') + '><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.6rem;height:1.6rem;transform:rotate(180deg);"><path d="M19 12H6"/><path d="M12 5l-7 7 7 7"/></svg></button>';
     pg.innerHTML = html;
     pg.querySelectorAll('[data-pg]').forEach((b) => b.addEventListener('click', () => {
       const v = b.dataset.pg;

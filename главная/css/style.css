@@ -157,9 +157,18 @@
 .course-hero__picture {
   position: absolute;
   width: 100%;
+  max-width: 1920px;
   height: 100%;
   left: 0;
+  right: 0;
+  margin-inline: auto;
   top: 0;
+}
+@media (min-width: 1921px) {
+  .course-hero__picture {
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%);
+  }
 }
 @media (max-width: 767px) {
   .course-hero__picture {
@@ -1963,7 +1972,8 @@ body.is-menu-open:after {
 }
 .header__main-inner {
   display: flex;
-  padding: 1.5rem 0 1.5rem 8rem;
+  padding: 0 0 0 8rem;
+  min-height: 6.8rem;
   align-items: center;
 }
 .header__socials {
@@ -1974,7 +1984,12 @@ body.is-menu-open:after {
 }
 .header__main-nav {
   display: flex;
-  align-items: center;
+  align-self: stretch;
+  align-items: stretch;
+}
+.header__main-nav .hdr-dd {
+  align-self: stretch;
+  align-items: stretch;
 }
 .header__main-nav a {
   font-weight: 500;
@@ -1982,7 +1997,11 @@ body.is-menu-open:after {
   line-height: 130%;
   color: #4a5568;
   text-decoration: none;
-  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  padding: 0 2rem;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
   transition: 0.2s all linear;
 }
 .header__main-nav a.is-accent {
@@ -2016,6 +2035,19 @@ body.is-menu-open:after {
   justify-content: space-between;
   align-items: center;
   padding: 0.8rem 0 0.8rem 5rem;
+}
+
+/* Активный пункт меню — текущая страница */
+.header__top-nav a.is-active,
+.header__more-list a.is-active { color: #1a4d58 !important; font-weight: 600; }
+.header__main-nav a.is-active { color: #e31e24 !important; font-weight: 600; border-bottom-color: #e31e24 !important; }
+.mobile-header__main-nav a.is-active { color: #fff !important; font-weight: 700; }
+.mobile-header__main-nav a { border-bottom: 0 !important; }
+.footer__list a.is-active { color: #fff !important; font-weight: 600; }
+
+/* Мобильная версия: убираем горизонтальную прокрутку страницы (clip не ломает sticky) */
+@media (max-width: 767px) {
+  html, body { overflow-x: clip !important; }
 }
 .header__phone {
   font-weight: 400;

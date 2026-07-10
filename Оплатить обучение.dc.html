@@ -22,7 +22,9 @@
   .op-crumbs a { color: rgba(255,255,255,.6); } .op-crumbs a:hover { color: #fff; }
   .op-crumbs__sep { opacity: .5; } .op-crumbs__cur { color: rgba(255,255,255,.9); font-weight: 500; }
 
-  .op-hero { background: linear-gradient(120deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.9) 45%, rgba(26,77,88,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; padding: 4.2rem 0; position: relative; overflow: hidden; }
+  .op-hero { background-color: #0a1c20; isolation: isolate; padding: 4.2rem 0; position: relative; overflow: hidden; }
+  .op-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(120deg, rgba(10,28,32,.96) 0%, rgba(15,49,56,.9) 45%, rgba(26,77,88,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
+  @media (min-width: 1921px) { .op-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .op-hero::after { content: ''; position: absolute; top: -8rem; right: -10rem; width: 34rem; height: 34rem; border-radius: 50%; border: 6rem solid rgba(255,255,255,.05); pointer-events: none; }
   .op-hero__in { position: relative; z-index: 1; }
   .op-hero__label { font-size: 1.2rem; font-weight: 600; color: #f59e0b; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1rem; }
@@ -47,7 +49,7 @@
   .op-method__name { font-size: 1.45rem; font-weight: 600; color: #0a1c20; margin-bottom: .3rem; }
   .op-method__desc { font-size: 1.25rem; color: #718096; line-height: 1.5; }
   .op-method__tag { display: inline-flex; align-items: center; gap: .35rem; font-size: 1.05rem; font-weight: 700; padding: .25rem .8rem; border-radius: 10rem; margin-top: .7rem; }
-  .op-tag-instant { background: #d1fae5; color: #065f46; } .op-tag-free { background: #e2f1f3; color: #1a5c72; }
+  .op-tag-instant { background: #e2f1f3; color: #1a4d58; } .op-tag-free { background: #e2f1f3; color: #1a4d58; }
 
   .op-panel { display: none; }
   .op-panel.on { display: block; }
@@ -79,6 +81,7 @@
   .op-titem__l { font-size: 1.3rem; color: #718096; } .op-titem__v { font-size: 1.35rem; font-weight: 600; color: #0a1c20; display: flex; align-items: center; gap: .8rem; }
   .op-copy { background: #fff; border: 1px solid #e7e9ee; border-radius: .6rem; padding: .4rem 1rem; font-size: 1.15rem; color: #718096; cursor: pointer; transition: all .15s; font-family: inherit; }
   .op-copy:hover { border-color: #1a4d58; color: #1a4d58; background: #f0f6f7; } .op-copy.done { border-color: #059669; color: #059669; }
+  @media (max-width: 767px) { .op-titem { flex-wrap: wrap; } .op-titem__l { flex: 1 1 100%; } .op-titem__v { white-space: nowrap; flex-shrink: 0; } }
   .op-warn { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 1rem; padding: 1.2rem 1.6rem; font-size: 1.3rem; color: #92400e; margin-bottom: 1.6rem; line-height: 1.6; display: flex; gap: .8rem; align-items: flex-start; }
   .op-warn svg { flex-shrink: 0; margin-top: .2rem; }
 
@@ -107,7 +110,9 @@
   .op-side { display: flex; flex-direction: column; gap: 1.4rem; position: sticky; }
   .op-sb { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.6rem; overflow: hidden; }
   .op-sb__t { font-size: 1.1rem; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .07em; padding: 1.4rem 1.8rem .9rem; border-bottom: 1px solid #eef1f3; }
-  .op-sb__row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.8rem; font-size: 1.3rem; color: #4a5568; border-bottom: 1px solid #eef1f3; }
+  .op-sb__row { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.8rem 1rem 1.8rem; font-size: 1.3rem; color: #4a5568; border-bottom: 1px solid #eef1f3; }
+  .op-sb__row > div { position: relative; padding-left: 1.4rem; }
+  .op-sb__row > div::before { content: ''; position: absolute; left: 0; top: .62rem; width: .7rem; height: .7rem; border-radius: 50%; background: #1a4d58; box-shadow: 0 0 0 .3rem rgba(26,77,88,.12); }
   .op-sb__row:last-child { border-bottom: none; }
   .op-sb__ic { width: 2.6rem; height: 2.6rem; border-radius: .7rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #e2f1f3; color: #1a4d58; }
   .op-sb__row strong { color: #0a1c20; font-weight: 600; }
@@ -128,6 +133,7 @@
   @media (prefers-reduced-motion: reduce) { [data-appear] { opacity: 1 !important; transform: none !important; } }
 </style>
 <script src="custom-select.js"></script>
+<script src="read-more.js"></script>
 </helmet>
 
 <div class="cwrap">
@@ -308,10 +314,10 @@
       <h1 class="op-hero__title">Оплатить обучение</h1>
       <p class="op-hero__sub">Оплатите картой онлайн, переводом по номеру телефона или наличными в любом из 29 офисов Челябинска. Доступна беспроцентная рассрочка.</p>
       <div class="op-hero__badges">
-        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Картой онлайн</span>
-        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>СБП · перевод</span>
-        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>Наличными в офисе</span>
-        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M20 6L9 17l-5-5"/></svg>Без переплат</span>
+        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>Картой онлайн</span>
+        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>СБП · перевод</span>
+        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>Наличными в офисе</span>
+        <span class="op-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M20 6L9 17l-5-5"/></svg>Без переплат</span>
       </div>
     </div>
   </div>
@@ -358,7 +364,7 @@
             <div class="op-titem"><span class="op-titem__l">Номер телефона (СБП)</span><div class="op-titem__v">+7 (351) 220-14-15<button class="op-copy" data-copy="+73512201415">Копировать</button></div></div>
             <div class="op-titem"><span class="op-titem__l">Банк получателя</span><div class="op-titem__v">Сбербанк</div></div>
           </div>
-          <div class="op-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><path d="M12 9v4M12 17h.01M10.3 3.9l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0z"/></svg><div><strong>Обязательно</strong> укажите в комментарии к переводу: «Оплата обучения, договор №____». Без номера договора платёж сложно идентифицировать.</div></div>
+          <div class="op-warn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><path d="M12 9v4M12 17h.01M10.3 3.9l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.7-3l-8-14a2 2 0 0 0-3.4 0z"/></svg><div><strong>Обязательно</strong> укажите в комментарии к переводу: «Оплата обучения, договор №____». Без номера договора платёж сложно идентифицировать.</div></div>
           <div class="op-frow">
             <div class="op-fg"><label>Номер договора</label><input placeholder="Например: 12345"></div>
             <div class="op-fg"><label>Сумма перевода</label><div class="op-amount"><input type="number" placeholder="0"><span class="op-amount__cur">₽</span></div></div>
@@ -372,7 +378,7 @@
         <div class="op-card">
           <div class="op-card__title">Оплата наличными в офисе</div>
           <div class="op-card__sub">Приходите в любой удобный офис ДОСААФ с паспортом и договором. Касса работает в часы работы офиса.</div>
-          <div class="op-office-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><div><strong>29 офисов</strong> по всему Челябинску · Часы работы: Пн–Пт 9:00–20:00, Сб 10:00–16:00</div></div>
+          <div class="op-office-info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.7rem;height:1.7rem;"><path d="M12 21s-7-6.3-7-11a7 7 0 0 1 14 0c0 4.7-7 11-7 11z"/><circle cx="12" cy="10" r="2.4"/></svg><div><strong>29 офисов</strong> по всему Челябинску · Часы работы: Пн–Пт 9:00–20:00, Сб 10:00–16:00</div></div>
           <div class="op-steps">
             <div class="op-step"><div class="op-step__n">1</div><div class="op-step__t">Возьмите документы</div><div class="op-step__x">Паспорт и ваш экземпляр договора об обучении</div></div>
             <div class="op-step"><div class="op-step__n">2</div><div class="op-step__t">Придите в офис</div><div class="op-step__x">Любой из 29 филиалов – выберите ближайший</div></div>
@@ -388,8 +394,8 @@
           <div class="op-card__title">Оплата подарочным сертификатом</div>
           <div class="op-card__sub">Предъявите PDF или бумажный сертификат при записи или позвоните нам – активируем и зачислим номинал в счёт обучения.</div>
           <div class="op-cert-grid">
-            <div class="op-cert-box"><div class="op-cert-box__t"><svg viewBox="0 0 24 24" fill="none" stroke="#1a4d58" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:1.6rem;height:1.6rem;"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg>Есть сертификат</div><div class="op-cert-box__x">Назовите номер сертификата менеджеру при записи – мы зачислим его номинал в счёт выбранного курса.</div></div>
-            <div class="op-cert-box"><div class="op-cert-box__t"><svg viewBox="0 0 24 24" fill="none" stroke="#1a4d58" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="width:1.6rem;height:1.6rem;"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Хотите купить</div><div class="op-cert-box__x">Оформите подарочный сертификат на любую сумму – на странице «Купить сертификат».</div></div>
+            <div class="op-cert-box"><div class="op-cert-box__t"><svg viewBox="0 0 24 24" fill="none" stroke="#1a4d58" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.6rem;height:1.6rem;"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9"/></svg>Есть сертификат</div><div class="op-cert-box__x">Назовите номер сертификата менеджеру при записи – мы зачислим его номинал в счёт выбранного курса.</div></div>
+            <div class="op-cert-box"><div class="op-cert-box__t"><svg viewBox="0 0 24 24" fill="none" stroke="#1a4d58" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.6rem;height:1.6rem;"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Хотите купить</div><div class="op-cert-box__x">Оформите подарочный сертификат на любую сумму – на странице «Купить сертификат».</div></div>
           </div>
           <a href="Купить сертификат.dc.html"><button class="op-cta" data-ripple>Оформить сертификат</button></a>
         </div>
@@ -406,10 +412,10 @@
     <aside class="op-side" id="opSide">
       <div class="op-sb">
         <div class="op-sb__t">Оплата – коротко</div>
-        <div class="op-sb__row"><span class="op-sb__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></span><div><strong>Картой онлайн</strong> – мгновенно, чек на email</div></div>
-        <div class="op-sb__row"><span class="op-sb__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><div><strong>СБП</strong> – по номеру телефона, без комиссии</div></div>
-        <div class="op-sb__row"><span class="op-sb__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M3 21h18M5 21V7l7-4 7 4v14"/></svg></span><div><strong>Наличными</strong> – в 29 офисах</div></div>
-        <div class="op-sb__row"><span class="op-sb__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><div><strong>Рассрочка</strong> – без переплат, взнос от 5 000 ₽</div></div>
+        <div class="op-sb__row"><div><strong>Картой онлайн</strong> – мгновенно, чек на email</div></div>
+        <div class="op-sb__row"><div><strong>СБП</strong> – по номеру телефона, без комиссии</div></div>
+        <div class="op-sb__row"><div><strong>Наличными</strong> – в 29 офисах</div></div>
+        <div class="op-sb__row"><div><strong>Рассрочка</strong> – без переплат, взнос от 5 000 ₽</div></div>
       </div>
       <div class="op-help">
         <div class="op-help__t">Нужна помощь с оплатой?</div>
@@ -552,7 +558,7 @@ class Component extends DCLogic {
   }
   renderVals() { return {}; }
 
-  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.7) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2.6rem') + ';height:' + (size || '2.6rem') + ';">' + inner + '</svg>'; }
+  _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.5) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2.6rem') + ';height:' + (size || '2.6rem') + ';">' + inner + '</svg>'; }
 
   _syncOffsets = () => {
     const header = document.querySelector('.header');
@@ -585,7 +591,7 @@ class Component extends DCLogic {
       ? '<span class="op-method__tag op-tag-instant"><svg viewBox="0 0 24 24" fill="currentColor" style="width:1.1rem;height:1.1rem;"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Мгновенно</span>'
       : '<span class="op-method__tag op-tag-free">Без комиссии</span>';
     const mg = document.querySelector('[data-methods]');
-    if (mg) mg.innerHTML = methods.map((m, i) => '<button class="op-method' + (i === 0 ? ' on' : '') + '" data-method="' + m.id + '"><div class="op-method__ico">' + this._ic(P[m.ic], '2.6rem') + '</div><div class="op-method__name">' + m.name + '</div><div class="op-method__desc">' + m.desc + '</div>' + tagHtml(m.tag) + '</button>').join('');
+    if (mg) mg.innerHTML = methods.map((m, i) => '<button class="op-method' + (i === 0 ? ' on' : '') + '" data-method="' + m.id + '"><div class="op-method__name">' + m.name + '</div><div class="op-method__desc">' + m.desc + '</div>' + tagHtml(m.tag) + '</button>').join('');
 
     const faq = [
       ['Как узнать номер своего договора?', 'Номер договора указан на вашем экземпляре договора об обучении, который вы получили при записи. Если не можете найти – позвоните нам или напишите в Telegram, подскажем по ФИО.'],
