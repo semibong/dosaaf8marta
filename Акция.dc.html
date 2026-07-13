@@ -27,7 +27,7 @@
   .pr-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(120deg, rgba(127,16,16,.95) 0%, rgba(185,28,28,.88) 42%, rgba(220,38,38,.74) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
   @media (min-width: 1921px) { .pr-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .pr-hero::after { content: ''; position: absolute; right: -8rem; top: -6rem; color: rgba(255,255,255,.07); pointer-events: none; }
-  .pr-hero__in { display: grid; grid-template-columns: 1fr 38rem; gap: 3.6rem; align-items: end; position: relative; z-index: 1; }
+  .pr-hero__in { display: block; position: relative; z-index: 1; }
   .pr-back { display: inline-flex; align-items: center; gap: .5rem; color: rgba(255,255,255,.7); font-size: 1.25rem; margin-bottom: 1.4rem; transition: color .15s; }
   .pr-back:hover { color: #fff; }
   .pr-hero__label { display: flex; align-items: center; gap: .8rem; font-size: 1.2rem; font-weight: 600; color: rgba(255,255,255,.72); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 1rem; }
@@ -342,9 +342,6 @@
             <div class="pr-seg"><div class="pr-seg__n" data-t="m">00</div><div class="pr-seg__l">минут</div></div>
           </div>
         </div>
-      </div>
-      <div class="pr-hero__img">
-        <img src="https://dosaaf8marta.ru/upload/iblock/50b/s34o85u8fjgljiy7o5k35yhr1h2ni324/ChatGPT-Image-20-apr.-2026-g._-10_39_47.png" alt="Успей за лето – скидка 2 000 ₽ на ускоренный курс ДОСААФ" loading="eager">
       </div>
     </div>
   </div>

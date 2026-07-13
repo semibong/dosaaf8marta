@@ -491,7 +491,7 @@
           },
           {
             iconLayout: 'default#image',
-            iconImageHref: 'images/map-pin.svg',
+            iconImageHref: 'главная/images/map-pin.svg',
             iconImageSize: [52, 62],
             iconImageOffset: [-26, -62],
             hideIconOnBalloonOpen: true,
@@ -583,7 +583,7 @@
       const isActive = placemarkId === id;
 
       placemark.options.set({
-        iconImageHref: isActive ? 'images/map-pin-active.svg' : 'images/map-pin.svg',
+        iconImageHref: isActive ? 'главная/images/map-pin-active.svg' : 'главная/images/map-pin.svg',
         iconImageSize: isActive ? [58, 68] : [52, 62],
         iconImageOffset: isActive ? [-29, -68] : [-26, -62],
       });

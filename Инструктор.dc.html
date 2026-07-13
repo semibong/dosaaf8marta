@@ -30,7 +30,8 @@
   .p-hero__grid { display: grid; grid-template-columns: 28rem 1fr; gap: 3.2rem; align-items: end; position: relative; z-index: 1; }
   .p-photo { border-radius: 1.6rem 1.6rem 0 0; overflow: hidden; box-shadow: 0 -4px 24px rgba(0,0,0,.28); align-self: end; background: rgba(255,255,255,.1); }
   .p-photo img { width: 100%; display: block; aspect-ratio: 3/4; object-fit: cover; object-position: top; }
-  .p-info { padding-bottom: 2.8rem; }
+  .p-info { padding-bottom: 2.8rem; padding-top: 5rem; align-self: stretch; display: flex; flex-direction: column; }
+  .p-info .p-actions { margin-top: auto; }
   .p-badges { display: flex; gap: .8rem; flex-wrap: wrap; margin-bottom: 1.4rem; }
   .p-badge { display: inline-flex; align-items: center; gap: .5rem; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2); border-radius: 10rem; padding: .5rem 1.2rem; font-size: 1.15rem; color: rgba(255,255,255,.85); font-weight: 600; }
   .p-badge--f { background: rgba(252,231,243,.16); border-color: rgba(252,231,243,.3); color: #fbcfe8; }
@@ -61,7 +62,8 @@
   .p-eyebrow::before { content: ''; width: 2.2rem; height: 2px; background: #e31e24; border-radius: 2px; }
   .p-title { font-family: "Roboto",sans-serif; font-size: 1.9rem; font-weight: 700; color: #0a1c20; letter-spacing: -.02em; margin-bottom: 1.6rem; }
 
-  .p-statgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.1rem; }
+  .p-statgrid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1.1rem; }
+  @media (max-width: 767px) { .p-statgrid { grid-template-columns: repeat(2,1fr); } }
   .p-stat { background: #f7f8fa; border-radius: 1.2rem; padding: 1.8rem 1.4rem; text-align: center; }
   .p-stat__n { font-family: "Roboto",sans-serif; font-size: 2.4rem; font-weight: 800; letter-spacing: -.03em; line-height: 1; margin-bottom: .4rem; display: flex; align-items: center; justify-content: center; gap: .3rem; }
   .p-stat__l { font-size: 1.15rem; color: #718096; line-height: 1.4; }
@@ -157,6 +159,15 @@
   .p-coll__car { font-size: 1.1rem; color: #718096; }
   .p-coll__gear { display: inline-block; font-size: 1rem; font-weight: 700; padding: .2rem .7rem; border-radius: 10rem; margin-top: .5rem; }
   .gear-auto { background: #fdefda; color: #c2710c; } .gear-mech { background: #e0eaec; color: #0a1c20; }
+  /* strip cards closer to main .in-card look */
+  .p-strip .p-coll { padding: 0; text-align: left; overflow: hidden; display: flex; flex-direction: column; transition: border-color .28s ease, box-shadow .28s ease; }
+  .p-strip .p-coll__av { width: 100%; height: auto; aspect-ratio: 4/3; border-radius: 0; margin: 0; overflow: hidden; font-size: 2rem; position: relative; }
+  .p-strip .p-coll__av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; z-index: 1; }
+  .p-strip .p-coll__nm { min-height: 0; display: block; text-align: left; padding: 1.1rem 1.3rem 0; margin-bottom: .3rem; font-size: 1.4rem; }
+  .p-strip .p-coll__car { text-align: left; padding: 0 1.3rem; font-size: 1.25rem; margin-top: auto; }
+  .p-strip .p-coll__gear { display: inline-block; align-self: flex-start; margin: .6rem 1.3rem 1.3rem; font-size: 1.05rem; font-weight: 700; padding: .35rem .9rem; border-radius: 10rem; }
+  @media (max-width: 767px) { .p-strip { grid-template-columns: repeat(2,1fr); } }
+  .p-strip .p-coll[style*="justify-content: center"] { padding: 1.8rem 1.4rem; text-align: center; }
   .p-striplbl { font-size: 1.1rem; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .07em; margin-bottom: 1rem; display: flex; align-items: center; gap: .5rem; }
 
   .p-faq__item { border-bottom: 1px solid #eef1f3; }
@@ -423,12 +434,6 @@
         </div>
         <h1 class="p-name">Моисеева Наталья Владимировна</h1>
         <div class="p-car">Учебный автомобиль: <span>Škoda Fabia · В514ОР174</span></div>
-        <div class="p-hstats">
-          <div><div class="p-hs__n"><svg viewBox="0 0 24 24" fill="#f59e0b" stroke="none" style="width:2rem;height:2rem;"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 8.9l6.8-.6z"/></svg>5.0</div><div class="p-hs__l">рейтинг</div></div>
-          <div><div class="p-hs__n">24+</div><div class="p-hs__l">отзыва</div></div>
-          <div><div class="p-hs__n">10+</div><div class="p-hs__l">лет стажа</div></div>
-          <div><div class="p-hs__n">93%</div><div class="p-hs__l">сдают с 1–2 раза</div></div>
-        </div>
         <div class="p-actions">
           <button class="p-abtn p-abtn--red" data-ripple data-open-modal>Записаться к инструктору</button>
           <a class="p-abtn p-abtn--ghost" data-ripple href="#" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="#fff" xmlns="http://www.w3.org/2000/svg" style="width:1.6rem;height:1.6rem;flex-shrink:0;"><path d="M14.7011 1.41966L0.525845 6.91423C-0.0445927 7.1701 -0.23753 7.68251 0.38797 7.9606L4.02453 9.12226L12.8173 3.66007C13.2974 3.31716 13.7889 3.4086 13.3659 3.78582L5.81416 10.6588L5.57694 13.5674C5.79666 14.0165 6.19897 14.0186 6.45559 13.7954L8.54491 11.8082L12.1232 14.5016C12.9543 14.9961 13.4065 14.677 13.5853 13.7705L15.9323 2.59957C16.176 1.48379 15.7605 0.992164 14.7011 1.41966Z"/></svg>Telegram</a>
@@ -448,6 +453,7 @@
         <div class="p-statgrid">
           <div class="p-stat"><div class="p-stat__n" style="color:#f59e0b;"><svg viewBox="0 0 24 24" fill="#f59e0b" style="width:1.9rem;height:1.9rem;"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 8.9l6.8-.6z"/></svg>5.0</div><div class="p-stat__l">Рейтинг на 2ГИС и Яндексе</div></div>
           <div class="p-stat"><div class="p-stat__n" style="color:#1a4d58;">24+</div><div class="p-stat__l">Отзывов от учеников</div></div>
+          <div class="p-stat"><div class="p-stat__n" style="color:#16a34a;">10+</div><div class="p-stat__l">Лет стажа</div></div>
           <div class="p-stat"><div class="p-stat__n" style="color:#ef4444;">93%</div><div class="p-stat__l">Сдают с 1–2 раза</div></div>
         </div>
       </div>
@@ -857,6 +863,7 @@ class Component extends DCLogic {
         if (parent) { const kids = [...parent.querySelectorAll('[data-appear]')]; delay = Math.max(0, kids.indexOf(el)) * 120; }
         el.style.transitionDelay = delay + 'ms';
         el.classList.add('is-in');
+        setTimeout(() => { el.style.transitionDelay = ''; }, delay + 750);
         ob.unobserve(el);
       }
     }), { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });

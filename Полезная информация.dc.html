@@ -48,6 +48,31 @@
   .pl-tools { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; }
   .pl-count { font-size: 1.35rem; color: #718096; } .pl-count strong { color: #0a1c20; font-weight: 600; }
 
+  /* layout + sidebar */
+  .pl-layout { display: grid; grid-template-columns: 1fr 30rem; gap: 2.4rem; align-items: start; }
+  .pl-side { display: flex; flex-direction: column; gap: 1.4rem; position: sticky; top: 8.4rem; }
+  .pl-side__block { background: #fff; border: 1px solid #e7e9ee; border-radius: 1.4rem; overflow: hidden; }
+  .pl-side__title { font-size: 1.1rem; font-weight: 700; color: #718096; text-transform: uppercase; letter-spacing: .07em; padding: 1.3rem 1.7rem 1rem; border-bottom: 1px solid #eef1f3; }
+  .pl-side__link { display: flex; align-items: center; gap: .9rem; padding: 1.05rem 1.7rem; font-size: 1.3rem; color: #4a5568; border-bottom: 1px solid #eef1f3; transition: background .12s, color .12s; }
+  .pl-side__link:last-child { border-bottom: none; }
+  .pl-side__link:hover { background: #f4f6f8; color: #1a4d58; }
+  .pl-side__ic { width: 2.6rem; height: 2.6rem; border-radius: .7rem; display: flex; align-items: center; justify-content: center; font-family: "Roboto",sans-serif; font-size: 1.25rem; font-weight: 800; flex-shrink: 0; background: #e7f0f2; color: #1a4d58; }
+  .pl-side__price { font-size: 1.2rem; color: #1a4d58; font-weight: 700; margin-left: auto; }
+  .pl-side__more { color: #e31e24; font-weight: 600; }
+  .pl-cta { background: #0a1c20; border-radius: 1.4rem; padding: 1.8rem; position: relative; overflow: hidden; }
+  .pl-cta::after { content: ''; position: absolute; top: -6rem; right: -6rem; width: 16rem; height: 16rem; border-radius: 50%; border: 3rem solid rgba(255,255,255,.05); pointer-events: none; }
+  .pl-cta__t { font-family: "Roboto",sans-serif; font-size: 1.6rem; font-weight: 700; color: #fff; letter-spacing: -.02em; margin-bottom: .5rem; position: relative; }
+  .pl-cta__s { font-size: 1.25rem; color: rgba(255,255,255,.65); line-height: 1.5; margin-bottom: 1.4rem; position: relative; }
+  .pl-cta__btn { display: flex; align-items: center; justify-content: center; gap: .6rem; width: 100%; padding: 1.1rem; border-radius: 1rem; font-family: inherit; font-size: 1.35rem; font-weight: 600; margin-bottom: .8rem; position: relative; transition: background .15s; }
+  .pl-cta__btn--red { background: #e31e24; color: #fff; }
+  .pl-cta__btn--red:hover { background: #c0392e; }
+  .pl-cta__btn--tg { background: #2AABEE; color: #fff; }
+  .pl-cta__btn--tg:hover { background: #1d96d8; }
+  .pl-cta__note { font-size: 1.1rem; color: rgba(255,255,255,.42); line-height: 1.5; position: relative; }
+  .pl-pops { display: flex; flex-wrap: wrap; gap: .6rem; padding: 1.4rem 1.6rem; }
+  .pl-pop { padding: .5rem 1.2rem; background: #f4f6f8; border: 1px solid #e7e9ee; border-radius: 10rem; font-size: 1.2rem; color: #4a5568; cursor: pointer; transition: background .13s, border-color .13s, color .13s; }
+  .pl-pop:hover { background: #e7f0f2; border-color: #b9d6db; color: #1a4d58; }
+
   /* featured */
   .pl-featured { display: grid; grid-template-columns: 1.1fr 1fr; background: #fff; border: 1px solid #e7e9ee; border-radius: 1.8rem; overflow: hidden; margin-bottom: 2.4rem; }
   .pl-featured:hover { box-shadow: 0 1.4rem 3.4rem -1rem rgba(10,28,32,.2); border-color: #1a4d58; }
@@ -80,7 +105,7 @@
   .pl-empty__t { font-family: "Roboto",sans-serif; font-size: 1.9rem; font-weight: 700; color: #0a1c20; margin: 1.2rem 0 .6rem; letter-spacing: -.02em; }
   .pl-empty__s { font-size: 1.4rem; color: #718096; margin-bottom: 1.8rem; }
 
-  @media (max-width: 1024px) { .pl-grid { grid-template-columns: repeat(2,1fr); } .pl-featured { grid-template-columns: 1fr; } .pl-featured__img { aspect-ratio: 16/8; } }
+  @media (max-width: 1024px) { .pl-layout { grid-template-columns: 1fr; } .pl-side { display: none; } .pl-grid { grid-template-columns: repeat(2,1fr); } .pl-featured { grid-template-columns: 1fr; } .pl-featured__img { aspect-ratio: 16/8; } }
   @media (max-width: 767px) { .pl-hero__title { font-size: 2.6rem; } .pl-grid { grid-template-columns: 1fr; } .pl-featured__body { padding: 2rem; } .pl-featured__t { font-size: 2rem; } }
 
   .pl-featured__img { aspect-ratio: 16/10; overflow: hidden; background: #eef1f3; position: relative; }
@@ -269,7 +294,7 @@
     </nav>
     <div class="pl-hero__label">Блог автошколы ДОСААФ</div>
     <h1 class="pl-hero__title">Полезная информация</h1>
-    <p class="pl-hero__sub" data-sub>Простые статьи о главном — как поступить в автошколу, как сдать экзамен, что нужно знать о правах.</p>
+    <p class="pl-hero__sub" data-sub>Простые статьи о главном – как поступить в автошколу, как сдать экзамен, что нужно знать о правах.</p>
     <div class="pl-search">
       <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2" stroke-linecap="round" style="width:2rem;height:2rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
       <input id="plSearch" placeholder="Поиск по статьям...">
@@ -285,6 +310,8 @@
 
 <div class="container">
   <div class="pl-wrap">
+    <div class="pl-layout">
+      <div class="pl-main">
     <div class="pl-tools">
       <div class="pl-count">Показано: <strong data-count>0</strong> статей</div>
     </div>
@@ -295,6 +322,49 @@
       <div class="pl-empty__t">Ничего не найдено</div>
       <div class="pl-empty__s">Попробуйте изменить запрос или выбрать другую категорию.</div>
       <button class="pl-pill on" data-reset style="display:inline-flex;">Показать все статьи</button>
+    </div>
+      </div>
+
+      <aside class="pl-side">
+        <div class="pl-cta">
+          <div class="pl-cta__t">Готовы начать?</div>
+          <div class="pl-cta__s">Запишитесь на курс – ответим за 15 минут</div>
+          <a class="pl-cta__btn pl-cta__btn--red" href="Услуги и цены.dc.html">Записаться <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem;vertical-align:-.1em;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
+          <a class="pl-cta__btn pl-cta__btn--tg" href="#" target="_blank" rel="noopener">Написать в Telegram</a>
+          <div class="pl-cta__note">Пн–Пт 9:00–21:00 · Сб–Вс 10:00–16:00</div>
+        </div>
+
+        <div class="pl-side__block">
+          <div class="pl-side__title">Популярные темы</div>
+          <div class="pl-pops">
+            <span class="pl-pop" onclick="var i=document.getElementById('plSearch');if(i){i.value='экзамен';i.dispatchEvent(new Event('input',{bubbles:true}));}">Экзамен в ГИБДД</span>
+            <span class="pl-pop" onclick="var i=document.getElementById('plSearch');if(i){i.value='документ';i.dispatchEvent(new Event('input',{bubbles:true}));}">Документы</span>
+            <span class="pl-pop" onclick="var i=document.getElementById('plSearch');if(i){i.value='оплат';i.dispatchEvent(new Event('input',{bubbles:true}));}">Оплата</span>
+            <span class="pl-pop" onclick="var i=document.getElementById('plSearch');if(i){i.value='категори';i.dispatchEvent(new Event('input',{bubbles:true}));}">Категории</span>
+            <span class="pl-pop" onclick="var i=document.getElementById('plSearch');if(i){i.value='практик';i.dispatchEvent(new Event('input',{bubbles:true}));}">Практика</span>
+            <span class="pl-pop" onclick="var i=document.getElementById('plSearch');if(i){i.value='теори';i.dispatchEvent(new Event('input',{bubbles:true}));}">Теория</span>
+            <span class="pl-pop" onclick="var i=document.getElementById('plSearch');if(i){i.value='права';i.dispatchEvent(new Event('input',{bubbles:true}));}">Права</span>
+          </div>
+        </div>
+
+        <div class="pl-side__block">
+          <div class="pl-side__title">Категории и цены</div>
+          <a class="pl-side__link" href="Категория B Стандарт.dc.html"><span class="pl-side__ic" style="background:transparent;padding:0;"><img src="главная/images/cat-b-icon.png" alt="Категория B" style="width:100%;height:100%;object-fit:contain;display:block;"></span>B Стандарт<span class="pl-side__price">59 900 ₽</span></a>
+          <a class="pl-side__link" href="Услуги и цены.dc.html"><span class="pl-side__ic" style="background:transparent;padding:0;"><img src="главная/images/cat-b-icon.png" alt="Категория B" style="width:100%;height:100%;object-fit:contain;display:block;"></span>B Ускоренно<span class="pl-side__price">64 000 ₽</span></a>
+          <a class="pl-side__link" href="Услуги и цены.dc.html"><span class="pl-side__ic" style="background:transparent;padding:0;"><img src="главная/images/cat-b-icon.png" alt="Категория B" style="width:100%;height:100%;object-fit:contain;display:block;"></span>B ВИП<span class="pl-side__price">86 800 ₽</span></a>
+          <a class="pl-side__link" href="Услуги и цены.dc.html"><span class="pl-side__ic" style="background:transparent;padding:0;"><img src="главная/images/cat-a-icon.png" alt="Категория A" style="width:100%;height:100%;object-fit:contain;display:block;"></span>Категория A<span class="pl-side__price">35 000 ₽</span></a>
+          <a class="pl-side__link pl-side__more" href="Услуги и цены.dc.html">Все категории <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem;vertical-align:-.1em;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="pl-side__block">
+          <div class="pl-side__title">Полезные ссылки</div>
+          <a class="pl-side__link" href="Частые вопросы.dc.html">Частые вопросы</a>
+          <a class="pl-side__link" href="Отзывы.dc.html">Отзывы учеников</a>
+          <a class="pl-side__link" href="Акции.dc.html">Акции и скидки</a>
+          <a class="pl-side__link" href="Оплатить обучение.dc.html">Оплатить обучение</a>
+          <a class="pl-side__link" href="Контакты.dc.html">Все 29 филиалов</a>
+        </div>
+      </aside>
     </div>
   </div>
 </div>
@@ -443,6 +513,16 @@ class Component extends DCLogic {
     const fh = header.offsetHeight;
     if (hero) hero.style.paddingTop = (fh + 48) + 'px';
     if (filter) filter.style.top = fh + 'px';
+    const aside = document.querySelector('.pl-side');
+    if (aside) {
+      const gap = 16;
+      const topPx = fh + gap;
+      // Bottom-aware sticky: if the sidebar is taller than the available viewport,
+      // pin it by its bottom edge so its lower content stays visible.
+      const vh = window.innerHeight;
+      const ah = aside.offsetHeight;
+      aside.style.top = (ah + topPx > vh) ? (vh - ah - gap) + 'px' : topPx + 'px';
+    }
   };
 
   _build() {

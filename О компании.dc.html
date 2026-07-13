@@ -25,7 +25,7 @@
   .oc-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(115deg, rgba(10,28,32,.95) 0%, rgba(15,49,56,.9) 46%, rgba(26,77,88,.72) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
   @media (min-width: 1921px) { .oc-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .oc-hero::after { content: ''; position: absolute; top: -10rem; right: -12rem; width: 40rem; height: 40rem; border-radius: 50%; border: 7rem solid rgba(255,255,255,.05); pointer-events: none; }
-  .oc-hero__in { position: relative; z-index: 1; padding: 2rem 0 0; display: grid; grid-template-columns: 1fr 42rem; gap: 4rem; align-items: end; }
+  .oc-hero__in { position: relative; z-index: 1; padding: 2rem 0 4.6rem; display: block; }
   .oc-crumbs { display: flex; align-items: center; gap: .7rem; flex-wrap: wrap; font-size: 1.25rem; color: rgba(255,255,255,.6); margin-bottom: 2rem; }
   .oc-crumbs a { color: rgba(255,255,255,.6); } .oc-crumbs a:hover { color: #fff; }
   .oc-crumbs__sep { opacity: .5; } .oc-crumbs__cur { color: rgba(255,255,255,.9); font-weight: 500; }
@@ -162,13 +162,27 @@
   .oc-dr__l { font-size: 1.2rem; color: rgba(255,255,255,.6); margin-top: .4rem; }
   .oc-dr__logo--old { width: 9rem; height: 9rem; }
   /* branches */
-  .oc-br-search { position: relative; margin-bottom: 1.6rem; max-width: 52rem; }
+  .oc-br-search { position: relative; margin-bottom: 1.6rem; }
   .oc-br-search input { width: 100%; padding: 1.3rem 1.6rem 1.3rem 4.4rem; border: 1.5px solid #e7e9ee; border-radius: 1.4rem; font-size: 1.45rem; font-family: inherit; color: #4a5568; outline: none; background: #fff; }
   .oc-br-search input:focus { border-color: #1a4d58; }
   .oc-br-search svg { position: absolute; left: 1.5rem; top: 50%; transform: translateY(-50%); }
-  .oc-br-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; }
+  .oc-br-gridwrap { position: relative; }
+  .oc-br-gridwrap::after { content: ''; position: absolute; left: 0; right: .6rem; bottom: 0; height: 7rem; pointer-events: none; background: linear-gradient(180deg, rgba(244,246,248,0), #f4f6f8 88%); transition: opacity .2s; }
+  .oc-br-gridwrap.at-end::after { opacity: 0; }
+  .oc-br-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1rem; max-height: 34rem; overflow-y: auto; padding-right: .6rem; }
+  .oc-br-grid::-webkit-scrollbar { width: 8px; }
+  .oc-br-grid::-webkit-scrollbar-thumb { background: #d3d9df; border-radius: 4px; }
+  .oc-br-grid::-webkit-scrollbar-track { background: transparent; }
+  @media (max-width: 767px) { .oc-br-grid { max-height: 30rem; } }
   .oc-br { background: #fff; border: 1px solid #e7e9ee; border-radius: 1rem; padding: 1.2rem 1.4rem; transition: border-color .18s, box-shadow .18s; }
   .oc-br:hover { border-color: #1a4d58; box-shadow: 0 .4rem 1.4rem rgba(0,0,0,.06); }
+  .oc-br--pt { cursor: pointer; }
+  .oc-br.is-active { border-color: #c0392e; box-shadow: 0 .4rem 1.4rem rgba(192,57,46,.14); }
+  .oc-br--online { cursor: default; }
+  .oc-br--online:hover { border-color: #e7e9ee; box-shadow: none; }
+  .oc-br-map { height: 46rem; margin-top: 1.6rem; border-radius: 1.4rem; overflow: hidden; border: 1px solid #e7e9ee; background: #eef1f3; }
+  .oc-br-map [class*=ground-pane] { filter: grayscale(1); }
+  @media (max-width: 767px) { .oc-br-map { height: 34rem; } }
   .oc-br--online { background: #e2f1f3; border-color: #b6dbe0; }
   .oc-br__a { font-size: 1.3rem; font-weight: 600; color: #0a1c20; margin-bottom: .2rem; }
   .oc-br__d { font-size: 1.2rem; color: #718096; }
@@ -218,7 +232,10 @@
     .oc-hero__title { font-size: 3.2rem; }
     .oc-title { font-size: 2.4rem; }
     .oc-subs, .oc-team, .oc-reviews, .oc-courses { grid-template-columns: 1fr; }
-    .oc-stats__in { grid-template-columns: repeat(2,1fr); }
+    .oc-stats__in { display: flex; overflow-x: auto; scroll-behavior: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; border-left: none; }
+    .oc-stats__in::-webkit-scrollbar { display: none; }
+    .oc-stat { flex: 0 0 50%; scroll-snap-align: start; border-right: 1px solid #eef1f3; }
+    .oc-stat:first-child { border-left: 1px solid #eef1f3; }
     .oc-hero__btns { padding-bottom: 3rem; }
   }
 
@@ -414,14 +431,6 @@
           <a class="btn btn--light" href="Услуги и цены.dc.html">Категории и цены</a>
         </div>
       </div>
-      <div class="oc-hero__img">
-        <img src="https://dosaaf8marta.ru/upload/iblock/76a/0zj3sx848grbnwh5vee6o6l8c1bfmbfh/D5R0rUWvf_g.jpg" alt="Автошкола ДОСААФ Челябинск — обучение вождению" loading="eager">
-        <div class="oc-hero__badges">
-          <div class="oc-hero__badge"><div class="oc-hero__bnum">с 1970</div><div class="oc-hero__blabel">год основания</div></div>
-          <div class="oc-hero__badge"><div class="oc-hero__bnum">5.0 <svg viewBox="0 0 24 24" fill="#f59e0b" style="width:1.5rem;height:1.5rem;"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 8.9l6.8-.6z"/></svg></div><div class="oc-hero__blabel">рейтинг 2ГИС</div></div>
-          <div class="oc-hero__badge"><div class="oc-hero__bnum">4.9 <svg viewBox="0 0 24 24" fill="#f59e0b" style="width:1.5rem;height:1.5rem;"><path d="M12 2l2.9 6.3 6.8.6-5.1 4.5 1.5 6.7L12 17l-6 3.6 1.5-6.7L2.4 8.9l6.8-.6z"/></svg></div><div class="oc-hero__blabel">рейтинг Яндекс</div></div>
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -532,9 +541,9 @@
       <h2 class="oc-title">Рядом с домом — один из <span style="color:#e31e24;">29 филиалов</span></h2>
       <p style="font-size:1.4rem;color:#718096;margin-bottom:2rem;max-width:60rem;">Крупнейшая сеть автошкол в Челябинске. Найдите ближайший или учитесь онлайн из любой точки.</p>
     </div>
-    <div class="oc-br-search"><svg viewBox="0 0 24 24" fill="none" stroke="#a0aab2" stroke-width="2" stroke-linecap="round" style="width:1.9rem;height:1.9rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="ocBrSearch" placeholder="Найти по улице или району..." oninput="window.__ocFilterBr && window.__ocFilterBr(this.value)"></div>
-    <div class="oc-br-grid" id="ocBrGrid" data-appear></div>
-    <div style="margin-top:1.6rem;text-align:center;"><a class="btn btn--light" href="Контакты.dc.html">Все контакты и карта</a></div>
+    <div class="oc-br-search"><svg viewBox="0 0 24 24" fill="none" stroke="#a0aab2" stroke-width="2" stroke-linecap="round" style="width:1.9rem;height:1.9rem;"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="ocBrSearch" placeholder="Найти по улице или району..."></div>
+    <div class="oc-br-gridwrap"><div class="oc-br-grid" id="ocBrGrid" data-appear></div></div>
+    <div class="oc-br-map" id="ocBrMap" aria-label="Карта филиалов"></div>
   </div>
 </section>
 
@@ -688,6 +697,7 @@ class Component extends DCLogic {
     this._build();
     this._syncOffsets();
     this._initAppear();
+    this._initStatsSlider();
     this._loadSiteScripts();
     window.addEventListener('resize', this._syncOffsets);
     const header = document.querySelector('.header');
@@ -697,6 +707,47 @@ class Component extends DCLogic {
     [200, 600, 1200, 2000].forEach((t) => setTimeout(this._syncOffsets, t));
   }
   renderVals() { return {}; }
+
+  _initStatsSlider() {
+    const track = document.querySelector('.oc-stats__in');
+    if (!track) return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    let timer = null, paused = false;
+    const step = () => {
+      if (paused) return;
+      const cards = track.querySelectorAll('.oc-stat');
+      if (!cards.length) return;
+      const cw = cards[0].offsetWidth;
+      const maxLeft = track.scrollWidth - track.clientWidth - 2;
+      let next;
+      if (track.scrollLeft >= maxLeft - 2) { next = 0; }
+      else { next = Math.min(track.scrollLeft + cw, maxLeft); }
+      this._animateScroll(track, next, 750);
+    };
+    const start = () => { if (!timer) timer = setInterval(step, 2600); };
+    const stop = () => { if (timer) { clearInterval(timer); timer = null; } };
+    const pauseBriefly = () => { paused = true; clearTimeout(this._statsResume); this._statsResume = setTimeout(() => { paused = false; }, 5000); };
+    track.addEventListener('pointerdown', pauseBriefly);
+    track.addEventListener('touchstart', pauseBriefly, { passive: true });
+    const apply = () => { if (mq.matches) { start(); } else { stop(); track.scrollLeft = 0; } };
+    apply();
+    mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply);
+  }
+
+  _animateScroll(el, to, dur) {
+    if (this._statsRAF) cancelAnimationFrame(this._statsRAF);
+    const from = el.scrollLeft;
+    const dist = to - from;
+    if (Math.abs(dist) < 1) return;
+    const t0 = performance.now();
+    const ease = (t) => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const tick = (now) => {
+      const p = Math.min((now - t0) / dur, 1);
+      el.scrollLeft = from + dist * ease(p);
+      if (p < 1) this._statsRAF = requestAnimationFrame(tick);
+    };
+    this._statsRAF = requestAnimationFrame(tick);
+  }
 
   _ic(inner, size, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.6) + '" stroke-linecap="round" stroke-linejoin="round" style="width:' + (size || '2.2rem') + ';height:' + (size || '2.2rem') + ';">' + inner + '</svg>'; }
 
@@ -799,19 +850,44 @@ class Component extends DCLogic {
 
     // branches
     const branches = [
-      ['8 Марта, 108', 'Ленинский · Главный офис'], ['250-летия Чел., 46', 'Советский район'], ['60-летия Октября, 5', 'Калининский район'], ['Бейвеля, 48', 'Тракторозаводский'],
-      ['Воровского, 50б', 'Центральный район'], ['Дарвина, 6', 'Центральный район'], ['Дружбы, 3', 'Металлургический'], ['Евтеева, 6', 'Ленинский район'],
-      ['Зыкова, 20', 'Советский район'], ['Комсом. пр., 76', 'Курчатовский район'], ['Ленина, 7', 'Центральный район'], ['Либкнехта, 2', 'Центральный район'],
-      ['Масленникова, 17Б', 'Центральный район'], ['Молодогвардейцев, 32а', 'Калининский район'], ['Новоэлеваторная, 49', 'Ленинский район'], ['пер. Лермонтова, 4А', 'Центральный район'],
-      ['Петра Столыпина, 9', 'Советский район'], ['Пограничная, 4', 'Советский район'], ['пр. Победы, 388', 'Советский район'], ['Российская, 33', 'Советский район'],
-      ['Свердловская, 28', 'с. Долгодеревенское'], ['С. Герасимова, 27', 'Курчатовский район'], ['Труда, 84', 'Центральный район'], ['Унив. Наб., 22Б', 'Центральный район'],
-      ['Унив. Наб., 63', 'Центральный район'], ['Чайковского, 20Б', 'Калининский район'], ['Чичерина, 3', 'Курчатовский район'], ['Шаумяна, 79', 'Металлургический'], ['Энтузиастов, 11', 'Калининский район'],
+      ['8 Марта, 108', 'Ленинский · Главный офис', '55.146000,61.376000'], ['250-летия Чел., 46', 'Советский район', '55.183000,61.300000'], ['60-летия Октября, 5', 'Калининский район', '55.118000,61.452000'], ['Бейвеля, 48', 'Тракторозаводский', '55.234000,61.270000'],
+      ['Воровского, 50б', 'Центральный район', '55.140000,61.376000'], ['Дарвина, 6', 'Центральный район', '55.117500,61.398900'], ['Дружбы, 3', 'Металлургический', '55.125000,61.470000'], ['Евтеева, 6', 'Ленинский район', '55.165000,61.475000'],
+      ['Зыкова, 20', 'Советский район', '55.180000,61.485000'], ['Комсом. пр., 76', 'Курчатовский район', '55.195000,61.378000'], ['Ленина, 7', 'Центральный район', '55.160000,61.460000'], ['Либкнехта, 2', 'Центральный район', '55.161000,61.405000'],
+      ['Масленникова, 17Б', 'Центральный район', '55.130000,61.430000'], ['Молодогвардейцев, 32а', 'Калининский район', '55.180000,61.312000'], ['Новоэлеваторная, 49', 'Ленинский район', '55.110000,61.470000'], ['пер. Лермонтова, 4А', 'Центральный район', '55.145200,61.371200'],
+      ['Петра Столыпина, 9', 'Советский район', '55.230000,61.262000'], ['Пограничная, 4', 'Советский район', '55.105000,61.440000'], ['пр. Победы, 388', 'Советский район', '55.200000,61.350000'], ['Российская, 33', 'Советский район', '55.165000,61.420000'],
+      ['Свердловская, 28', 'с. Долгодеревенское', '55.345000,61.418000'], ['С. Герасимова, 27', 'Курчатовский район', '55.175000,61.390000'], ['Труда, 84', 'Центральный район', '55.165000,61.395000'], ['Унив. Наб., 22Б', 'Центральный район', '55.190000,61.295000'],
+      ['Унив. Наб., 63', 'Центральный район', '55.195000,61.290000'], ['Чайковского, 20Б', 'Калининский район', '55.190000,61.360000'], ['Чичерина, 3', 'Курчатовский район', '55.185000,61.305000'], ['Шаумяна, 79', 'Металлургический', '55.110000,61.432000'], ['Энтузиастов, 11', 'Калининский район', '55.158000,61.385000'],
     ];
     const bg = document.getElementById('ocBrGrid');
     if (bg) {
-      bg.innerHTML = '<div class="oc-br oc-br--online" data-s="онлайн"><div class="oc-br__a">Онлайн — из любого места</div><div class="oc-br__d">Теория онлайн · вождение в любом филиале</div></div>' +
-        branches.map((b) => '<div class="oc-br" data-s="' + (b[0] + ' ' + b[1]).toLowerCase() + '"><div class="oc-br__a">' + b[0] + '</div><div class="oc-br__d">' + b[1] + '</div></div>').join('');
-      window.__ocFilterBr = (v) => { const q = (v || '').toLowerCase().trim(); bg.querySelectorAll('.oc-br').forEach((el) => { el.style.display = (!q || el.dataset.s.includes(q)) ? '' : 'none'; }); };
+      bg.innerHTML = branches.map((b, i) => '<div class="oc-br oc-br--pt" data-idx="' + i + '" data-coords="' + b[2] + '" data-title="' + b[0] + '" data-s="' + (b[0] + ' ' + b[1]).toLowerCase() + '"><div class="oc-br__a">' + b[0] + '</div><div class="oc-br__d">' + b[1] + '</div></div>').join('');
+      window.__ocFilterBr = (v) => {
+        const q = (v || '').toLowerCase().trim();
+        bg.querySelectorAll('.oc-br').forEach((el) => { el.style.display = (!q || el.dataset.s.includes(q)) ? '' : 'none'; });
+        if (this._ocGridUpd) this._ocGridUpd();
+        if (this._ocMap && this._ocPlacemarks) {
+          branches.forEach((b, i) => {
+            const pm = this._ocPlacemarks.get(i); if (!pm) return;
+            const match = !q || (b[0] + ' ' + b[1]).toLowerCase().includes(q);
+            const on = this._ocMap.geoObjects.indexOf(pm) !== -1;
+            if (match && !on) this._ocMap.geoObjects.add(pm);
+            else if (!match && on) this._ocMap.geoObjects.remove(pm);
+          });
+        }
+      };
+      const ocSearch = document.getElementById('ocBrSearch');
+      if (ocSearch) ocSearch.addEventListener('input', () => window.__ocFilterBr(ocSearch.value));
+      this._ocBranches = branches;
+      const wrap = bg.closest('.oc-br-gridwrap');
+      if (wrap) {
+        const upd = () => wrap.classList.toggle('at-end', bg.scrollTop + bg.clientHeight >= bg.scrollHeight - 4);
+        this._ocGridUpd = upd;
+        bg.addEventListener('scroll', upd);
+        window.addEventListener('resize', upd);
+        upd();
+        [100, 400, 1000].forEach((t) => setTimeout(upd, t));
+      }
+      this._initOcMap();
     }
 
     // licenses
@@ -834,6 +910,82 @@ class Component extends DCLogic {
   }
 
   _arrow() { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="width:1.2rem;height:1.2rem;vertical-align:-.1em;"><path d="M5 12h13"/><path d="M12 5l7 7-7 7"/></svg>'; }
+
+  _initOcMap() {
+    if (this._ocMapStarted) return;
+    this._ocMapStarted = true;
+    const mapEl = document.getElementById('ocBrMap');
+    const branches = this._ocBranches;
+    if (!mapEl || !branches || !branches.length) return;
+    const parse = (s) => { const p = (s || '').split(',').map((n) => Number(n.trim())); return (p.length === 2 && !p.some(Number.isNaN)) ? p : null; };
+    const cards = [...document.querySelectorAll('.oc-br--pt')];
+    const load = (src) => new Promise((res) => { if (window.ymaps) return res(); const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = res; document.body.appendChild(s); });
+    const PHONE = '8 (351) 220-14-15', EMAIL = 'dosaaf-chel.otsh@mail.ru';
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const balloon = (b) => '<div class="map-popup">'
+      + '<div class="map-popup__head"><div class="map-popup__address">' + esc('г. Челябинск, ' + b[0]) + '</div>'
+      + '<button class="map-popup__close" type="button" aria-label="Закрыть" data-map-balloon-close></button></div>'
+      + '<div class="map-popup__body">'
+      + '<a class="map-popup__contact map-popup__contact--phone" href="tel:+73512201415">' + esc(PHONE) + '<span>общий номер</span></a>'
+      + '<a class="map-popup__contact map-popup__contact--email" href="mailto:' + esc(EMAIL) + '">' + esc(EMAIL) + '</a>'
+      + '</div></div>';
+
+    load('https://api-maps.yandex.ru/2.1/?lang=ru_RU').then(() => {
+      if (!window.ymaps) return;
+      ymaps.ready(() => {
+        const map = new ymaps.Map(mapEl, { center: [55.16, 61.40], zoom: 11, controls: ['zoomControl'] }, { suppressMapOpenBlock: true });
+        map.behaviors.disable('scrollZoom');
+        const placemarks = new Map();
+        let active = null;
+        branches.forEach((b, i) => {
+          const coords = parse(b[2]);
+          if (!coords) return;
+          const pm = new ymaps.Placemark(coords, {
+            hintContent: b[0],
+            balloonContent: balloon(b),
+          }, {
+            iconLayout: 'default#image', iconImageHref: 'главная/images/map-pin.svg',
+            iconImageSize: [52, 62], iconImageOffset: [-26, -62],
+            hideIconOnBalloonOpen: true, balloonCloseButton: false, balloonPanelMaxMapArea: 0,
+          });
+          pm.events.add('click', () => setActive(i, false));
+          pm.events.add('balloonopen', () => { active = pm; });
+          placemarks.set(i, pm);
+          map.geoObjects.add(pm);
+        });
+        const bounds = map.geoObjects.getBounds();
+        if (bounds) map.setBounds(bounds, { checkZoomRange: true, zoomMargin: 40 });
+        this._ocMap = map; this._ocPlacemarks = placemarks;
+
+        mapEl.addEventListener('click', (e) => {
+          if (!e.target.closest('[data-map-balloon-close]')) return;
+          e.preventDefault();
+          if (active) active.balloon.close();
+        });
+
+        const setActive = (idx, move) => {
+          cards.forEach((c) => c.classList.toggle('is-active', Number(c.dataset.idx) === idx));
+          placemarks.forEach((pm, id) => {
+            const on = id === idx;
+            pm.options.set({ iconImageHref: on ? 'главная/images/map-pin-active.svg' : 'главная/images/map-pin.svg', iconImageSize: on ? [58, 68] : [52, 62], iconImageOffset: on ? [-29, -68] : [-26, -62] });
+          });
+          const pm = placemarks.get(idx);
+          const coords = parse(branches[idx] && branches[idx][2]);
+          if (pm) { pm.balloon.open(); active = pm; }
+          if (move && coords) map.panTo(coords, { flying: true });
+        };
+
+        cards.forEach((card) => card.addEventListener('click', () => {
+          const idx = Number(card.dataset.idx);
+          setActive(idx, true);
+          if (window.matchMedia('(max-width: 767px)').matches) {
+            const off = (document.querySelector('.header')?.offsetHeight || 0) + 12;
+            window.scrollTo({ top: mapEl.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+          }
+        }));
+      });
+    });
+  }
 
   _initCounters() {
     const nums = [...document.querySelectorAll('.oc-stat__num[data-count]')];

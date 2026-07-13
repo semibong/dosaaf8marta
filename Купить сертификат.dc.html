@@ -27,7 +27,7 @@
   .ct-hero::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; right: 0; width: 100%; max-width: 1920px; margin-inline: auto; background: linear-gradient(120deg, rgba(124,45,18,.92) 0%, rgba(180,83,9,.85) 45%, rgba(245,158,11,.68) 100%), url("главная/images/hero-bg.jpg"); background-size: cover; background-position: center right; z-index: -1; }
   @media (min-width: 1921px) { .ct-hero::before { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 140px, #000 calc(100% - 140px), transparent 100%); } }
   .ct-hero::after { content: ''; position: absolute; right: -12rem; top: -10rem; width: 42rem; height: 42rem; border-radius: 50%; border: 7rem solid rgba(255,255,255,.08); pointer-events: none; }
-  .ct-hero__in { display: grid; grid-template-columns: 1fr 40rem; gap: 4rem; align-items: end; position: relative; z-index: 1; }
+  .ct-hero__in { display: block; position: relative; z-index: 1; }
   .ct-hero__label { font-size: 1.2rem; font-weight: 600; color: #fff7e6; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 1.1rem; }
   .ct-hero__title { font-family: "Roboto",sans-serif; font-size: 3.8rem; font-weight: 700; color: #fff; letter-spacing: -.03em; line-height: 1.12; margin-bottom: 1.2rem; }
   .ct-hero__sub { font-size: 1.5rem; color: rgba(255,255,255,.78); line-height: 1.65; margin-bottom: 2.2rem; max-width: 50rem; }
@@ -377,19 +377,7 @@
           <span class="ct-hbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:1.5rem;height:1.5rem;"><path d="M6.5 8.5C4.3 8.5 2.5 10.1 2.5 12s1.8 3.5 4 3.5c2.8 0 4-3.5 5.5-3.5s2.7 3.5 5.5 3.5c2.2 0 4-1.6 4-3.5s-1.8-3.5-4-3.5c-2.8 0-4 3.5-5.5 3.5S9.3 8.5 6.5 8.5z"/></svg>Бессрочный</span>
         </div>
       </div>
-      <div class="ct-visual">
-        <div class="ct-cert">
-          <div class="ct-cert__top"><div class="ct-cert__logo">ДОСААФ · Автошкола</div><div class="ct-cert__tag">ПОДАРОЧНЫЙ</div></div>
-          <div class="ct-cert__gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="width:4rem;height:4rem;"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8C12 8 12 3 8.5 3 6.5 3 6.5 8 12 8zM12 8c0 0 0-5 3.5-5C17.5 3 17.5 8 12 8z"/></svg></div>
-          <div class="ct-cert__title">Сертификат на обучение</div>
-          <div class="ct-cert__sub">Автошкола ДОСААФ · Челябинск · с 1970 года</div>
-          <div class="ct-cert__amount" id="ctHeroAmount">59 900 ₽</div>
-          <div class="ct-cert__amount-lbl">Номинал сертификата</div>
-          <hr class="ct-cert__hr">
-          <div class="ct-cert__cats"><span class="ct-cert__cat">Кат. A</span><span class="ct-cert__cat">Кат. B</span><span class="ct-cert__cat">Кат. C</span><span class="ct-cert__cat">Кат. D</span><span class="ct-cert__cat">Кат. E</span></div>
-          <div class="ct-cert__note">Действителен на все программы обучения · Не ограничен по сроку</div>
-        </div>
-      </div>
+      <div class="ct-hero__removed-visual" hidden></div>
     </div>
   </div>
 </section>
